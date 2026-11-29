@@ -1,11 +1,11 @@
 import page from '../../commercialScopePage.json';
 import buyerFaqs from '../../data/buyerScopeFaqs.json';
-import React from 'react';
+import React, { useEffect } from 'react';
 import AnimatedPage from '../../components/AnimatedPage';
 import SEO from '../../components/SEO';
 import ServicePageLayout from '../../components/ServicePageLayout';
 import FaqAccordion from '../../components/FaqAccordion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const path = '/fit-out-dubai';
 
@@ -75,7 +75,16 @@ const schema = {
   ],
 };
 
-const FitOutDubaiPage: React.FC = () => (
+const FitOutDubaiPage: React.FC = () => {
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (hash !== '#send-fit-out-brief') return;
+    const brief = document.getElementById('send-fit-out-brief');
+    brief?.focus({ preventScroll: true });
+    brief?.scrollIntoView();
+  }, [hash, key]);
+
+  return (
   <AnimatedPage>
     <SEO
       title="Interior Fit-Out Dubai | Commercial Contractor | FANN"
@@ -87,7 +96,7 @@ const FitOutDubaiPage: React.FC = () => (
       heroAltText="Joinery being cut in the FANN workshop"
       pageTitle="Commercial Interior Fit-Out in Dubai"
       pageDescription={page.intro}
-      heroAction={{ label: "Discuss your fit-out scope", path: "/contact" }}
+      heroAction={{ label: "Send your drawings or BOQ", path: "#send-fit-out-brief" }}
       breadcrumbs={breadcrumbs}
     >
       <p className="lead">{page.intro}</p>
@@ -107,7 +116,7 @@ const FitOutDubaiPage: React.FC = () => (
         ))}
       </div>
 
-      <h2>Send your drawings and scope</h2>
+      <h2 id="send-fit-out-brief" tabIndex={-1} className="scroll-mt-28">Send your drawings and scope</h2>
       <p>Email the unit details, current photographs, drawings or BOQ to <a href="mailto:business@fann.ae">business@fann.ae</a>. Add the intended use, access constraints and preferred opening date. Confirm the drawings, finishes and service responsibilities before work is released.</p>
       <p>For specialist spaces, review our <Link to="/restaurant-fit-out-dubai">restaurant</Link>, <Link to="/clinic-fit-out-dubai">clinic</Link> and <Link to="/villa-renovation-dubai">villa renovation</Link> pages. The <Link to="/fit-out-company-dubai">office and commercial fit-out company page</Link> includes further existing office project photographs.</p>
 
@@ -148,6 +157,7 @@ const FitOutDubaiPage: React.FC = () => (
       <p className="mt-8">We also deliver office, clinic and school fit-out and renovation projects across Dubai and Abu Dhabi. <Link to="/contact">Tell us about your space</Link>.</p>
     </ServicePageLayout>
   </AnimatedPage>
-);
+  );
+};
 
 export default FitOutDubaiPage;
