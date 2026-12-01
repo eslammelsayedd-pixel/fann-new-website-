@@ -303,18 +303,6 @@ routes['/how-to-choose-exhibition-stand-builder-dubai']={title:choose.title,desc
  routes[key].body=routes[key].body.replace('<h2>Questions to settle before you choose</h2>',checklist+'<h2>Questions to settle before you choose</h2>');
 }
 if(routes['/exhibition-stand-builders-dubai'])routes['/exhibition-stand-builders-dubai'].body+='<p><a href="/how-to-choose-exhibition-stand-builder-dubai">How to choose an exhibition stand builder in Dubai</a></p>';
-// Owner-approved certification wording, mirrored in visible React pages.
-const certificationBlock = "<section aria-labelledby=\"fann-credentials-title\" className=\"my-10 border border-fann-gold/40 p-6 text-white\"><h2 id=\"fann-credentials-title\" className=\"font-serif text-2xl text-fann-gold mb-5\">Certification and membership</h2><p className=\"text-gray-300 leading-relaxed mb-6\">FANN is ISO 20121 certified for event sustainability management and a member of IFES, the International Federation of Exhibition and Event Services.</p><table className=\"w-full text-left text-sm\"><caption className=\"sr-only\">FANN certification and membership facts</caption><tbody><tr className=\"border-t border-white/15\"><th scope=\"row\" className=\"py-4 pr-4 align-top\">Certification</th><td className=\"py-4\">ISO 20121 (event sustainability management)</td></tr><tr className=\"border-t border-white/15\"><th scope=\"row\" className=\"py-4 pr-4 align-top\">Industry membership</th><td className=\"py-4\">IFES (International Federation of Exhibition and Event Services)</td></tr></tbody></table><details className=\"mt-6 border-t border-white/15 pt-5\"><summary className=\"cursor-pointer text-lg\">Is FANN certified?</summary><p className=\"text-gray-300 leading-relaxed mt-4\">Yes. FANN holds ISO 20121 certification for event sustainability management and is a member of IFES, the International Federation of Exhibition and Event Services, alongside its own workshop in Umm Al Quwain, Dubai licence 993770 and stand design and build work across the UAE.</p></details></section>";
-const certificationFaq = {'@type':'Question',name:'Is FANN certified?',acceptedAnswer:{'@type':'Answer',text:"Yes. FANN holds ISO 20121 certification for event sustainability management and is a member of IFES, the International Federation of Exhibition and Event Services, alongside its own workshop in Umm Al Quwain, Dubai licence 993770 and stand design and build work across the UAE."}};
-for (const route of ['/about','/exhibition-stand-builders-dubai','/how-to-choose-exhibition-stand-builder-dubai']) {
- routes[route].body += certificationBlock;
- let schema=routes[route].jsonld ? JSON.parse(routes[route].jsonld) : {'@context':'https://schema.org'};
- if (!schema['@graph']) schema={'@context':'https://schema.org','@graph':[schema]};
- let pageFaq=schema['@graph'].find(x=>x['@type']==='FAQPage');
- if(!pageFaq){pageFaq={'@type':'FAQPage',mainEntity:[]};schema['@graph'].push(pageFaq)}
- pageFaq.mainEntity.push(certificationFaq);routes[route].jsonld=JSON.stringify(schema);
-}
-routes['/'].body += '<section><p>ISO 20121 certified. IFES member.</p></section>';
 // Money-page service scope and comparison content, shared with React.
 const moneyPages26Nov = JSON.parse(fs.readFileSync(path.resolve('data/moneyPages26Nov.json'),'utf8'));
 for (const [route,page] of Object.entries(moneyPages26Nov)) {
