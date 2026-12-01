@@ -5061,5 +5061,115 @@
         "note": "Checked 19 October 2026: 7-11 December 2026 - summit day 7 December at DWTC, exhibition 8-11 December at DEC Expo City."
       }
     ]
+  },
+  "/aeedc-exhibition-stand-design-dubai": {
+    "title": "AEEDC Dubai 2027 Exhibition Stand Design and Build | FANN",
+    "description": "Planning an AEEDC Dubai 2027 stand? Send your DWTC allocation and dental equipment list for a design and build quote that separates stand work from venue services.",
+    "heading": "AEEDC Dubai 2027 exhibition stand design and build",
+    "city": "Dubai",
+    "breadcrumb": "AEEDC Dubai 2027 stand planning",
+    "subheading": "19–21 January 2027 at Dubai World Trade Centre. Plan the stand around what your equipment needs to do.",
+    "intro": "FANN designs and builds exhibition stands at Dubai World Trade Centre. For AEEDC Dubai 2027, start with your booked stand plan and mark each unit as display-only, a powered dry demo or a live setup. That distinction affects the layout, the equipment support and which venue services need checking before fabrication.",
+    "hero": "/images/stands/9-abbott-arab-health.webp",
+    "heroAlt": "Abbott healthcare product display at Arab Health, pictured in FANN’s project archive",
+    "heroCaption": "Abbott at Arab Health, Dubai, from FANN’s project archive. Shown as a healthcare exhibition reference, not an AEEDC project.",
+    "action": "Send your AEEDC stand brief",
+    "actionPath": "/exhibition-stand-quote",
+    "sections": [
+      {
+        "heading": "Decide how each piece of equipment will be used",
+        "text": "A display-only unit, a powered dry demo and a live setup can all look similar in an early render. They may need different floor space, power, service routes and handling. List the operating mode for each device before confirming counter heights, floor build-up or visitor circulation.",
+        "items": [
+          "Display-only: supply the footprint and weight, and say whether visitors can touch it.",
+          "Powered dry demo: add the manufacturer's power specification, cable entry point and the space the operator needs.",
+          "Live setup: identify any water, waste, compressed air or power requirements from the manufacturer. The venue and organiser must confirm availability and permissions for the booked stand.",
+          "Any large unit: give its packed dimensions and weight, the delivery and lifting method, and the working and service clearances."
+        ]
+      },
+      {
+        "heading": "Shell scheme or space only?",
+        "text": "Send the booking confirmation and the latest labelled allocation. For a shell scheme, check which panels, fittings, lights and furniture are already included. For space only, mark the open sides and use the current manual for the stand height, submissions and any restrictions. FANN can scope design and fabrication around either starting point; approval comes from the organiser."
+      },
+      {
+        "heading": "What a stand quote should separate",
+        "text": "Ask how design, fabrication, graphics, lighting, furniture, delivery, installation, snag checks and dismantling are handled. Separate stand work from venue mains, specialist connections, organiser orders and freight handling. Where FANN coordinates an item, the quote should say who orders and pays for it."
+      },
+      {
+        "heading": "AEEDC Dubai 2027: dates and stand approvals",
+        "text": "The exhibition runs 19–21 January 2027 at Dubai World Trade Centre. The organiser lists exhibition hours of 10:00–18:00 on 19 and 20 January and 10:00–16:00 on 21 January, Dubai time. These are show hours, not build-up, handover or dismantling times. Use the official Exhibitor Portal for the current manual and deadlines and the organiser's exhibitor contact page for stand-approval questions. FANN is an independent contractor, not an organiser-appointed supplier."
+      }
+    ],
+    "proofHeading": "Healthcare exhibition reference",
+    "proofNote": "This is a project from another show, not evidence of an AEEDC appointment or of approved technical performance.",
+    "proofLinkLabel": "See the project reference",
+    "proof": [
+      {
+        "path": "/portfolio/abbott-arab-health",
+        "image": "/images/stands/9-abbott-arab-health.webp",
+        "name": "Abbott at Arab Health",
+        "location": "Dubai",
+        "text": "An example of healthcare product display and brand visibility in FANN’s archive. Your equipment and plot determine the layout for AEEDC."
+      }
+    ],
+    "proposalHeading": "Send the allocation and equipment list",
+    "proposalText": "Include hall and stand number, dimensions and open sides, shell scheme or space only, artwork if ready, device operating mode, and your required handover. Note who is arranging freight, who needs to be present for the demonstration, and any venue service requests already submitted.",
+    "faqs": [
+      {
+        "question": "When and where is AEEDC Dubai 2027?",
+        "answer": "The exhibition takes place 19–21 January 2027 at Dubai World Trade Centre. The final day closes at 16:00 Dubai time. Your build-up and handover timings come from the current exhibitor manual and allocation."
+      },
+      {
+        "question": "Can I demonstrate powered dental equipment at my stand?",
+        "answer": "Share the equipment specification and demonstration mode before design sign-off. Stand power, water, waste, compressed air and safe operating space all depend on the device, booked plot and approved service arrangements."
+      },
+      {
+        "question": "Is power included in an AEEDC stand quote?",
+        "answer": "Only where the quote says so. Ask separately about organiser mains, any specialist service connections and the lighting and electrical distribution paid for within the stand scope."
+      },
+      {
+        "question": "Can FANN fit out a shell-scheme booth?",
+        "answer": "Yes. Start with the shell-scheme package and its marked allocation so you only quote the graphics, display, lighting or furniture that is needed and allowed."
+      },
+      {
+        "question": "Where can I confirm the stand approval deadline?",
+        "answer": "Use the official exhibitor login and your current manual. If the deadline or submission requirements are unclear, use the organiser's exhibitor contact page. Public exhibition hours do not establish a contractor deadline."
+      }
+    ],
+    "related": [
+      {
+        "path": "/exhibition-stand-builders-dubai",
+        "label": "Exhibition stand builders in Dubai"
+      },
+      {
+        "path": "/insights/shell-scheme-vs-custom-vs-modular-stands",
+        "label": "Shell scheme, custom and modular stands"
+      },
+      {
+        "path": "/events-calendar",
+        "label": "UAE exhibitions calendar"
+      }
+    ],
+    "sources": [
+      {
+        "label": "AEEDC Dubai 2027 organiser FAQ",
+        "url": "https://aeedc.com/faqs/",
+        "note": "Show dates, Dubai World Trade Centre and public exhibition opening hours. Includes the organiser’s Exhibitor Portal link."
+      },
+      {
+        "label": "AEEDC 2027 public overview floor plan",
+        "url": "https://aeedc.com/wp-content/uploads/2026/04/AEEDC-2027-Floorplan-AFD2026.pdf",
+        "note": "Public overview only; use your current labelled allocation for pricing and design."
+      },
+      {
+        "label": "AEEDC stand approval and exhibitor contacts",
+        "url": "https://aeedc.com/contact-exhibiting/",
+        "note": "Current organiser route for stand approval and contractor questions."
+      },
+      {
+        "label": "Dubai World Trade Centre utilities",
+        "url": "https://www.dwtc.com/en/exhibit/utilities/",
+        "note": "Venue services include power, water and waste, and compressed air. Confirm availability for your booked plot."
+      }
+    ]
   }
 }
