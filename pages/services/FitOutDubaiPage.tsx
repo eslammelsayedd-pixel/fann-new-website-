@@ -87,7 +87,7 @@ const FitOutDubaiPage: React.FC = () => {
   return (
   <AnimatedPage>
     <SEO
-      title="Interior Fit-Out Dubai | Commercial Contractor | FANN"
+      title="Commercial Fit-Out Contractor in Dubai | In-House Joinery | FANN"
       description={page.description}
       schema={schema}
     />
