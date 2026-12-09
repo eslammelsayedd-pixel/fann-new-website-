@@ -935,6 +935,10 @@
     ],
     "related": [
       {
+        "path": "/exhibition-stand-contractor-dubai",
+        "label": "Exhibition stand contractor in Dubai"
+      },
+      {
         "path": "/fit-out-company-dubai",
         "label": "Office and commercial fit-out in Dubai"
       },
@@ -977,6 +981,153 @@
         "url": "https://www.dwtc.com/en",
         "label": "Dubai World Trade Centre official site",
         "note": "Checked 15 October 2026: venue homepage resolves. Your show booking and the current exhibitor manual control submissions, services and deadlines; confirm them through your organiser before relying on any date or rule."
+      }
+    ]
+  },
+  "/exhibition-stand-contractor-dubai": {
+    "title": "Exhibition Stand Contractor Dubai | Design & Build | FANN",
+    "description": "Exhibition stand contractor in Dubai: design, fabrication, installation and dismantling under one agreed scope. See completed FANN stands and send your brief.",
+    "heading": "Exhibition stand contractor in Dubai",
+    "city": "Dubai",
+    "breadcrumb": "Exhibition stand contractor Dubai",
+    "subheading": "One accountable contractor for stand design, fabrication, installation and dismantling in Dubai.",
+    "intro": "FANN is an exhibition stand design and build contractor working with exhibitors in Dubai. The contract starts from your booked venue, hall, stand number and floor plan, and fixes the design, materials, graphics, transport, installation and handover scope before production. FANN is an independent contractor, not an organiser-appointed or official contractor for any Dubai venue or show. Our workshop is in Umm Al Quwain and our office is in Al Barsha, Dubai.",
+    "hero": "/images/stands/5-apollo-tyres-automechanika.webp",
+    "heroAlt": "Apollo Tyres stand at Automechanika, Dubai, 2016, completed by FANN, with product displays and brand identity",
+    "heroCaption": "Completed FANN project: Apollo Tyres at Automechanika, Dubai, 2016. Use it to discuss layout and brand presence; it does not establish a venue appointment or a measured visitor result.",
+    "action": "Send your Dubai stand brief",
+    "sections": [
+      {
+        "heading": "What a stand contractor is responsible for",
+        "text": "A stand contractor takes the agreed design and turns it into a finished stand, then hands it over before the show opens and dismantles it after. A design and build contractor also owns the concept and drawing stage. For your quote, FANN lists design, fabrication, graphics, lighting, furniture, AV coordination, transport, installation, handover checks and dismantling as separate items, so you can see exactly what the contract covers.",
+        "items": [
+          "Agree the full scope in writing before production starts.",
+          "Identify organiser services, utilities and approvals as separate items supplied by others.",
+          "Name who is responsible for on-site changes and how they are priced."
+        ]
+      },
+      {
+        "heading": "One contractor or several suppliers",
+        "text": "Splitting design, fabrication and installation across separate suppliers can work, but every gap between them becomes your risk: the designer blames the fabricator, the fabricator blames the installer. A single design and build contractor carries one scope and one handover. If you compare both routes, compare them on identical scope and identical responsibility, not on headline price."
+      },
+      {
+        "heading": "Contractor or agency: check who actually builds",
+        "text": "Some companies selling stands in Dubai subcontract the build. Ask where the stand is fabricated and who employs the installation crew. FANN fabricates in its own workshop in Umm Al Quwain. Whoever you choose, ask the same question and visit the workshop if the answer matters to your decision."
+      },
+      {
+        "heading": "What to send a contractor for a quote",
+        "text": "The fastest route to a useful quote is the information a fabricator actually needs. A show name alone is not enough: the same exhibition can run in different halls with different access, build-up windows and service arrangements. Send what you have; booking details can follow.",
+        "items": [
+          "Booked venue, hall, stand number, dimensions and open sides.",
+          "Shell scheme or space-only allocation, plus the current floor plan if available.",
+          "Brand files, product list, display quantities and any storage or meeting needs.",
+          "Your deadline and the current exhibitor manual when available."
+        ]
+      },
+      {
+        "heading": "Contract items to fix before production",
+        "text": "Dubai venues and organisers set their own submission, service-order, access and build-up arrangements, and public show dates are not build-up or dismantling windows. Fix the operational items in writing: submission responsibilities, drawing-approval sequence, utility and service orders, change costs, handover condition and snag checks. Confirm the current exhibitor manual through your booking before fixing dates.",
+        "items": [
+          "Compare contractor quotes on identical scope, not headline price.",
+          "Check who orders and pays for utilities and organiser services.",
+          "Confirm the handover condition and snag-check arrangement before the show opens."
+        ]
+      }
+    ],
+    "proofHeading": "Completed Dubai stands from the FANN archive",
+    "proofNote": "These are completed Dubai stands from FANN's supplied project archive, with the years recorded in that archive. They are layout and finish references for your brief, not evidence of a current venue appointment, material grade, structural capacity or measured visitor result.",
+    "proofLinkLabel": "View project reference",
+    "proof": [
+      {
+        "path": "/portfolio/apollo-tyres-automechanika",
+        "image": "/images/stands/5-apollo-tyres-automechanika.webp",
+        "name": "Apollo Tyres - Automechanika",
+        "location": "Dubai, 2016",
+        "text": "Completed stand with product displays and brand identity for a tyre exhibitor. Use it to discuss how products are presented; share your own product dimensions rather than copying another exhibitor's layout."
+      },
+      {
+        "path": "/portfolio/saudi-ceramics-big-5",
+        "image": "/images/stands/4-saudi-ceramics-big-5.webp",
+        "name": "Saudi Ceramics - The Big 5",
+        "location": "Dubai, 2019",
+        "text": "Completed stand for a building-materials exhibitor at The Big 5. Use it to discuss surface finishes and product zoning for heavy or large-format samples."
+      },
+      {
+        "path": "/portfolio/awazel-big-5",
+        "image": "/images/stands/3-awazel-big-5.webp",
+        "name": "Awazel - The Big 5",
+        "location": "Dubai, 2012",
+        "text": "An earlier completed Big 5 stand from the archive. It shows how long FANN has been building for Dubai construction-sector shows; it is not evidence of current specifications or approvals."
+      }
+    ],
+    "proposalHeading": "Turn your booking into a scoped stand proposal",
+    "proposalText": "Start with your name and one contact method. Add the venue, hall, stand number, dimensions, open sides, floor plan, product list and deadline if known. The quote form lets you add a floor plan optionally.",
+    "faqs": [
+      {
+        "question": "What does an exhibition stand contractor in Dubai do?",
+        "answer": "A stand contractor fabricates and installs the physical stand: structure, finishes, graphics, lighting and furniture, then dismantles it after the show. A design and build contractor also owns the concept and drawing stage. The contract should state which parts are included."
+      },
+      {
+        "question": "How do I choose between stand contractors in Dubai?",
+        "answer": "Ask each contractor the same questions: where is the stand fabricated, who installs it, what does the quote include and exclude, and who handles submissions. Compare itemised quotes on identical scope, and ask for completed project references with verifiable shows and years."
+      },
+      {
+        "question": "Do contractors handle venue submissions and approvals?",
+        "answer": "FANN coordinates venue submissions as part of the agreed build scope, and the proposal identifies submission responsibility and the drawing-approval sequence. Requirements depend on the venue and organiser. Coordinating a submission is not a guarantee of approval, and your booking and the current exhibitor manual control the rules."
+      },
+      {
+        "question": "What should the contract fix before production starts?",
+        "answer": "The agreed scope line by line: design, materials, finishes, graphics, lighting, furniture, transport, installation, handover checks and dismantling, with organiser services, utilities and AV marked as included, excluded or supplied by others. Fix change costs, submission responsibilities, handover condition and snag checks before production."
+      },
+      {
+        "question": "Do you have completed Dubai stand references?",
+        "answer": "Yes. The supplied FANN archive includes Apollo Tyres at Automechanika, Dubai 2016, Saudi Ceramics at The Big 5, Dubai 2019, and Awazel at The Big 5, Dubai 2012. The photographs support layout and finish discussion, not capacity, approval or results claims."
+      },
+      {
+        "question": "Is FANN an official or appointed contractor?",
+        "answer": "FANN is an independent exhibition stand design and build contractor. This page does not claim an organiser appointment, venue accreditation or official-contractor status for any Dubai show or venue."
+      }
+    ],
+    "related": [
+      {
+        "path": "/exhibition-stand-builders-dubai",
+        "label": "Exhibition stand builders in Dubai"
+      },
+      {
+        "path": "/exhibition-stand-design-dubai",
+        "label": "Exhibition stand design company in Dubai"
+      },
+      {
+        "path": "/services/custom-exhibition-stands-dubai",
+        "label": "Custom exhibition stand design and build service"
+      },
+      {
+        "path": "/services/exhibition-stand-fabrication-dubai",
+        "label": "Exhibition stand fabrication in Dubai"
+      },
+      {
+        "path": "/how-to-choose-exhibition-stand-builder-dubai",
+        "label": "How to choose an exhibition stand builder"
+      },
+      {
+        "path": "/insights/exhibition-stand-brief-checklist",
+        "label": "The stand brief checklist for an accurate quote"
+      },
+      {
+        "path": "/events-calendar",
+        "label": "Exhibition dates and venue calendar"
+      },
+      {
+        "path": "/portfolio",
+        "label": "FANN project portfolio"
+      }
+    ],
+    "sourcesHeading": "Venue source and planning limits",
+    "sources": [
+      {
+        "url": "https://www.dwtc.com/en",
+        "label": "Dubai World Trade Centre official site",
+        "note": "Checked 9 December 2026: venue homepage resolves. Your show booking and the current exhibitor manual control submissions, services and deadlines; confirm them through your organiser before relying on any date or rule."
       }
     ]
   },
