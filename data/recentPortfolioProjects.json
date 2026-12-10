@@ -1,5 +1,23 @@
 [
  {
+  "id": 391,
+  "slug": "hnw-consultancy-gitex-2026",
+  "title": "HNW Consultancy - GITEX Global 2026",
+  "client": "HNW Consultancy",
+  "category": "exhibition",
+  "industry": "Exhibition stands",
+  "location": "Dubai",
+  "year": 2026,
+  "image": "/images/4-gitex-2026-hnw-consultancy-build-up.webp",
+  "description": "FANN stand for HNW Consultancy at GITEX Global 2026, Dubai Exhibition Centre (DEC), Expo City Dubai.",
+  "gallery": [
+   {
+    "image": "/images/4-gitex-2026-hnw-consultancy-build-up.webp",
+    "caption": "HNW Consultancy - GITEX Global 2026 (build-up)"
+   }
+  ]
+ },
+ {
   "id": 388,
   "slug": "government-of-dubai-gitex-2026",
   "title": "Government of Dubai - GITEX Global 2026",
