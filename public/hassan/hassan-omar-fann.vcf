@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Omar;Hassan;;;
+FN:Hassan Omar
+ORG:FANN
+TITLE:Account Manager
+TEL;TYPE=WORK,CELL,VOICE:+971505667502
+EMAIL;TYPE=INTERNET,WORK:sales@fann.ae
+URL:https://fann.ae/
+ADR;TYPE=WORK:;;Office 508\, Dusseldorf Business Center\, Al Barsha;Dubai;
+ ;;United Arab Emirates
+END:VCARD
