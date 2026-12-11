@@ -487,18 +487,19 @@
       }
     ],
     "eventsHeading": "Selected upcoming dates at Dubai Exhibition Centre, Expo City",
-    "eventsNote": "Selected public event dates checked on 22 November 2026 against the organiser and venue sources below. This is not a complete DEC calendar. The GITEX Summit is at DWTC on 7 December; the exhibition dates below are at DEC. Confirm your hall and operational deadlines from your own booking and current exhibitor manual.",
+    "eventsNote": "Selected public show dates checked on 11 December 2026. WHX Dubai and Gulfood each use both DEC and DWTC. Confirm your own venue and hall, and use your exhibitor manual for drawing, build-up and dismantling deadlines. For GISEC, check the official venue and show pages below before relying on a date.",
     "eventsList": [
       {
-        "dates": "8-10 Dec 2026",
-        "name": "Expand North Star Expo",
-        "note": "Dubai Exhibition Centre, Expo City. The associated GITEX Summit is at DWTC on 7 December."
+        "dates": "25-28 Jan 2027",
+        "name": "World Health Expo Dubai (WHX)",
+        "path": "/arab-health-exhibition-stand-design-dubai",
+        "note": "Uses both DEC and DWTC; check your booked hall."
       },
       {
-        "dates": "8-11 Dec 2026",
-        "name": "GITEX Global 2026 exhibition",
-        "path": "/gitex-exhibition-stand-design-dubai",
-        "note": "Dubai Exhibition Centre, Expo City. These are exhibition dates, not the DWTC summit day."
+        "dates": "15-19 Mar 2027",
+        "name": "Gulfood",
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "note": "Uses both DEC and DWTC; check your booked hall."
       }
     ],
     "proofHeading": "Real FANN projects to inform your DEC brief",
@@ -579,27 +580,27 @@
       {
         "url": "https://www.dubaiexhibitioncentre.com/en/about",
         "label": "DEC official venue information",
-        "note": "Checked 22 November 2026: DEC is at Expo City; DWTC operates both DEC and the separate Downtown Dubai venue."
+        "note": "Dubai Exhibition Centre is at Expo City Dubai, separate from Dubai World Trade Centre."
       },
       {
-        "url": "https://www.gitex.com/",
-        "label": "GITEX Global official organiser",
-        "note": "Checked 22 November 2026: exhibition 8-11 December 2026 at DEC, Expo City; summit 7 December at DWTC."
+        "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/travel-venue/",
+        "label": "WHX Dubai: official venue and travel guide",
+        "note": "Confirm which venue and hall appears on your booking."
       },
       {
-        "url": "https://expandnorthstar.com/plan-your-visit-2026",
-        "label": "Expand North Star: official 2026 visit plan",
-        "note": "Checked 22 November 2026: Expand North Star Expo, 8-10 December 2026 at DEC, Expo City."
+        "url": "https://www.gulfood.com/",
+        "label": "Gulfood: official show information",
+        "note": "Confirm your venue allocation with the organiser."
       },
       {
-        "url": "https://www.dubaiexhibitioncentre.com/ar/whats-on/expand-north-star-2026",
-        "label": "DEC official Expand North Star listing",
-        "note": "Checked 22 November 2026: the venue listing agrees on 8-10 December 2026."
+        "url": "https://www.dubaiexhibitioncentre.com/en/whats-on/gulf-information-security-expo-conference-gisec-2027",
+        "label": "GISEC: official DEC venue listing",
+        "note": "Confirm the date and hall in your current exhibitor booking before arranging the build."
       },
       {
-        "url": "https://www.dubaiexhibitioncentre.com/en/whats-on",
-        "label": "DEC official What's On calendar",
-        "note": "Use the live venue calendar for the wider programme, then confirm your own booking and exhibitor manual."
+        "url": "https://gisec.ae/default.aspx",
+        "label": "GISEC: official organiser site",
+        "note": "Check the current organiser instructions for your booking."
       }
     ]
   }
