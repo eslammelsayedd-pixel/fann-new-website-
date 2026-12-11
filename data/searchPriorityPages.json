@@ -318,6 +318,12 @@
     "eventsNote": "Selected public event dates checked on 22 November 2026 against the organiser and venue sources below. This is not a complete DWTC calendar. Show dates are not drawing, service-order, build-up or dismantling deadlines; use your booking and current exhibitor manual for those.",
     "eventsList": [
       {
+        "dates": "12-14 Jan 2027",
+        "name": "Intersec Global",
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "note": "Dubai World Trade Centre. Public show dates only; confirm your hall and submission deadlines in your exhibitor booking."
+      },
+      {
         "dates": "23-26 Nov 2026",
         "name": "Big 5 Global",
         "path": "/big-5-exhibition-stand-design-dubai",
@@ -413,6 +419,11 @@
     ],
     "sourcesHeading": "Venue planning sources",
     "sources": [
+      {
+        "url": "https://www.dwtc.com/en/events/intersec-global-2027/",
+        "label": "DWTC: Intersec Global 2027",
+        "note": "Checked 11 December 2026: 12-14 January 2027 at Dubai World Trade Centre. Confirm build-up and stand submission deadlines in your exhibitor booking."
+      },
       {
         "url": "https://www.dwtc.com/en/events/big-5-global-2026/",
         "label": "DWTC: Big 5 Global 2026",
