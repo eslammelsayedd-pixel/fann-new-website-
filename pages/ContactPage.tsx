@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import AnimatedPage from '../components/AnimatedPage';
 import SEO from '../components/SEO';
 import { submitLead } from '../lib/submitLead';
@@ -33,8 +34,21 @@ const projectBriefs = {
   'Commercial fit-out': 'Include the location, type and approximate size of the space, the work needed and your target handover date.',
 } as const;
 
+const fitOutBriefFragment = '#commercial-fit-out-brief';
+
 const ContactPage: React.FC = () => {
-  const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>('');
+  const { hash } = useLocation();
+  const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>(() =>
+    hash === fitOutBriefFragment ? 'Commercial fit-out' : ''
+  );
+
+  useEffect(() => {
+    if (hash === fitOutBriefFragment) {
+      const heading = document.getElementById('commercial-fit-out-brief');
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: 'start' });
+    }
+  }, [hash]);
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -177,7 +191,7 @@ const ContactPage: React.FC = () => {
                     </div>
                 ) : (
                     <>
-                        <h2 className="text-3xl font-serif text-white mb-8" style={{ fontWeight: 600}}>Send a Message</h2>
+                        <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-8 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
                         <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
                            <div>
