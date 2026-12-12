@@ -90,6 +90,11 @@ export function buyerPageSchema(path, page) {
  }
 
  if (page.eventsList) page.eventsList = upcomingVenueEvents(page.eventsList);
+ // The label is for the venue calendar, not the past ADIPEC event detail.
+ if (path === '/adnec-exhibition-stand-design-abu-dhabi') {
+  page.sources = page.sources.map(source => source.label === 'ADNEC Centre event listing'
+   ? {...source, url: 'https://www.adnec.ae/en/eventlisting'} : source);
+ }
  // Repair stale related destinations without creating duplicate show pages.
  const relatedRepairs = {
   '/arabplast-exhibition-stand-design-dubai': {'/automechanika-dubai-exhibition-stand-design': {path: '/automechanika-dubai-exhibition-stand-design-dubai', label: 'Automechanika Dubai stand design'}},
