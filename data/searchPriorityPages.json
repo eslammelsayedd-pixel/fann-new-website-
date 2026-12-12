@@ -592,6 +592,11 @@
     "sourcesHeading": "Venue planning sources",
     "sources": [
       {
+        "url": "https://www.dubaiexhibitioncentre.com/en/whats-on",
+        "label": "DEC official What's On calendar",
+        "note": "Use the venue calendar for other shows. Confirm your booked hall and operational deadlines in your current exhibitor manual."
+      },
+      {
         "url": "https://www.dubaiexhibitioncentre.com/en/about",
         "label": "DEC official venue information",
         "note": "Dubai Exhibition Centre is at Expo City Dubai, separate from Dubai World Trade Centre."
