@@ -378,6 +378,15 @@ const ExhibitionGuidePage: React.FC = () => {
                         </div>
                     )}
 
+                    {step < 4 && (
+                        <div className="mx-auto mb-8 max-w-2xl text-center">
+                            <p className="mb-2 text-sm text-gray-300">Already have your show, venue and stand size? You can send your brief without generating a plan.</p>
+                            <Link to="/exhibition-stand-quote" className="inline-flex min-h-[48px] items-center px-3 font-semibold text-fann-gold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                                Share your stand brief
+                            </Link>
+                        </div>
+                    )}
+
                     {step < 4 ? renderOnboarding() : guide && (
                         <div className="max-w-6xl mx-auto">
                             
