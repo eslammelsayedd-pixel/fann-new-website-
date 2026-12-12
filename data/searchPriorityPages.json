@@ -315,7 +315,7 @@
       }
     ],
     "eventsHeading": "Selected upcoming dates at Dubai World Trade Centre",
-    "eventsNote": "Selected public event dates checked on 22 November 2026 against the organiser and venue sources below. This is not a complete DWTC calendar. Show dates are not drawing, service-order, build-up or dismantling deadlines; use your booking and current exhibitor manual for those.",
+    "eventsNote": "Selected public event dates checked on 12 December 2026. This is not a complete DWTC calendar. Show dates are not drawing, service-order, build-up or dismantling deadlines; use your booking and current exhibitor manual for those.",
     "eventsList": [
       {
         "dates": "12-14 Jan 2027",
@@ -324,16 +324,16 @@
         "note": "Dubai World Trade Centre. Public show dates only; confirm your hall and submission deadlines in your exhibitor booking."
       },
       {
-        "dates": "23-26 Nov 2026",
-        "name": "Big 5 Global",
-        "path": "/big-5-exhibition-stand-design-dubai",
-        "note": "Dubai World Trade Centre. Dates agree on the organiser and DWTC event pages."
+        "dates": "19-21 Jan 2027",
+        "name": "AEEDC Dubai",
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "note": "Dubai World Trade Centre. Confirm your hall, stand number and submission deadlines in your booking."
       },
       {
-        "dates": "7 Dec 2026",
-        "name": "GITEX Global Summit",
-        "path": "/gitex-exhibition-stand-design-dubai",
-        "note": "Summit day at DWTC. The GITEX exhibition is at DEC, Expo City, on 8-11 December."
+        "dates": "25-28 Jan 2027",
+        "name": "World Health Expo Dubai (WHX)",
+        "path": "/arab-health-exhibition-stand-design-dubai",
+        "note": "Uses both DWTC and DEC, Expo City. Confirm your booked venue and hall before planning the stand."
       }
     ],
     "proofHeading": "Real FANN projects to inform your DWTC brief",
@@ -423,6 +423,16 @@
         "url": "https://www.dwtc.com/en/events/intersec-global-2027/",
         "label": "DWTC: Intersec Global 2027",
         "note": "Checked 11 December 2026: 12-14 January 2027 at Dubai World Trade Centre. Confirm build-up and stand submission deadlines in your exhibitor booking."
+      },
+      {
+        "url": "https://dwtc.com/en/events/uae-international-dental-conference-and-arab-dental-exhibition-aeedc-dubai-2027/",
+        "label": "DWTC: AEEDC Dubai 2027",
+        "note": "Venue dates: 19-21 January 2027 at Dubai World Trade Centre."
+      },
+      {
+        "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/",
+        "label": "WHX Dubai official venue and dates FAQ",
+        "note": "Organiser confirms 25-28 January 2027, across DWTC and DEC, Expo City."
       },
       {
         "url": "https://www.dwtc.com/en/events/big-5-global-2026/",
