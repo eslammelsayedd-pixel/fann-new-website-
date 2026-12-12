@@ -89,6 +89,11 @@ export function buyerPageSchema(path, page) {
   page.proofNote = "Completed stands from the FANN project archive include Mutaba Food Industries Group, Leiva and Russia Pavilion at Gulfood 2025, alongside earlier references below. The photographs show layouts and visible features, not material specifications, structural capacity, measured visitor results or a current organiser appointment.";
  }
 
+ if (path === '/gulfood-exhibition-stand-design-dubai') {
+  page.related = page.related.flatMap(link => link.path === '/dwtc-exhibition-stand-design-dubai'
+   ? [link, {path: '/dec-expo-city-exhibition-stand-design-dubai', label: 'Plan a stand at Dubai Exhibition Centre, Expo City'}] : [link]);
+  page.sources = [{url: 'https://www.gulfood.com/exhibitor-welcome', label: 'Gulfood official exhibitor hub and venue sector map', note: 'Use the sector map to see the published venue split. Your exhibitor booking confirms your hall and allocated stand.'}, ...page.sources];
+ }
  if (page.eventsList) page.eventsList = upcomingVenueEvents(page.eventsList);
  // The label is for the venue calendar, not the past ADIPEC event detail.
  if (path === '/adnec-exhibition-stand-design-abu-dhabi') {
