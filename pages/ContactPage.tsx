@@ -178,7 +178,7 @@ const ContactPage: React.FC = () => {
                 ) : (
                     <>
                         <h2 className="text-3xl font-serif text-white mb-8" style={{ fontWeight: 600}}>Send a Message</h2>
-                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6">
+                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
                            <div>
                                <input type="text" name="name" placeholder="Your Name" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
@@ -187,7 +187,7 @@ const ContactPage: React.FC = () => {
                                <input type="email" name="email" placeholder="Your Work Email" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
                            </div>
                            <div>
-                               <PhoneInput name="phone" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <PhoneInput name="phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName="w-full sm:w-52 sm:shrink-0 bg-fann-charcoal border border-white/10 rounded-md px-3 py-3 text-white focus:outline-none focus:border-fann-gold" className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
                            </div>
                            <div className="space-y-2 text-sm">
                                <label htmlFor="contact-project-type" className="block font-medium">Project type <span className="text-gray-400">(optional)</span></label>
