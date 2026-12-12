@@ -27,7 +27,14 @@ const slideInFromRight = {
   visible: { x: 0, opacity: 1, transition: { type: "spring", stiffness: 40, duration: 0.8 } },
 } as const;
 
+const projectBriefs = {
+  'Exhibition stand': 'Include the exhibition name, city or venue, dates, stand size and hall or stand number if assigned.',
+  'Event production': 'Include the event date, venue or city, expected audience and the structures or setup you need.',
+  'Commercial fit-out': 'Include the location, type and approximate size of the space, the work needed and your target handover date.',
+} as const;
+
 const ContactPage: React.FC = () => {
+  const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>('');
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +55,7 @@ const ContactPage: React.FC = () => {
     if (!isWorkEmail(email)) { setError(WORK_EMAIL_ERROR); setIsSending(false); return; }
 
     try {
-        await submitLead({ formType: 'Contact form', name, email, phone: (formData.get('phone') as string) || '', phoneCountry: (formData.get('phoneCountry') as string) || 'AE', message, details: { heardAbout: formData.get('heardAbout') || '', heardAboutOther: formData.get('heardAbout') === 'Other' ? formData.get('heardAboutOther') || '' : '' }, website: (formData.get('website') as string) || '' });
+        await submitLead({ formType: 'Contact form', name, email, phone: (formData.get('phone') as string) || '', phoneCountry: (formData.get('phoneCountry') as string) || 'AE', message, details: { ...(projectType ? { 'Project type': projectType } : {}), heardAbout: formData.get('heardAbout') || '', heardAboutOther: formData.get('heardAbout') === 'Other' ? formData.get('heardAboutOther') || '' : '' }, website: (formData.get('website') as string) || '' });
         setIsSent(true);
     } catch (err: any) {
         setError(err.message);
@@ -61,7 +68,7 @@ const ContactPage: React.FC = () => {
     <AnimatedPage>
       <SEO
         title="Contact FANN | Get a Quote for Your Project"
-        description="Reach out to FANN's team of design and build experts in Dubai. Contact us for a complimentary consultation on your next exhibition, event, or interior design project."
+        description="Send FANN your exhibition stand, event production or commercial fit-out brief. See what to include so we can understand your UAE project."
       >
         <script type="application/ld+json">
             {JSON.stringify({
@@ -112,7 +119,7 @@ const ContactPage: React.FC = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Contact Us</h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">We'd love to hear about your next project. Reach out to us through any of the channels below.</p>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far.</p>
           </div>
           
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
@@ -171,7 +178,7 @@ const ContactPage: React.FC = () => {
                 ) : (
                     <>
                         <h2 className="text-3xl font-serif text-white mb-8" style={{ fontWeight: 600}}>Send a Message</h2>
-                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6">
+                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
                            <div>
                                <input type="text" name="name" placeholder="Your Name" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
@@ -180,11 +187,19 @@ const ContactPage: React.FC = () => {
                                <input type="email" name="email" placeholder="Your Work Email" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
                            </div>
                            <div>
-                               <PhoneInput name="phone" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <PhoneInput name="phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName="w-full sm:w-52 sm:shrink-0 bg-fann-charcoal border border-white/10 rounded-md px-3 py-3 text-white focus:outline-none focus:border-fann-gold" className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                           </div>
+                           <div className="space-y-2 text-sm">
+                               <label htmlFor="contact-project-type" className="block font-medium">Project type <span className="text-gray-400">(optional)</span></label>
+                               <select id="contact-project-type" name="projectType" value={projectType} onChange={(event) => setProjectType(event.target.value as keyof typeof projectBriefs | '')} className="w-full bg-fann-charcoal border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold">
+                                   <option value="">Select a project type</option>
+                                   {Object.keys(projectBriefs).map((type) => <option key={type} value={type}>{type}</option>)}
+                               </select>
+                               <p id="contact-brief-help" className="text-gray-300" aria-live="polite">{projectType ? projectBriefs[projectType] : 'Tell us where the project is, what you need and when you need it.'}</p>
                            </div>
                            <HeardAboutField />
                            <div>
-                               <textarea name="message" placeholder="Your Message" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
+                               <textarea name="message" aria-describedby="contact-brief-help" placeholder="Your project brief" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
                            </div>
                             {error && <p className="text-red-500 text-sm">{error}</p>}
                            <div>
