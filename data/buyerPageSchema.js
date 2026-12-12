@@ -94,6 +94,13 @@ export function buyerPageSchema(path, page) {
    ? [link, {path: '/dec-expo-city-exhibition-stand-design-dubai', label: 'Plan a stand at Dubai Exhibition Centre, Expo City'}] : [link]);
   page.sources = [{url: 'https://www.gulfood.com/exhibitor-welcome', label: 'Gulfood official exhibitor hub and venue sector map', note: 'Use the sector map to see the published venue split. Your exhibitor booking confirms your hall and allocated stand.'}, ...page.sources];
  }
+ if (path === '/arab-health-exhibition-stand-design-dubai') {
+  page.related = [
+   {path: '/dec-expo-city-exhibition-stand-design-dubai', label: 'Plan your WHX stand at Dubai Exhibition Centre, Expo City'},
+   {path: '/dwtc-exhibition-stand-design-dubai', label: 'Plan your WHX stand at Dubai World Trade Centre'},
+   ...page.related
+  ];
+ }
  if (page.eventsList) page.eventsList = upcomingVenueEvents(page.eventsList);
  // The label is for the venue calendar, not the past ADIPEC event detail.
  if (path === '/adnec-exhibition-stand-design-abu-dhabi') {
