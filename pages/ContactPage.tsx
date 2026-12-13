@@ -18,14 +18,9 @@ const WhatsAppIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     </svg>
 );
 
-const slideInFromLeft = {
-  hidden: { x: -50, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { type: "spring", stiffness: 40, duration: 0.8 } },
-} as const;
-
-const slideInFromRight = {
-  hidden: { x: 50, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { type: "spring", stiffness: 40, duration: 0.8 } },
+const revealContactCard = {
+  hidden: { y: 12, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 40, duration: 0.8 } },
 } as const;
 
 const projectBriefs = {
@@ -139,7 +134,7 @@ const ContactPage: React.FC = () => {
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
             <motion.div 
               className="bg-fann-charcoal-light border border-white/10 p-8 rounded-lg"
-              variants={slideInFromLeft}
+              variants={revealContactCard}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -177,7 +172,7 @@ const ContactPage: React.FC = () => {
 
             <motion.div 
               className="bg-fann-charcoal-light border border-white/10 p-8 rounded-lg"
-              variants={slideInFromRight}
+              variants={revealContactCard}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
