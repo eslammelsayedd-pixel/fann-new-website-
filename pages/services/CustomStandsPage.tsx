@@ -80,6 +80,8 @@ const CustomStandsPage: React.FC = () => (
       <p>A custom stand starts with the space you have and the work it needs to do: product display, visitor flow, meetings or a demonstration area. FANN develops the design and build scope around your stand allocation, brand materials and venue requirements. If a reusable approach is a better fit, we can also discuss <Link to="/services/modular-exhibition-systems-dubai">modular exhibition systems</Link>.</p>
       <p>Our Dubai office coordinates the project; fabrication is supported by our workshop in Umm Al Quwain. We plan the build and installation against your show deadline rather than assuming every venue has the same access or approval process.</p>
 
+      <p>If you know your booked venue, use the <Link to="/dwtc-exhibition-stand-design-dubai">Dubai World Trade Centre stand planning guide</Link> or the <Link to="/dec-expo-city-exhibition-stand-design-dubai">Dubai Exhibition Centre, Expo City stand planning guide</Link>. Use your exhibitor manual for show-specific deadlines and access.</p>
+
       <section aria-labelledby="stand-comparison-title" className="not-prose my-10">
         <h2 id="stand-comparison-title" className="font-serif text-2xl sm:text-3xl text-white mb-4">Compare stand proposals against the same brief</h2>
         <p className="text-gray-300 leading-relaxed mb-6">Use one checklist for each builder so you can compare the same work. Mark every item as included, excluded or supplied by others before approving the quote.</p>
