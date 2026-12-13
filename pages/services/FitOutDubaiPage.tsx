@@ -118,6 +118,7 @@ const FitOutDubaiPage: React.FC = () => {
 
       <h2 id="send-fit-out-brief" tabIndex={-1} className="scroll-mt-28">Send your drawings and scope</h2>
       <p>Email the unit details, current photographs, drawings or BOQ to <a href="mailto:business@fann.ae">business@fann.ae</a>. Add the intended use, access constraints and preferred opening date. Confirm the drawings, finishes and service responsibilities before work is released.</p>
+      <p>Prefer to start without files? <Link to="/contact">Send a written fit-out brief</Link>. The contact form does not accept attachments.</p>
       <p>For specialist spaces, review our <Link to="/restaurant-fit-out-dubai">restaurant</Link>, <Link to="/clinic-fit-out-dubai">clinic</Link> and <Link to="/villa-renovation-dubai">villa renovation</Link> pages. The <Link to="/fit-out-company-dubai">office and commercial fit-out company page</Link> includes further existing office project photographs.</p>
 
       <h2 id="design-concepts">Design concepts</h2>
@@ -141,7 +142,7 @@ const FitOutDubaiPage: React.FC = () => {
       <div className="not-prose my-10 p-8 border border-fann-gold/40 rounded-lg text-center">
         <p className="text-xl text-white font-serif mb-4">Opening a new site or refreshing an existing one? Tell us about it.</p>
         <p className="text-gray-300 mb-6"><a href="mailto:business@fann.ae" className="text-fann-gold">business@fann.ae</a> &middot; <a href="tel:+971505667502" className="text-fann-gold">+971 50 566 7502</a></p>
-        <Link to="/contact" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Send your drawings</Link>
+        <Link to="/contact" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Send a written fit-out brief</Link>
       </div>
 
       <h2>Explore fit-out and renovation services</h2>
