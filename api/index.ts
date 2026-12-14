@@ -1503,8 +1503,8 @@ const SITEMAP_PATHS = [
     '/arab-health-exhibition-stand-design-dubai',
     '/ataya-exhibition-stand-design-abu-dhabi',
     '/abu-dhabi-sustainability-week-stand-design',
-    '/wfes-world-future-energy-summit-stand-design-abu-dhabi',
-    '/whx-dubai-world-health-expo-stand-design',
+    '/wfes-future-energy-summit-stand-design-abu-dhabi',
+    '/whx-dubai-health-expo-stand-design',
     '/exhibition-stand-cost-dubai',
     '/arabian-travel-market-exhibition-stand-design-dubai',
     '/arabplast-exhibition-stand-design-dubai',
@@ -1619,8 +1619,8 @@ function sitemapXml(res: VercelResponse) {
     '/ar/insights/shell-scheme-vs-custom-vs-modular-stands': '2026-11-28',
     '/ataya-exhibition-stand-design-abu-dhabi': '2026-12-14',
     '/abu-dhabi-sustainability-week-stand-design': '2026-12-14',
-    '/wfes-world-future-energy-summit-stand-design-abu-dhabi': '2026-12-14',
-    '/whx-dubai-world-health-expo-stand-design': '2026-12-14',
+    '/wfes-future-energy-summit-stand-design-abu-dhabi': '2026-12-14',
+    '/whx-dubai-health-expo-stand-design': '2026-12-14',
     '/exhibition-stand-cost-dubai': '2026-12-14'
   };
   const moneyPaths = ["/interior-fit-out-dubai", "/commercial-fit-out-dubai", "/villa-renovation-dubai", "/exhibition-stands-abu-dhabi", "/event-setup-dubai", "/modular-vs-custom-exhibition-stands-dubai", "/shell-scheme-upgrade-vs-custom-stand", "/in-house-exhibition-builder-vs-agency"];
