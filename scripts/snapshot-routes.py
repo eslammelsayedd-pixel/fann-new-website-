@@ -20,7 +20,6 @@ for r in routes:
         if not t or len(t)<3 or t in seen: continue
         if el.name in('p','li') and el.find_parent(['a']): continue
         seen.add(t); n+=len(t)
-        if n>6000 and el.name!='h1': continue
         parts.append(f'<{el.name}>{html.escape(t)}</{el.name}>')
     out[r]={'title':s.title.string if s.title else '','description':g('meta[name="description"]'),'image':g('meta[property="og:image"]'),'robots':g('meta[name="robots"]'),'jsonld':ld,'body':'\n'.join(parts)}
     print(r,len(out[r]['body']),out[r]['title'][:70],file=sys.stderr)

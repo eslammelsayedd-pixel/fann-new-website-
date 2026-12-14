@@ -72,14 +72,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, schema, image, noindex, c
         scriptTag.type = 'application/ld+json';
         document.head.appendChild(scriptTag);
       }
-      let output:any=schema;
-      if (['/about','/exhibition-stand-builders-dubai','/how-to-choose-exhibition-stand-builder-dubai'].includes(pathname)) {
-        output=JSON.parse(JSON.stringify(schema));
-        if (!output['@graph']) output={'@context':'https://schema.org','@graph':[output]};
-        let faq=output['@graph'].find((x:any)=>x['@type']==='FAQPage');
-        if(!faq){faq={'@type':'FAQPage',mainEntity:[]};output['@graph'].push(faq)}
-      }
-      scriptTag.innerHTML = JSON.stringify(output);
+      scriptTag.innerHTML = JSON.stringify(schema);
     } else if (scriptTag) {
       scriptTag.remove();
     }
