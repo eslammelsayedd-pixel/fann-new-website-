@@ -26,8 +26,8 @@ const BuyerIntentPage: React.FC = () => {
  <div className="not-prose border border-fann-gold/40 p-6 my-10 rounded-lg"><h2 className="font-serif text-2xl text-fann-gold mb-4">{page.proposalHeading || "Turn the design brief into a scoped proposal"}</h2>{rt(page.proposalText || "Share the show, dimensions, open sides, products and deadlines. Add your floor plan if available.","mb-5")}<Link to={actionPath} className="inline-flex min-h-[48px] items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3">{page.action}</Link></div>
  {path === '/fit-out-company-dubai' && <section className="not-prose border border-fann-gold/40 p-6 my-8 rounded-lg" aria-labelledby="fitout-drawings-title">
   <h2 id="fitout-drawings-title" className="font-serif text-2xl text-fann-gold mb-3">Have a floor plan or drawings?</h2>
-  <p className="mb-4">Email your files to sales@fann.ae with the building name, approximate area, current condition, work needed and target date. If you do not have drawings yet, use the brief form above.</p>
-  <a href="mailto:sales@fann.ae?subject=Dubai%20office%20fit-out%20brief" className="inline-flex min-h-[48px] items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3">Email your fit-out floor plan</a>
+  <p className="mb-4">Email your files to business@fann.ae with the building name, approximate area, current condition, work needed and target date. If you do not have drawings yet, use the brief form above.</p>
+  <a href="mailto:business@fann.ae?subject=Dubai%20office%20fit-out%20brief" className="inline-flex min-h-[48px] items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3">Email your fit-out floor plan</a>
   <p className="text-sm mt-3">Opens your email app. Attach your files before sending. The website contact form does not accept file uploads.</p>
  </section>}
  <FaqAccordion faqs={page.faqs} heading={page.faqHeading}/>
