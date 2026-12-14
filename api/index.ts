@@ -1484,7 +1484,7 @@ const SITEMAP_PATHS = [
   '/our-workshop',
   '/how-to-choose-exhibition-stand-builder-dubai',
   '/about', '/contact', '/privacy-policy',
-  '/insights', '/events-calendar', '/exhibitions/gulfood-manufacturing-2026-stand-planning', '/exhibitions/adipec-2026-stand-planning', '/exhibitions/automechanika-dubai-2026-stand-planning', '/fann-studio', '/book-consultation', '/resources/cost-calculator',
+  '/events-calendar', '/exhibitions/gulfood-manufacturing-2026-stand-planning', '/exhibitions/adipec-2026-stand-planning', '/exhibitions/automechanika-dubai-2026-stand-planning', '/fann-studio', '/book-consultation', '/resources/cost-calculator',
   '/resources/exhibition-guide', '/roi-calculator',
   '/portfolio/icons-of-porsche-2025-dubai', '/portfolio/special-olympics-uae-unified-champion-schools-2025', '/portfolio/national-expression-adek-abu-dhabi', '/fit-out-dubai', '/restaurant-fit-out-dubai', '/clinic-fit-out-dubai', '/villa-renovation-dubai', '/exhibition-stands-abu-dhabi', '/exhibition-stand-design-abu-dhabi', '/exhibition-stand-design-dubai', '/medical-centre-fit-out-dubai', '/ar/exhibition-stands-dubai', '/gitex-exhibition-stand-design-dubai', '/big-5-exhibition-stand-design-dubai',
     '/gulfood-exhibition-stand-design-dubai',
@@ -1501,6 +1501,11 @@ const SITEMAP_PATHS = [
     '/aeedc-exhibition-stand-design-dubai',
     '/airport-show-dubai-exhibition-stand-design',
     '/arab-health-exhibition-stand-design-dubai',
+    '/ataya-exhibition-stand-design-abu-dhabi',
+    '/abu-dhabi-sustainability-week-stand-design',
+    '/wfes-world-future-energy-summit-stand-design-abu-dhabi',
+    '/whx-dubai-world-health-expo-stand-design',
+    '/exhibition-stand-cost-dubai',
     '/arabian-travel-market-exhibition-stand-design-dubai',
     '/arabplast-exhibition-stand-design-dubai',
     '/automechanika-dubai-exhibition-stand-design-dubai',
@@ -1596,12 +1601,30 @@ const SITEMAP_PATHS = [
 function robotsTxt(res: VercelResponse) {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  return res.status(200).send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /fann-studio/*/result\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  return res.status(200).send(`User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /fann-studio/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 }
 function sitemapXml(res: VercelResponse) {
-  const today = new Date().toISOString().slice(0, 10);
+  // Honest per-path lastmod: only dates we can stand behind (article dateModified
+  // values from data/articles.json and the publish dates of newer pages). Paths
+  // without a verified date ship no <lastmod> at all - never today's date faked
+  // across the whole sitemap.
+  const LASTMOD: Record<string, string> = {
+    '/insights/custom-exhibition-stand-process-dubai': '2026-11-28',
+    '/insights/exhibition-stand-brief-checklist': '2026-11-28',
+    '/insights/exhibition-stand-cost-dubai': '2026-12-14',
+    '/insights/custom-vs-modular-exhibition-stand-dubai': '2026-11-28',
+    '/insights/shell-scheme-vs-custom-vs-modular-stands': '2026-11-28',
+    '/ar/insights/exhibition-stand-brief-checklist': '2026-11-28',
+    '/ar/insights/custom-exhibition-stand-process-dubai': '2026-11-28',
+    '/ar/insights/shell-scheme-vs-custom-vs-modular-stands': '2026-11-28',
+    '/ataya-exhibition-stand-design-abu-dhabi': '2026-12-14',
+    '/abu-dhabi-sustainability-week-stand-design': '2026-12-14',
+    '/wfes-world-future-energy-summit-stand-design-abu-dhabi': '2026-12-14',
+    '/whx-dubai-world-health-expo-stand-design': '2026-12-14',
+    '/exhibition-stand-cost-dubai': '2026-12-14'
+  };
   const moneyPaths = ["/interior-fit-out-dubai", "/commercial-fit-out-dubai", "/villa-renovation-dubai", "/exhibition-stands-abu-dhabi", "/event-setup-dubai", "/modular-vs-custom-exhibition-stands-dubai", "/shell-scheme-upgrade-vs-custom-stand", "/in-house-exhibition-builder-vs-agency"];
-  const urls = [...new Set([...SITEMAP_PATHS, ...moneyPaths])].map(p => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod><priority>${p === '/' ? '1.0' : p.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`).join('\n');
+  const urls = [...new Set([...SITEMAP_PATHS, ...moneyPaths])].map(p => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc>${LASTMOD[p] ? `<lastmod>${LASTMOD[p]}</lastmod>` : ''}</url>`).join('\n');
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   return res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);

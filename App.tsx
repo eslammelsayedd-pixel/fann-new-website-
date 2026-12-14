@@ -73,6 +73,11 @@ const App: React.FC = () => {
                         <Route path="/intersec-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/aeedc-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/arab-health-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
+                        <Route path="/ataya-exhibition-stand-design-abu-dhabi" element={<BuyerIntentPage />} />
+                        <Route path="/abu-dhabi-sustainability-week-stand-design" element={<BuyerIntentPage />} />
+                        <Route path="/wfes-world-future-energy-summit-stand-design-abu-dhabi" element={<BuyerIntentPage />} />
+                        <Route path="/whx-dubai-world-health-expo-stand-design" element={<BuyerIntentPage />} />
+                        <Route path="/exhibition-stand-cost-dubai" element={<BuyerIntentPage />} />
                         <Route path="/arabian-travel-market-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/automechanika-dubai-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/adipec-exhibition-stand-design-abu-dhabi" element={<BuyerIntentPage />} />

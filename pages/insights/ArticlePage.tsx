@@ -49,7 +49,7 @@ const ArticlePage: React.FC = () => {
                 description: article.description,
                 datePublished: article.datePublished,
                 dateModified: article.dateModified || article.datePublished,
-                author: { '@type': 'Organization', name: 'FANN', url: 'https://fann.ae/' },
+                author: { '@type': 'Person', name: 'Islam Elsayed', jobTitle: 'Project Director', worksFor: { '@id': 'https://fann.ae/#organization' } },
                 publisher: { '@type': 'Organization', name: 'FANN', url: 'https://fann.ae/', logo: { '@type': 'ImageObject', url: 'https://fann.ae/logo.png' } },
                 mainEntityOfPage: `https://fann.ae${article.path}`,
                 image: `https://fann.ae${article.hero.src}`
