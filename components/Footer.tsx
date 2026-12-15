@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
         <div className="border-t border-white/10 mt-8 pt-6 text-center text-sm text-fann-grey-muted">
-          <p>&copy; {new Date().getFullYear()} FANN. All Rights Reserved. | <Link to="/privacy-policy" className="hover:text-fann-gold">Privacy Policy</Link></p>
+          <p>&copy; {new Date().getFullYear()} FANN. All Rights Reserved. | <Link to="/privacy-policy" className="inline-flex items-center min-h-[44px] hover:text-fann-gold rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold">Privacy Policy</Link></p>
           <OpenAIConsent />
         </div>
       </div>

@@ -182,7 +182,7 @@ const ServicesSection: React.FC = () => (
             <div className="grid md:grid-cols-3 gap-1">
                 <ServiceCard 
                     title="Exhibition Stands" 
-                    description="Custom, modular, and hybrid stands designed to dominate the trade show floor. Full turnkey service from design to dismantling."
+                    description="Custom, modular, and hybrid stands for UAE trade shows. Full turnkey service from design to dismantling."
                     image="/images/cards/service-exhibitions.webp"
                     link="/services/custom-exhibition-stands-dubai"
                     index={1}
@@ -196,7 +196,7 @@ const ServicesSection: React.FC = () => (
                 />
                 <ServiceCard 
                     title="Interior Fit-Out" 
-                    description="Luxury commercial and residential interior design and build. Creating functional, inspiring workspaces and homes."
+                    description="Commercial and residential interior fit-out, designed and built by our own team in our Umm Al Quwain workshop."
                     image="/images/cards/service-fitout.webp"
                     link="/services/interior-fitout-exhibition-spaces-dubai"
                     index={3}
@@ -222,7 +222,7 @@ const WhyChooseUs: React.FC = () => (
                     </ScrollReveal>
                 </div>
                 <div className="lg:col-span-8">
-                    <div className="grid md:grid-cols-2 gap-12">
+                    <div className="grid md:grid-cols-3 gap-12">
                         {[
                             { title: "In-House Fabrication", desc: "Complete control over quality and timelines with our dedicated workshop in Umm Al Quwain." },
                             { title: "Turnkey Management", desc: "A single point of contact for design, build, logistics, and approvals." },
@@ -332,16 +332,14 @@ const CtaSection: React.FC = () => (
                 <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-12">
                     Send your show name, stand size and deadline. You get 3 free stand designs within 48 hours, drawn around your floor plan — then a scoped quote for the build, only if you want it.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                     <Link to="/exhibition-stand-quote">
                         <button className="btn-gold text-sm py-4 px-10">
                             Send your brief — get 3 free designs
                         </button>
                     </Link>
-                    <a href="tel:+971505667502">
-                        <button className="btn-outline text-sm py-4 px-10">
-                            Call +971 50 566 7502
-                        </button>
+                    <a href="tel:+971505667502" className="inline-flex min-h-[48px] items-center text-base font-semibold text-white underline underline-offset-4 decoration-fann-gold hover:text-fann-gold transition-colors">
+                        Call +971 50 566 7502
                     </a>
                 </div>
             </ScrollReveal>

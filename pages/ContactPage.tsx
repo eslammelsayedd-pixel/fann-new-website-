@@ -214,7 +214,7 @@ const ContactPage: React.FC = () => {
                                <label htmlFor="contact-message" className="block text-sm font-medium mb-2">Your project brief</label>
                                <textarea id="contact-message" name="message" aria-describedby="contact-brief-help" placeholder="Your project brief" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
                            </div>
-                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                            {error && <p className="text-red-400 text-sm">{error}</p>}
                            <div>
                                <motion.button 
                                 whileHover={{ scale: 1.05, y: -2 }}

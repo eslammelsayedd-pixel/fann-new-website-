@@ -128,7 +128,7 @@ const CustomStandsPage: React.FC = () => (
       <h2>Request a stand proposal</h2>
       <p>Tell us your <strong>show, venue, stand size and deadline</strong>. Include a floor plan or brief if you have one. Send the brief and you get <strong>3 free stand designs within 48 hours</strong>, then a scoped quote for the build if you want to go ahead.</p>
       <div className="my-8 text-center">
-        <Link to="/exhibition-stand-quote" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider inline-block">Send your show brief</Link>
+        <Link to="/exhibition-stand-quote" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider inline-block">Send your brief — get 3 free designs</Link>
       </div>
       <p lang="ar" dir="rtl"><Link to="/ar/exhibition-stands-dubai" className="text-fann-gold underline">اقرأ دليل أجنحة المعارض باللغة العربية</Link></p>
       <FaqAccordion faqs={faqs} />

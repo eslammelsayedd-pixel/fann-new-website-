@@ -355,7 +355,7 @@ html.light .hover\:border-white\/30:hover { border-color: rgba(23, 23, 23, 0.3);
 
 html.light .placeholder-gray-500::placeholder,
 html.light .placeholder-gray-600::placeholder,
-html.light .input-field::placeholder { color: #8A8378; }
+html.light .input-field::placeholder { color: #5C5442; }
 
 html.light .bg-gray-50 { background-color: #F6F2EA; }
 html.light .bg-gray-700 { background-color: #E8E2D6; }

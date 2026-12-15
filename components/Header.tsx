@@ -113,7 +113,7 @@ const Header: React.FC = () => {
                 <div className="hidden lg:flex items-center gap-4 xl:gap-6">
                     <ThemeToggle />
                     <a href="tel:+971505667502" dir="ltr" className="inline-flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold text-sm font-semibold text-fann-gold hover:text-white transition-colors whitespace-nowrap" aria-label="Call FANN at +971 50 566 7502">+971 50 566 7502</a>
-                    <Link to="/contact" className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start Project</Link>
+                    <Link to="/exhibition-stand-quote" className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Get 3 Free Designs</Link>
                 </div>
 
                 {/* MOBILE TOGGLE */}

@@ -43,7 +43,7 @@ function StandDiagram({ closed }: { closed: string[] }) {
   return <svg viewBox="0 0 48 48" className="h-10 w-10 shrink-0" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="#171717" />{Object.entries(edges).map(([side, points]) => <line key={side} x1={points[0]} y1={points[1]} x2={points[2]} y2={points[3]} stroke={closed.includes(side) ? '#f5f2eb' : '#c9a962'} strokeWidth={closed.includes(side) ? 4 : 2} strokeDasharray={closed.includes(side) ? undefined : '3 3'} />)}</svg>;
 }
 
-const fieldClass = 'mt-1 w-full rounded-sm border border-white/20 bg-[#171717] px-2 py-2.5 text-base text-[#f5f2eb] md:px-3 md:py-3 placeholder:text-white/40 focus:border-[#c9a962] focus:outline-none';
+const fieldClass = 'mt-1 w-full rounded-sm border border-white/20 bg-[#171717] px-2 py-3 text-base text-[#f5f2eb] md:px-3 md:py-3 placeholder:text-[#aaa49b] focus:border-[#c9a962] focus:outline-none';
 
 export default function ExhibitionAdsLandingPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', showName: '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
