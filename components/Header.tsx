@@ -175,8 +175,8 @@ const Header: React.FC = () => {
                             </div>
                         ))}
                         <div className="pt-8 mt-8 border-t border-white/10">
-                            <Link to="/contact" onClick={() => setIsOpen(false)} className="block w-full btn-gold text-center">
-                                Contact Us
+                            <Link to="/exhibition-stand-quote" onClick={() => setIsOpen(false)} className="block w-full btn-gold text-center">
+                                Get 3 Free Designs
                             </Link>
                         </div>
                     </nav>

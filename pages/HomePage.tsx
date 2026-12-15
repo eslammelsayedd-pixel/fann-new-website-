@@ -49,7 +49,7 @@ const ServiceCard: React.FC<{ title: string; description: string; image: string;
     </ScrollReveal>
 );
 
-const ProjectCard: React.FC<{ title: string; category: string; image: string; link?: string }> = ({ title, category, image, link = "/portfolio" }) => {
+const ProjectCard: React.FC<{ title: string; category: string; image: string; link?: string; meta?: string }> = ({ title, category, image, link = "/portfolio", meta }) => {
     const imageRef = useRef<HTMLDivElement>(null);
     const nearViewport = useInView(imageRef, { once: true, margin: '600px 0px' });
     return (
@@ -62,6 +62,7 @@ const ProjectCard: React.FC<{ title: string; category: string; image: string; li
                 <div>
                     <h4 className="text-lg font-serif text-white group-hover:text-fann-gold transition-colors">{title}</h4>
                     <p className="text-sm text-fann-grey-muted uppercase tracking-wider mt-1">{category}</p>
+                    {meta && <p className="text-sm text-gray-400 mt-1">{meta}</p>}
                 </div>
                 <ArrowRight className="text-fann-gold shrink-0" size={18} />
             </div>
@@ -275,6 +276,7 @@ const SelectedWork: React.FC = () => (
                     title={project.title}
                     category={project.category === 'event' ? 'Event project' : project.category === 'interior' ? 'Interior project' : 'Exhibition project'}
                     image={project.image}
+                    meta={[project.location, project.year].filter(Boolean).join(' · ')}
                     link={`/portfolio/${project.slug}`}
                 />)}
             </div>

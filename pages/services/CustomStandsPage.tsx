@@ -64,7 +64,7 @@ const CustomStandsPage: React.FC = () => (
     />
     <ServicePageLayout
       heroImage={heroImage}
-      heroAltText="TREVOS exhibition stand at Light Middle East, Dubai (2023), from FANN's supplied project archive"
+      heroAltText="TREVOS exhibition stand built by FANN at Light Middle East, Dubai (2023)"
       pageTitle="Exhibition Stand Builder & Contractor in Dubai"
       pageDescription="FANN designs, fabricates and installs custom exhibition stands for Dubai shows. The layout and build scope are agreed around your stand allocation, venue requirements and opening date."
       heroAction={{ label: "Send your brief — get 3 free designs", path: "/exhibition-stand-quote" }}

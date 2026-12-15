@@ -36,7 +36,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm text-fann-grey-muted">
               <li><Link to="/resources/exhibition-guide" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Exhibition Success Guide</Link></li>
               <li><Link to="/resources/cost-calculator" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Stand Cost Calculator</Link></li>
-              <li><Link to="/book-consultation" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors font-bold text-fann-gold">Book Free Consultation</Link></li>
+              <li><Link to="/book-consultation" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Book Free Consultation</Link></li>
             </ul>
           </div>
           <div className="md:col-span-12 lg:col-span-3">
