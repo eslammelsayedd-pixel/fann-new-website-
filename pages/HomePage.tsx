@@ -202,7 +202,8 @@ const ServicesSection: React.FC = () => (
                     index={3}
                 />
             </div>
-            </section>
+        </div>
+    </section>
 );
 
 const WhyChooseUs: React.FC = () => (
