@@ -10,6 +10,7 @@
   "year": 2026,
   "image": "/images/4-gitex-2026-hnw-consultancy-build-up.webp",
   "description": "FANN stand for HNW Consultancy at GITEX Global 2026, Dubai Exhibition Centre (DEC), Expo City Dubai.",
+  "scope": "Exhibition stand · GITEX Global 2026 · Dubai Exhibition Centre, Expo City",
   "gallery": [
    {
     "image": "/images/4-gitex-2026-hnw-consultancy-build-up.webp",
@@ -28,6 +29,7 @@
   "year": 2026,
   "image": "/images/1-gitex-2026-government-of-dubai-build-up.webp",
   "description": "FANN stand for the Government of Dubai at GITEX Global 2026, Dubai Exhibition Centre (DEC), Expo City Dubai.",
+  "scope": "Exhibition stand · GITEX Global 2026 · Dubai Exhibition Centre, Expo City",
   "gallery": [
    {
     "image": "/images/1-gitex-2026-government-of-dubai-build-up.webp",
@@ -82,6 +84,7 @@
   "year": 2026,
   "image": "/images/1-adipec-2026-falcor-build-up.webp",
   "description": "FANN stand for FALCOR at ADIPEC 2026, ADNEC Abu Dhabi.",
+  "scope": "Exhibition stand · ADIPEC 2026 · ADNEC Abu Dhabi",
   "gallery": [
    {
     "image": "/images/1-adipec-2026-falcor-build-up.webp",
@@ -122,6 +125,7 @@
   "year": 2026,
   "image": "/images/4-adipec-2026-mitsubishi-build-up-installation.webp",
   "description": "FANN stand for Mitsubishi Heavy Industries at ADIPEC 2026, ADNEC Abu Dhabi.",
+  "scope": "Exhibition stand · ADIPEC 2026 · ADNEC Abu Dhabi",
   "gallery": [
    {
     "image": "/images/4-adipec-2026-mitsubishi-build-up-installation.webp",
@@ -144,6 +148,7 @@
   "year": 2026,
   "image": "/images/1-gulfood-manufacturing-2026-01-heat-and-control-front.webp",
   "description": "FANN stand for Heat and Control at Gulfood Manufacturing, Dubai World Trade Centre.",
+  "scope": "Exhibition stand · Gulfood Manufacturing · Dubai World Trade Centre",
   "gallery": [
    {
     "image": "/images/1-gulfood-manufacturing-2026-01-heat-and-control-front.webp",
@@ -166,6 +171,7 @@
   "year": 2026,
   "image": "/images/3-gulfood-manufacturing-2026-03-ishida.webp",
   "description": "FANN stand for Ishida at Gulfood Manufacturing, Dubai World Trade Centre.",
+  "scope": "Exhibition stand · Gulfood Manufacturing · Dubai World Trade Centre",
   "gallery": [
    {
     "image": "/images/3-gulfood-manufacturing-2026-03-ishida.webp",
@@ -853,6 +859,7 @@
   "location": "",
   "image": "/images/gallery/192-portfolio-p14-01.jpg",
   "description": "Photographs from FANN's Leonardo - Airshow Exhibition Chalet portfolio reference.",
+  "scope": "Exhibition chalet and hospitality interior",
   "gallery": [
    {
     "image": "/images/gallery/192-portfolio-p14-01.jpg",
@@ -878,6 +885,7 @@
   "location": "",
   "image": "/images/gallery/195-portfolio-p15-01.jpg",
   "description": "Photographs from FANN's Dubai Fitness Challenge 30x30 - Event Arch Installation portfolio reference.",
+  "scope": "Event arch installation",
   "gallery": [
    {
     "image": "/images/gallery/195-portfolio-p15-01.jpg",
@@ -1630,6 +1638,7 @@
   "location": "",
   "image": "/images/gallery/253-portfolio-p31-01.jpg",
   "description": "Photographs from FANN's Office Reception and Lounge - Interior Fit-Out portfolio reference.",
+  "scope": "Reception and lounge interior fit-out",
   "gallery": [
    {
     "image": "/images/gallery/253-portfolio-p31-01.jpg",

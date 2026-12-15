@@ -49,7 +49,7 @@ const ServiceCard: React.FC<{ title: string; description: string; image: string;
     </ScrollReveal>
 );
 
-const ProjectCard: React.FC<{ title: string; category: string; image: string; link?: string; meta?: string }> = ({ title, category, image, link = "/portfolio", meta }) => {
+const ProjectCard: React.FC<{ title: string; category: string; image: string; link?: string; meta?: string; scope?: string; index?: number }> = ({ title, category, image, link = "/portfolio", meta, scope, index }) => {
     const imageRef = useRef<HTMLDivElement>(null);
     const nearViewport = useInView(imageRef, { once: true, margin: '600px 0px' });
     return (
@@ -60,9 +60,11 @@ const ProjectCard: React.FC<{ title: string; category: string; image: string; li
             </div>
             <div className="mt-4 flex justify-between items-end">
                 <div>
+                    {typeof index === 'number' && <p className="text-sm font-serif text-fann-gold mb-1">{String(index + 1).padStart(2, '0')}</p>}
                     <h4 className="text-lg font-serif text-white group-hover:text-fann-gold transition-colors">{title}</h4>
                     <p className="text-sm text-fann-grey-muted uppercase tracking-wider mt-1">{category}</p>
                     {meta && <p className="text-sm text-gray-400 mt-1">{meta}</p>}
+                    {scope && <p className="text-sm text-gray-300 mt-1">{scope}</p>}
                 </div>
                 <ArrowRight className="text-fann-gold shrink-0" size={18} />
             </div>
@@ -137,7 +139,7 @@ const HeroSection: React.FC = () => {
 };
 
 const AboutSection: React.FC = () => (
-    <section className="py-24 md:py-32 bg-fann-charcoal border-b border-white/5">
+    <section className="py-24 bg-fann-charcoal border-b border-white/5">
         <div className="container">
             <div className="grid md:grid-cols-2 gap-16 items-center">
                 <ScrollReveal>
@@ -153,9 +155,12 @@ const AboutSection: React.FC = () => (
                         <StatItem value="48 hrs" label="To 3 Free Stand Designs" />
                         <StatItem value="2021" label="Established in Dubai" />
                     </div>
+                    <p className="text-sm text-gray-400 mt-6">
+                        139 of these builds are documented with photographs in our <Link to="/portfolio" className="text-fann-gold underline underline-offset-4">portfolio</Link> — named clients, named shows, real photos.
+                    </p>
                 </ScrollReveal>
                 <ScrollReveal variant="scale" delay={0.2}>
-                    <div className="relative">
+                    <figure className="relative">
                         <img
                             src="/images/workshop/entrance.webp"
                             loading="lazy"
@@ -165,15 +170,30 @@ const AboutSection: React.FC = () => (
                             width={600}
                             height={400}
                         />
-                    </div>
+                        <figcaption className="text-sm text-fann-grey-muted mt-3">FANN's own workshop in Umm Al Quwain — every stand is fabricated here by our own team.</figcaption>
+                    </figure>
                 </ScrollReveal>
+            </div>
+            {/* The FANN Standard, merged into this section (design-hillclimb round 05):
+                one section sells the workshop once, instead of two sections repeating it. */}
+            <div className="grid md:grid-cols-3 gap-12 mt-20 border-t border-white/10 pt-12">
+                {[
+                    { title: "In-House Fabrication", desc: "Complete control over quality and timelines with our dedicated workshop in Umm Al Quwain." },
+                    { title: "Turnkey Management", desc: "A single point of contact for design, build, logistics, and approvals." },
+                    { title: "Strategic Design", desc: "Concepts built around what the stand has to do: product display, visitor flow, meetings and demonstrations." }
+                ].map((item, i) => (
+                    <ScrollReveal key={i} delay={i * 0.1} className="border-l border-white/10 pl-8">
+                        <h3 className="text-xl font-bold mb-3 font-serif text-white">{item.title}</h3>
+                        <p className="text-gray-400 leading-relaxed">{item.desc}</p>
+                    </ScrollReveal>
+                ))}
             </div>
         </div>
     </section>
 );
 
 const ServicesSection: React.FC = () => (
-    <section className="py-32 bg-fann-charcoal">
+    <section className="py-24 bg-fann-charcoal">
         <div className="container">
             <ScrollReveal className="text-center mb-20">
                 <span className="text-fann-gold text-sm font-bold uppercase tracking-widest mb-4 block">Our Expertise</span>
@@ -207,40 +227,6 @@ const ServicesSection: React.FC = () => (
     </section>
 );
 
-const WhyChooseUs: React.FC = () => (
-    <section className="py-32 bg-fann-charcoal text-white border-b border-white/5">
-        <div className="container">
-            <div className="grid lg:grid-cols-12 gap-16">
-                <div className="lg:col-span-4">
-                    <ScrollReveal>
-                        <h2 className="text-4xl md:text-5xl font-serif mb-8">The FANN Standard</h2>
-                        <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                            We don't just build stands; we build reputation. Every project is designed, fabricated and installed by our own team — no hand-offs to unknown subcontractors.
-                        </p>
-                        <Link to="/about" className="text-white font-bold uppercase tracking-widest text-sm border-b border-white pb-1 hover:text-fann-gold hover:border-fann-gold transition-colors">
-                            Learn More About Us
-                        </Link>
-                    </ScrollReveal>
-                </div>
-                <div className="lg:col-span-8">
-                    <div className="grid md:grid-cols-3 gap-12">
-                        {[
-                            { title: "In-House Fabrication", desc: "Complete control over quality and timelines with our dedicated workshop in Umm Al Quwain." },
-                            { title: "Turnkey Management", desc: "A single point of contact for design, build, logistics, and approvals." },
-                            { title: "Strategic Design", desc: "Concepts built around what the stand has to do: product display, visitor flow, meetings and demonstrations." }
-                        ].map((item, i) => (
-                            <ScrollReveal key={i} delay={i * 0.1} className="border-l border-white/10 pl-8">
-                                <h3 className="text-xl font-bold mb-3 font-serif text-white">{item.title}</h3>
-                                <p className="text-gray-400 leading-relaxed">{item.desc}</p>
-                            </ScrollReveal>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-);
-
 // Curated home selection (design-hillclimb round 01): 9 named builds across the three
 // pillars. The full archive lives on /portfolio.
 const selectedWorkSlugs = [
@@ -256,10 +242,11 @@ const selectedWorkSlugs = [
 ];
 
 const SelectedWork: React.FC = () => (
-    <section className="py-32 bg-fann-charcoal border-t border-white/5">
+    <section className="py-24 bg-fann-charcoal border-t border-white/5">
         <div className="container">
             <div className="flex justify-between items-end mb-16">
                 <ScrollReveal>
+                    <span className="text-fann-gold text-sm font-bold uppercase tracking-widest mb-4 block">The Work</span>
                     <h2 className="text-4xl md:text-5xl font-serif text-white">Selected Works</h2>
                 </ScrollReveal>
                 <Link to="/portfolio" className="hidden md:flex items-center gap-2 text-white hover:text-fann-gold transition-colors text-sm font-medium">
@@ -271,12 +258,14 @@ const SelectedWork: React.FC = () => (
                 {projects
                     .filter(project => selectedWorkSlugs.includes(project.slug))
                     .sort((a, b) => selectedWorkSlugs.indexOf(a.slug) - selectedWorkSlugs.indexOf(b.slug))
-                    .map(project => <ProjectCard
+                    .map((project, i) => <ProjectCard
                     key={project.slug}
                     title={project.title}
                     category={project.category === 'event' ? 'Event project' : project.category === 'interior' ? 'Interior project' : 'Exhibition project'}
                     image={project.image}
                     meta={[project.location, project.year].filter(Boolean).join(' · ')}
+                    scope={project.scope}
+                    index={i}
                     link={`/portfolio/${project.slug}`}
                 />)}
             </div>
@@ -326,7 +315,7 @@ const FeaturedResource: React.FC = () => (
 );
 
 const CtaSection: React.FC = () => (
-    <section className="py-32 relative overflow-hidden bg-fann-charcoal">
+    <section className="py-24 relative overflow-hidden bg-fann-charcoal">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="container relative z-10 text-center">
             <ScrollReveal>
@@ -366,7 +355,6 @@ const HomePage: React.FC = () => {
             </section>
             <AboutSection />
             <ServicesSection />
-            <WhyChooseUs />
             <SelectedWork />
             <FeaturedResource />
             <CtaSection />

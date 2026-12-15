@@ -25,6 +25,7 @@ export interface Project {
   image: string; // Thumbnail
   heroImage?: string; // Large banner image
   description: string;
+  scope?: string; // Verified delivered-scope line (design-hillclimb round 05): show/venue or deliverable, from FANN's own project records only
   location: string;
   tags?: string[];
   featured?: boolean;
