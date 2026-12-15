@@ -14,8 +14,8 @@ const MobileActionBar: React.FC = () => (
     <a href="tel:+971505667502" onClick={() => track('call')} className="flex items-center justify-center gap-2 py-4 text-sm font-semibold text-white min-h-[52px]">
       <Phone size={18} className="text-fann-gold" /> Call us
     </a>
-    <Link to="/book-consultation" onClick={() => track('get_quote')} className="flex items-center justify-center gap-2 py-4 text-sm font-bold uppercase tracking-wider bg-fann-gold text-black min-h-[52px]">
-      <FileText size={18} /> Get a quote
+    <Link to="/exhibition-stand-quote" onClick={() => track('get_quote')} className="flex items-center justify-center gap-2 py-4 text-sm font-bold uppercase tracking-wider bg-fann-gold text-black min-h-[52px]">
+      <FileText size={18} /> Free designs
     </Link>
   </div>
 );

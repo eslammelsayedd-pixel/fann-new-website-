@@ -150,7 +150,7 @@ const AboutSection: React.FC = () => (
                     <div className="grid grid-cols-3 gap-8 border-t border-white/10 pt-8">
                         <StatItem value="200+" label="Projects Delivered" />
                         <StatItem value="48 hrs" label="To 3 Free Stand Designs" />
-                        <StatItem value="1" label="Own Workshop, Start to Finish" />
+                        <StatItem value="2021" label="Established in Dubai" />
                     </div>
                 </ScrollReveal>
                 <ScrollReveal variant="scale" delay={0.2}>
@@ -164,9 +164,6 @@ const AboutSection: React.FC = () => (
                             width={600}
                             height={400}
                         />
-                        <div className="absolute -bottom-6 -left-6 bg-fann-charcoal-light p-6 border border-white/10 max-w-xs hidden md:block">
-                            <p className="text-sm text-gray-300 italic">"Precision in every detail, from concept to construction."</p>
-                        </div>
                     </div>
                 </ScrollReveal>
             </div>
@@ -178,8 +175,8 @@ const ServicesSection: React.FC = () => (
     <section className="py-32 bg-fann-charcoal">
         <div className="container">
             <ScrollReveal className="text-center mb-20">
-                <span className="text-fann-gold text-xs font-bold uppercase tracking-widest mb-4 block">Our Expertise</span>
-                <h2 className="text-4xl md:text-5xl font-serif text-white">Comprehensive Design Solutions</h2>
+                <span className="text-fann-gold text-sm font-bold uppercase tracking-widest mb-4 block">Our Expertise</span>
+                <h2 className="text-4xl md:text-5xl font-serif text-white">Three services. One workshop.</h2>
             </ScrollReveal>
 
             <div className="grid md:grid-cols-3 gap-1">
@@ -205,64 +202,7 @@ const ServicesSection: React.FC = () => (
                     index={3}
                 />
             </div>
-            <ScrollReveal className="mt-16 border-t border-white/10 pt-12">
-                <h3 className="text-2xl font-serif text-white mb-3">Explore FANN by show or service</h3>
-                <p className="text-gray-400 mb-8 max-w-2xl">Stand briefs for the UAE's biggest shows, plus the guides and services behind them.</p>
-                <div className="flex flex-wrap gap-3 mb-10">
-                    {[
-                        { label: "GITEX", to: "/gitex-exhibition-stand-design-dubai" },
-                        { label: "Gulfood", to: "/gulfood-exhibition-stand-design-dubai" },
-                        { label: "Big 5", to: "/big-5-exhibition-stand-design-dubai" },
-                        { label: "WETEX", to: "/wetex-exhibition-stand-design-dubai" },
-                        { label: "ADNEC Abu Dhabi", to: "/exhibition-stands-abu-dhabi" },
-                        { label: "Events calendar", to: "/events-calendar" },
-                    ].map(show => (
-                        <Link key={show.to} to={show.to} className="px-5 py-2.5 border border-white/15 text-sm text-gray-300 hover:border-fann-gold hover:text-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">
-                            {show.label}
-                        </Link>
-                    ))}
-                </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[
-                        { title: "Exhibition stand builders in Dubai", to: "/exhibition-stand-builders-dubai", detail: "Design, fabrication, installation and dismantling under one scoped quote." },
-                        { title: "Exhibition stand design Dubai guide", to: "/exhibition-stand-design-dubai", detail: "Visitor journey, graphics and build scope around your allocation, with completed Dubai stands." },
-                        { title: "Abu Dhabi stand design guide", to: "/exhibition-stand-design-abu-dhabi", detail: "Product displays, meeting areas and the details needed for venue submissions." },
-                        { title: "Fit out company in Dubai", to: "/fit-out-company-dubai", detail: "Office and commercial interiors with real archive photographs and a scoped quote." },
-                        { title: "Medical centre fit-out brief", to: "/medical-centre-fit-out-dubai", detail: "Room schedules, specialist interfaces and responsibilities to confirm before pricing." },
-                    ].map(item => (
-                        <Link key={item.to} to={item.to} className="group border border-white/10 p-6 hover:border-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">
-                            <h4 className="text-lg text-white mb-3 group-hover:text-fann-gold">{item.title}</h4>
-                            <p className="text-sm text-gray-400 leading-relaxed">{item.detail}</p>
-                            <span className="text-xs uppercase tracking-widest text-fann-gold mt-5 block">Explore &rarr;</span>
-                        </Link>
-                    ))}
-                    <Link to="/ar/exhibition-stands-dubai" lang="ar" dir="rtl" className="group border border-white/10 p-6 hover:border-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">
-                        <h4 className="text-lg text-white mb-3 group-hover:text-fann-gold">دليل تصميم وتنفيذ أجنحة المعارض في دبي</h4>
-                        <p className="text-sm text-gray-400 leading-relaxed">تبحث عن جناح معرض في دبي؟ اقرأ دليلنا الكامل للتصميم والتنفيذ.</p>
-                        <span className="text-xs uppercase tracking-widest text-fann-gold mt-5 block">اقرأ الدليل &larr;</span>
-                    </Link>
-                </div>
-            </ScrollReveal>
-            <ScrollReveal className="mt-16 border-t border-white/10 pt-12">
-                <h3 className="text-2xl font-serif text-white mb-3">Fit-out and renovation in Dubai</h3>
-                <p className="text-gray-400 mb-8 max-w-2xl">Explore the service that fits your site, see completed FANN projects and prepare the details we need to scope your brief.</p>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[
-                        { title: "Interior fit-out", to: "/fit-out-dubai", detail: "Commercial interiors, project proof and a fit-out briefing checklist." },
-                        { title: "Restaurant fit-out", to: "/restaurant-fit-out-dubai", detail: "Restaurant and hospitality interiors with documented Dubai project references." },
-                        { title: "Clinic fit-out", to: "/clinic-fit-out-dubai", detail: "Healthcare interiors, reception spaces and clinic project references." },
-                        { title: "Villa renovation", to: "/villa-renovation-dubai", detail: "Residential renovation scope, project references and handover planning." },
-                    ].map(service => (
-                        <Link key={service.to} to={service.to} className="group border border-white/10 p-6 hover:border-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">
-                            <h4 className="text-lg text-white mb-3 group-hover:text-fann-gold">{service.title}</h4>
-                            <p className="text-sm text-gray-400 leading-relaxed">{service.detail}</p>
-                            <span className="text-xs uppercase tracking-widest text-fann-gold mt-5 block">Explore service &rarr;</span>
-                        </Link>
-                    ))}
-                </div>
-            </ScrollReveal>
-        </div>
-    </section>
+            </section>
 );
 
 const WhyChooseUs: React.FC = () => (
@@ -275,7 +215,7 @@ const WhyChooseUs: React.FC = () => (
                         <p className="text-gray-400 text-lg leading-relaxed mb-8">
                             We don't just build stands; we build reputation. Every project is designed, fabricated and installed by our own team — no hand-offs to unknown subcontractors.
                         </p>
-                        <Link to="/about" className="text-white font-bold uppercase tracking-widest text-xs border-b border-white pb-1 hover:text-fann-gold hover:border-fann-gold transition-colors">
+                        <Link to="/about" className="text-white font-bold uppercase tracking-widest text-sm border-b border-white pb-1 hover:text-fann-gold hover:border-fann-gold transition-colors">
                             Learn More About Us
                         </Link>
                     </ScrollReveal>
@@ -348,11 +288,10 @@ const SelectedWork: React.FC = () => (
 const FeaturedResource: React.FC = () => (
     <ScrollReveal>
         <section className="py-24 bg-fann-charcoal-light relative overflow-hidden border-y border-white/5">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-fann-gold/10 rounded-full blur-[120px]"></div>
             <div className="container relative z-10">
                 <div className="flex flex-col md:flex-row items-center gap-12">
                     <div className="md:w-1/2">
-                        <span className="text-fann-gold font-bold tracking-widest uppercase text-xs mb-2 block">Free Resource</span>
+                        <span className="text-fann-gold font-bold tracking-widest uppercase text-sm mb-2 block">Free Resource</span>
                         <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">Exhibition Success Guide</h2>
                         <p className="text-gray-400 text-lg mb-8">
                             A practical step-by-step guide to planning your next UAE exhibition: timelines, budgets, approvals and the checklist our team uses on every stand.
@@ -363,15 +302,19 @@ const FeaturedResource: React.FC = () => (
                             </button>
                         </Link>
                     </div>
-                    <div className="md:w-1/2 flex justify-center">
-                        <div className="relative w-64 h-80 bg-gradient-to-br from-gray-800 to-black border border-white/10 rounded-lg shadow-2xl p-6 flex flex-col justify-between">
-                            <div className="text-xs font-bold text-fann-grey-muted uppercase">FANN Intelligence</div>
-                            <div className="text-center">
-                                <div className="text-4xl font-bold text-white mb-2">2026</div>
-                                <div className="text-sm text-fann-gold uppercase tracking-[0.2em]">Future Trends</div>
-                            </div>
-                            <div className="w-full h-1 bg-gradient-to-r from-transparent via-fann-gold to-transparent"></div>
-                        </div>
+                    <div className="md:w-1/2">
+                        <figure>
+                            <img
+                                src="/images/1-gitex-2026-government-of-dubai-build-up.webp"
+                                alt="FANN building the Government of Dubai stand at GITEX Global"
+                                loading="lazy"
+                                decoding="async"
+                                width={600}
+                                height={400}
+                                className="w-full rounded-sm shadow-2xl"
+                            />
+                            <figcaption className="text-sm text-fann-grey-muted mt-3">Build-up: Government of Dubai stand, GITEX Global — fabricated and installed by FANN.</figcaption>
+                        </figure>
                     </div>
                 </div>
             </div>

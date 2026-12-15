@@ -22,28 +22,28 @@ const Footer: React.FC = () => {
           <div className="md:col-span-6 lg:col-span-2">
             <h4 className="font-bold text-fann-grey uppercase tracking-wider mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm text-fann-grey-muted">
-              <li><Link to="/about" className="hover:text-fann-gold transition-colors">About FANN</Link></li>
-              <li><Link to="/how-to-choose-exhibition-stand-builder-dubai" className="hover:text-fann-gold transition-colors">Choosing a Stand Builder</Link></li>
-              <li><Link to="/our-workshop" className="hover:text-fann-gold transition-colors">Our Workshop</Link></li>
-              <li><Link to="/portfolio" className="hover:text-fann-gold transition-colors">Portfolio</Link></li>
-              <li><Link to="/services" className="hover:text-fann-gold transition-colors">Services</Link></li>
-              <li><Link to="/fit-out-dubai" className="hover:text-fann-gold transition-colors">Commercial Fit-Out</Link></li>
-              <li><Link to="/contact" className="hover:text-fann-gold transition-colors">Contact</Link></li>
+              <li><Link to="/about" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">About FANN</Link></li>
+              <li><Link to="/how-to-choose-exhibition-stand-builder-dubai" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Choosing a Stand Builder</Link></li>
+              <li><Link to="/our-workshop" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Our Workshop</Link></li>
+              <li><Link to="/portfolio" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Portfolio</Link></li>
+              <li><Link to="/services" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Services</Link></li>
+              <li><Link to="/fit-out-dubai" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Commercial Fit-Out</Link></li>
+              <li><Link to="/contact" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Contact</Link></li>
             </ul>
           </div>
           <div className="md:col-span-6 lg:col-span-3">
             <h4 className="font-bold text-fann-grey uppercase tracking-wider mb-4">Free Resources</h4>
             <ul className="space-y-2 text-sm text-fann-grey-muted">
-              <li><Link to="/resources/exhibition-guide" className="hover:text-fann-gold transition-colors">Exhibition Success Guide</Link></li>
-              <li><Link to="/resources/cost-calculator" className="hover:text-fann-gold transition-colors">Stand Cost Calculator</Link></li>
-              <li><Link to="/book-consultation" className="hover:text-fann-gold transition-colors font-bold text-fann-gold">Book Free Consultation</Link></li>
+              <li><Link to="/resources/exhibition-guide" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Exhibition Success Guide</Link></li>
+              <li><Link to="/resources/cost-calculator" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">Stand Cost Calculator</Link></li>
+              <li><Link to="/book-consultation" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors font-bold text-fann-gold">Book Free Consultation</Link></li>
             </ul>
           </div>
           <div className="md:col-span-12 lg:col-span-3">
             <h4 className="font-bold text-fann-grey uppercase tracking-wider mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm text-fann-grey-muted">
-              <li><a href="mailto:sales@fann.ae" className="hover:text-fann-gold transition-colors">sales@fann.ae</a></li>
-              <li><a href="tel:+971505667502" className="hover:text-fann-gold transition-colors">+971 50 566 7502</a></li>
+              <li><a href="mailto:sales@fann.ae" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">sales@fann.ae</a></li>
+              <li><a href="tel:+971505667502" className="inline-flex items-center min-h-[44px] hover:text-fann-gold transition-colors">+971 50 566 7502</a></li>
               <li className="font-semibold mt-2 pt-2 border-t border-white/10">Office:</li>
               <li>Office No. 508, Dusseldorf Business Center, Al Barsha, Dubai, UAE</li>
             </ul>

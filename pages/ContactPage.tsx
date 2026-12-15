@@ -191,10 +191,12 @@ const ContactPage: React.FC = () => {
                         <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
                            <div>
-                               <input type="text" name="name" placeholder="Your Name" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <label htmlFor="contact-name" className="block text-sm font-medium mb-2">Your name</label>
+                               <input id="contact-name" type="text" name="name" placeholder="Your Name" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
                            </div>
                            <div>
-                               <input type="email" name="email" placeholder="Your Work Email" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <label htmlFor="contact-email" className="block text-sm font-medium mb-2">Work email</label>
+                               <input id="contact-email" type="email" name="email" placeholder="Your Work Email" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
                            </div>
                            <div>
                                <PhoneInput name="phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName="w-full sm:w-52 sm:shrink-0 bg-fann-charcoal border border-white/10 rounded-md px-3 py-3 text-white focus:outline-none focus:border-fann-gold" className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
@@ -209,7 +211,8 @@ const ContactPage: React.FC = () => {
                            </div>
                            <HeardAboutField />
                            <div>
-                               <textarea name="message" aria-describedby="contact-brief-help" placeholder="Your project brief" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
+                               <label htmlFor="contact-message" className="block text-sm font-medium mb-2">Your project brief</label>
+                               <textarea id="contact-message" name="message" aria-describedby="contact-brief-help" placeholder="Your project brief" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
                            </div>
                             {error && <p className="text-red-500 text-sm">{error}</p>}
                            <div>

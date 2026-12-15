@@ -119,7 +119,7 @@ const Header: React.FC = () => {
                 {/* MOBILE TOGGLE */}
                 <div className="lg:hidden flex items-center gap-4 z-50">
                     <ThemeToggle />
-                    <a href="tel:+971505667502" className="text-fann-gold p-2" aria-label="Call FANN at +971 50 566 7502"><span className="sr-only">+971 50 566 7502</span><span aria-hidden="true">Call</span></a>
+                    <a href="tel:+971505667502" className="text-fann-gold p-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center" aria-label="Call FANN at +971 50 566 7502"><span className="sr-only">+971 50 566 7502</span><span aria-hidden="true">Call</span></a>
                     <button 
                         ref={menuButton}
                         type="button"

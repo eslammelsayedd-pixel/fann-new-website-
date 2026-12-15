@@ -105,14 +105,14 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
 
       {/* Final CTA */}
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-24">
-            <div className="text-center bg-gradient-to-r from-fann-gold/20 to-transparent p-1 rounded-lg border border-fann-gold/20">
-                 <div className="bg-black/40 rounded-lg py-16 px-8">
+            <div className="text-center bg-fann-charcoal-light p-1 rounded-lg border border-fann-gold/30">
+                 <div className="rounded-lg py-16 px-8">
                     <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">Send your brief. Get 3 free designs in 48 hours.</h2>
                     <p className="max-w-2xl mx-auto text-gray-300 mb-8">Tell us your show, venue, stand size and deadline. For exhibition stands, your first 3 designs are free within 48 hours. For events and fit-out, we reply with a scoped quote against your brief — no fixed packages, no invented prices.</p>
-                    <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-                        <Link to="/exhibition-stand-quote" className="inline-flex min-h-[48px] items-center justify-center bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Send Your Brief</Link>
-                        <Link to="/portfolio" className="inline-flex min-h-[48px] items-center justify-center border-2 border-fann-gold text-fann-gold font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">View Our Portfolio</Link>
-                    </div>
+                    <Link to="/exhibition-stand-quote" className="inline-flex min-h-[48px] items-center justify-center bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Send Your Brief</Link>
+                    <p className="mt-6">
+                        <Link to="/portfolio" className="text-fann-gold underline underline-offset-4 text-base">Or see the work first — view our portfolio</Link>
+                    </p>
                  </div>
             </div>
         </section>

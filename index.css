@@ -94,7 +94,7 @@ body {
 
 /* Input Styles - High Contrast */
 .input-field {
-  @apply w-full bg-fann-charcoal-light border border-white/10 py-4 px-4 text-white placeholder-gray-500 transition-all duration-300 focus:outline-none focus:border-fann-gold focus:bg-black rounded-sm font-medium;
+  @apply w-full bg-fann-charcoal-light border border-white/10 py-4 px-4 text-white placeholder-gray-400 transition-all duration-300 focus:outline-none focus:border-fann-gold focus:bg-black rounded-sm font-medium;
 }
 
 /* Link Underline Animation */
@@ -238,7 +238,7 @@ body {
 }
 
 .detail-label {
-  @apply text-[10px] font-bold uppercase tracking-widest text-fann-gold;
+  @apply text-xs font-bold uppercase tracking-widest text-fann-gold;
 }
 
 .detail-value {
