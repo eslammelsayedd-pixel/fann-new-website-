@@ -64,7 +64,7 @@ const Header: React.FC = () => {
                 </Link>
 
                 {/* DESKTOP NAVIGATION */}
-                <nav className="hidden lg:flex items-center space-x-6 xl:space-x-10">
+                <nav className="hidden lg:flex items-center space-x-4 xl:space-x-8">
                     {navLinks.map((link) => (
                         <div key={link.name} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpenDropdown(null); }} onKeyDown={(event) => { if (event.key === 'Escape') { setOpenDropdown(null); (event.currentTarget.querySelector('button') as HTMLButtonElement)?.focus(); } }} className={`relative group h-full ${link.name === 'FANN Studio' ? 'lg:border-l lg:border-white/20 lg:pl-4 xl:pl-8' : ''}`}>
                             {link.children ? (
@@ -73,7 +73,7 @@ const Header: React.FC = () => {
                                     aria-expanded={openDropdown === link.name}
                                     aria-controls={'desktop-nav-' + link.name.toLowerCase().replace(/\s+/g, '-')}
                                     onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
-                                    className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold text-xs font-semibold uppercase tracking-widest text-gray-300 hover:text-fann-gold transition-colors py-2 hover-trigger"
+                                    className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-fann-gold transition-colors py-2 hover-trigger"
                                 >
                                     {link.name}
                                     <ChevronDown size={10} className="opacity-70" />
@@ -81,7 +81,7 @@ const Header: React.FC = () => {
                             ) : (
                                 <NavLink
                                     to={link.path!}
-                                    className={({ isActive }) => `inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold text-xs font-semibold uppercase tracking-widest transition-colors relative link-underline hover-trigger ${
+                                    className={({ isActive }) => `inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold text-sm font-semibold uppercase tracking-wider transition-colors relative link-underline hover-trigger ${
                                         isActive ? 'text-fann-gold' : 'text-gray-300 hover:text-white'
                                     }`}
                                 >
@@ -97,7 +97,7 @@ const Header: React.FC = () => {
                                             <NavLink
                                                 key={child.name}
                                                 to={child.path}
-                                                className="flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold px-4 py-3 text-xs font-medium uppercase tracking-wider text-gray-400 hover:text-fann-gold hover:bg-white/5 transition-colors hover-trigger"
+                                                className="flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold px-4 py-3 text-sm font-medium uppercase tracking-wider text-gray-400 hover:text-fann-gold hover:bg-white/5 transition-colors hover-trigger"
                                             >
                                                 {child.name}
                                             </NavLink>
@@ -112,7 +112,7 @@ const Header: React.FC = () => {
                 {/* RIGHT ACTIONS */}
                 <div className="hidden lg:flex items-center gap-4 xl:gap-6">
                     <ThemeToggle />
-                    <a href="tel:+971505667502" dir="ltr" className="inline-flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold text-xs font-semibold text-fann-gold hover:text-white transition-colors whitespace-nowrap" aria-label="Call FANN at +971 50 566 7502">+971 50 566 7502</a>
+                    <a href="tel:+971505667502" dir="ltr" className="inline-flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold text-sm font-semibold text-fann-gold hover:text-white transition-colors whitespace-nowrap" aria-label="Call FANN at +971 50 566 7502">+971 50 566 7502</a>
                     <Link to="/contact" className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start Project</Link>
                 </div>
 
@@ -149,7 +149,7 @@ const Header: React.FC = () => {
                              <div key={link.name} className={link.name === 'FANN Studio' ? 'border-t border-white/20 pt-6' : ''}>
                                 {link.children ? (
                                     <div className="space-y-4">
-                                        <div className="text-sm font-bold text-gray-500 uppercase tracking-widest border-b border-white/10 pb-2">{link.name}</div>
+                                        <div className="text-sm font-bold text-gray-400 uppercase tracking-widest border-b border-white/10 pb-2">{link.name}</div>
                                         <div className="pl-4 space-y-4 border-l border-white/10">
                                             {link.children.map(child => (
                                                 <NavLink

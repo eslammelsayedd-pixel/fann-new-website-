@@ -1,50 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import SEO from '../components/SEO';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import ScrollReveal from '../components/ScrollReveal';
 import OptimizedImage from '../components/OptimizedImage';
 import { projects } from '../constants';
 
 // --- DATA ---
 
-const heroSlides = [
-    {
-        id: 1,
-        tagline: "Exhibitions",
-        headline: "Architecture for Brands",
-        description: "We design and build custom exhibition stands for GITEX, ADIPEC, Gulfood and other UAE trade shows, from 3D concept to on-site build.",
-        video: "/images/projects/icons-of-porsche/walkthrough.mp4", // Real FANN project: Icons of Porsche stand walkthrough
-        image: "/images/projects/icons-of-porsche/01.webp", // Real FANN project: Icons of Porsche
-        link: "/services/custom-exhibition-stands-dubai"
-    },
-    {
-        id: 2,
-        tagline: "Events",
-        headline: "Immersive Experiences",
-        description: "From corporate summits to product launches, we engineer events that captivate audiences and amplify your message.",
-        video: null,
-        image: "/images/projects/special-olympics-ucs-2025/01.webp", // Real FANN event: Special Olympics UCS 2025
-        link: "/portfolio"
-    },
-    {
-        id: 3,
-        tagline: "Interiors",
-        headline: "Visionary Spaces",
-        description: "Turnkey interior fit-out solutions for commercial headquarters and luxury residential projects across the UAE.",
-        video: null,
-        image: "/images/projects/1-fitout-0154ddac9e41ce9dd7ada0badd457a3dbe38a3f1.webp", // Real FANN interior fit-out
-        link: "/services/interior-fitout-exhibition-spaces-dubai"
-    }
-];
+// Static hero (design-hillclimb round 01, Idea A): one message, one offer, one CTA.
+// Real FANN project: Icons of Porsche stand walkthrough.
+const heroMedia = {
+    video: "/images/projects/icons-of-porsche/walkthrough.mp4",
+    image: "/images/projects/icons-of-porsche/01.webp",
+};
 
 // --- COMPONENTS ---
 
 const StatItem: React.FC<{ value: string; label: string }> = ({ value, label }) => (
     <div className="text-center md:text-left">
         <h3 className="text-4xl md:text-5xl font-serif font-medium text-fann-gold mb-2">{value}</h3>
-        <p className="text-xs uppercase tracking-widest text-gray-400">{label}</p>
+        <p className="text-sm uppercase tracking-widest text-gray-400">{label}</p>
     </div>
 );
 
@@ -55,16 +32,16 @@ const ServiceCard: React.FC<{ title: string; description: string; image: string;
             <OptimizedImage 
                 src={image} 
                 alt={title} 
-                className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105 grayscale-[30%] group-hover:grayscale-0" 
+                className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" 
                 width={400}
                 height={533}
             />
-            <div className="absolute bottom-0 left-0 right-0 p-8 z-20 transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
+            <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
                 <h3 className="text-2xl font-serif text-white mb-3">{title}</h3>
-                <p className="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-2 mb-4">
+                <p className="text-sm text-gray-200 line-clamp-2 mb-4">
                     {description}
                 </p>
-                <div className="flex items-center gap-2 text-fann-gold text-xs uppercase tracking-widest font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                <div className="flex items-center gap-2 text-fann-gold text-sm uppercase tracking-widest font-bold">
                     Explore Service <ArrowRight size={14} />
                 </div>
             </div>
@@ -84,9 +61,9 @@ const ProjectCard: React.FC<{ title: string; category: string; image: string; li
             <div className="mt-4 flex justify-between items-end">
                 <div>
                     <h4 className="text-lg font-serif text-white group-hover:text-fann-gold transition-colors">{title}</h4>
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">{category}</p>
+                    <p className="text-sm text-fann-grey-muted uppercase tracking-wider mt-1">{category}</p>
                 </div>
-                <ArrowRight className="text-gray-600 group-hover:text-fann-gold transform -translate-x-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" size={18} />
+                <ArrowRight className="text-fann-gold shrink-0" size={18} />
             </div>
         </Link>
     </ScrollReveal>
@@ -96,7 +73,6 @@ const ProjectCard: React.FC<{ title: string; category: string; image: string; li
 // --- SECTIONS ---
 
 const HeroSection: React.FC = () => {
-    const [currentSlide, setCurrentSlide] = useState(0);
     const [animateHero, setAnimateHero] = useState(false);
 
     useEffect(() => {
@@ -107,99 +83,53 @@ const HeroSection: React.FC = () => {
         return () => media.removeEventListener('change', update);
     }, []);
 
-    useEffect(() => {
-        if (!animateHero) return;
-        const timer = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-        }, 6000); // Change slide every 6 seconds
-        return () => clearInterval(timer);
-    }, [animateHero]);
-
-    const goToSlide = (index: number) => {
-        setCurrentSlide(index);
-    };
-
     return (
-        <section className="fann-home-hero relative h-screen w-full flex items-center justify-center overflow-hidden bg-fann-charcoal">
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={heroSlides[currentSlide].id}
-                    initial={false}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 1 }}
-                    className="fann-hero-media absolute inset-0 z-0"
-                >
-                    {animateHero && heroSlides[currentSlide].video ? (
-                        <video 
-                            autoPlay 
-                            loop 
-                            muted 
-                            playsInline 
-                            className="w-full h-full object-cover opacity-50"
-                            poster={heroSlides[currentSlide].image}
-                        >
-                            <source src={heroSlides[currentSlide].video} type="video/mp4" /> 
-                        </video>
-                    ) : (
-                        <img
-                            src={heroSlides[currentSlide].image}
-                            alt={heroSlides[currentSlide].headline}
-                            className="w-full h-full object-cover opacity-50"
-                        />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-fann-charcoal via-fann-charcoal/40 to-black/40"></div>
-                </motion.div>
-            </AnimatePresence>
-
-            <div className="container relative z-10 text-center">
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={heroSlides[currentSlide].id}
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: animateHero ? 0.8 : 0 }}
+        <section className="fann-home-hero relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-fann-charcoal">
+            <div className="fann-hero-media absolute inset-0 z-0">
+                {animateHero ? (
+                    <video
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover opacity-50"
+                        poster={heroMedia.image}
                     >
-                        <span className="inline-block py-1 px-3 border border-white/20 rounded-full text-[10px] uppercase tracking-[0.3em] text-fann-gold mb-6 backdrop-blur-sm">
-                            {heroSlides[currentSlide].tagline}
-                        </span>
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium text-white leading-[1.1] mb-8 tracking-tight">
-                            {heroSlides[currentSlide].headline}
-                        </h1>
-                        <p className="max-w-2xl mx-auto text-lg text-gray-200 font-light leading-relaxed mb-12">
-                            {heroSlides[currentSlide].description}
-                        </p>
-                        <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-                            <Link to={heroSlides[currentSlide].link}>
-                                <button className="btn-gold min-w-[180px]">
-                                    Learn More
-                                </button>
-                            </Link>
-                            <Link to="/fann-studio">
-                                <button className="btn-outline min-w-[180px]">
-                                    Launch Studio
-                                </button>
-                            </Link>
-                        </div>
-                    </motion.div>
-                </AnimatePresence>
+                        <source src={heroMedia.video} type="video/mp4" />
+                    </video>
+                ) : (
+                    <img
+                        src={heroMedia.image}
+                        alt="FANN exhibition stand built for Icons of Porsche, Dubai"
+                        className="w-full h-full object-cover opacity-50"
+                    />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-fann-charcoal via-fann-charcoal/40 to-black/40"></div>
             </div>
 
-            {/* Slider Navigation Dots */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
-                {heroSlides.map((slide, index) => (
-                    <button
-                        key={slide.id}
-                        onClick={() => goToSlide(index)}
-                        className={`transition-all duration-300 rounded-full ${
-                            currentSlide === index 
-                            ? 'w-3 h-3 bg-fann-gold' 
-                            : 'w-2 h-2 bg-white/30 hover:bg-white/50'
-                        }`}
-                        aria-label={`Go to slide ${index + 1}`}
-                    />
-                ))}
+            <div className="container relative z-10 text-center py-32">
+                <span className="inline-block py-1.5 px-4 border border-white/20 rounded-full text-xs uppercase tracking-[0.25em] text-fann-gold mb-6 backdrop-blur-sm">
+                    Exhibition Stand Contractor — Dubai &amp; Abu Dhabi
+                </span>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-medium text-white leading-[1.1] mb-8 tracking-tight">
+                    Exhibition stands, designed and built in our own UAE workshop
+                </h1>
+                <p className="max-w-2xl mx-auto text-lg text-gray-200 font-light leading-relaxed mb-6">
+                    FANN designs, builds and installs custom stands for GITEX, ADIPEC, Gulfood and other UAE trade shows — plus event builds and interior fit-out — from 3D concept to on-site handover.
+                </p>
+                <p className="max-w-2xl mx-auto text-lg md:text-xl text-fann-gold font-semibold leading-relaxed mb-12">
+                    Send your show name, stand size and brief — get 3 free stand designs within 48 hours.
+                </p>
+                <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <Link to="/exhibition-stand-quote">
+                        <button className="btn-gold min-w-[220px]">
+                            Send your brief — get 3 free designs
+                        </button>
+                    </Link>
+                    <a href="tel:+971505667502" className="inline-flex min-h-[48px] items-center text-base font-semibold text-white underline underline-offset-4 decoration-fann-gold hover:text-fann-gold transition-colors">
+                        Call +971 50 566 7502
+                    </a>
+                </div>
             </div>
         </section>
     );
@@ -211,16 +141,16 @@ const AboutSection: React.FC = () => (
             <div className="grid md:grid-cols-2 gap-16 items-center">
                 <ScrollReveal>
                     <h2 className="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">
-                        Transforming spaces into <span className="text-fann-gold italic">experiences</span>.
+                        One team designs it. <span className="text-fann-gold italic">Our own workshop builds it.</span>
                     </h2>
                     <p className="text-gray-400 text-lg leading-relaxed mb-8 font-light">
-                        FANN is a design and build company based in Dubai, with its own workshop in Umm Al Quwain. We specialize in three core pillars: <strong>Exhibitions, Corporate Events, and Interior Design</strong>. Our integrated approach combines architectural discipline with creative flair, ensuring every project is not just built, but crafted to perfection.
+                        FANN is a design and build company based in Dubai, with its own workshop in Umm Al Quwain. We specialize in three core pillars: <strong>Exhibitions, Corporate Events, and Interior Design</strong>. Design, fabrication and installation sit under one roof, so the team that draws your stand is the team that builds and installs it.
                     </p>
                     <Link to="/our-workshop" className="inline-block text-fann-gold underline underline-offset-4 mb-8">See our workshop</Link>
                     <div className="grid grid-cols-3 gap-8 border-t border-white/10 pt-8">
                         <StatItem value="200+" label="Projects Delivered" />
-                        <StatItem value="UAE" label="Projects across the Emirates" />
-                        <StatItem value="In-house" label="Workshop & Warehouse" />
+                        <StatItem value="48 hrs" label="To 3 Free Stand Designs" />
+                        <StatItem value="1" label="Own Workshop, Start to Finish" />
                     </div>
                 </ScrollReveal>
                 <ScrollReveal variant="scale" delay={0.2}>
@@ -230,7 +160,7 @@ const AboutSection: React.FC = () => (
                             loading="lazy"
                             decoding="async"
                             alt="FANN workshop entrance in Umm Al Quwain"
-                            className="w-full rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                            className="w-full rounded-sm shadow-2xl"
                             width={600}
                             height={400}
                         />
@@ -343,7 +273,7 @@ const WhyChooseUs: React.FC = () => (
                     <ScrollReveal>
                         <h2 className="text-4xl md:text-5xl font-serif mb-8">The FANN Standard</h2>
                         <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                            We don't just build stands; we build reputation. Our commitment to quality and reliability sets us apart in the competitive UAE market.
+                            We don't just build stands; we build reputation. Every project is designed, fabricated and installed by our own team — no hand-offs to unknown subcontractors.
                         </p>
                         <Link to="/about" className="text-white font-bold uppercase tracking-widest text-xs border-b border-white pb-1 hover:text-fann-gold hover:border-fann-gold transition-colors">
                             Learn More About Us
@@ -353,9 +283,9 @@ const WhyChooseUs: React.FC = () => (
                 <div className="lg:col-span-8">
                     <div className="grid md:grid-cols-2 gap-12">
                         {[
-                            { title: "In-House Fabrication", desc: "Complete control over quality and timelines with our dedicated workshop." },
+                            { title: "In-House Fabrication", desc: "Complete control over quality and timelines with our dedicated workshop in Umm Al Quwain." },
                             { title: "Turnkey Management", desc: "A single point of contact for design, build, logistics, and approvals." },
-                            { title: "Strategic Design", desc: "Concepts rooted in marketing strategy to maximize your ROI." }
+                            { title: "Strategic Design", desc: "Concepts built around what the stand has to do: product display, visitor flow, meetings and demonstrations." }
                         ].map((item, i) => (
                             <ScrollReveal key={i} delay={i * 0.1} className="border-l border-white/10 pl-8">
                                 <h3 className="text-xl font-bold mb-3 font-serif text-white">{item.title}</h3>
@@ -369,6 +299,20 @@ const WhyChooseUs: React.FC = () => (
     </section>
 );
 
+// Curated home selection (design-hillclimb round 01): 9 named builds across the three
+// pillars. The full archive lives on /portfolio.
+const selectedWorkSlugs = [
+    'hnw-consultancy-gitex-2026',
+    'government-of-dubai-gitex-2026',
+    'mitsubishi-heavy-industries-adipec-2026',
+    'falcor-adipec-2026',
+    'heat-and-control-gulfood-manufacturing-2026',
+    'ishida-gulfood-manufacturing-2026',
+    'leonardo-airshow-exhibition-chalet',
+    'dubai-fitness-challenge-30x30-event-arch-installation',
+    'office-reception-and-lounge-interior-fit-out',
+];
+
 const SelectedWork: React.FC = () => (
     <section className="py-32 bg-fann-charcoal border-t border-white/5">
         <div className="container">
@@ -377,22 +321,25 @@ const SelectedWork: React.FC = () => (
                     <h2 className="text-4xl md:text-5xl font-serif text-white">Selected Works</h2>
                 </ScrollReveal>
                 <Link to="/portfolio" className="hidden md:flex items-center gap-2 text-white hover:text-fann-gold transition-colors text-sm font-medium">
-                    View Exhibition & Event Projects <ArrowRight size={16} />
+                    View All Projects <ArrowRight size={16} />
                 </Link>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {projects.map(project => <ProjectCard
+                {projects
+                    .filter(project => selectedWorkSlugs.includes(project.slug))
+                    .sort((a, b) => selectedWorkSlugs.indexOf(a.slug) - selectedWorkSlugs.indexOf(b.slug))
+                    .map(project => <ProjectCard
                     key={project.slug}
                     title={project.title}
-                    category={project.category === 'event' ? 'Event project' : 'Exhibition project'}
+                    category={project.category === 'event' ? 'Event project' : project.category === 'interior' ? 'Interior project' : 'Exhibition project'}
                     image={project.image}
                     link={`/portfolio/${project.slug}`}
                 />)}
             </div>
-            
+
             <div className="mt-12 text-center md:hidden">
-                 <Link to="/portfolio" className="btn-outline inline-block">View Exhibition & Event Projects</Link>
+                 <Link to="/portfolio" className="btn-outline inline-block">View All Projects</Link>
             </div>
         </div>
     </section>
@@ -401,11 +348,11 @@ const SelectedWork: React.FC = () => (
 const FeaturedResource: React.FC = () => (
     <ScrollReveal>
         <section className="py-24 bg-fann-charcoal-light relative overflow-hidden border-y border-white/5">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-900/20 rounded-full blur-[120px]"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-fann-gold/10 rounded-full blur-[120px]"></div>
             <div className="container relative z-10">
                 <div className="flex flex-col md:flex-row items-center gap-12">
                     <div className="md:w-1/2">
-                        <span className="text-purple-400 font-bold tracking-widest uppercase text-xs mb-2 block">Free Resource</span>
+                        <span className="text-fann-gold font-bold tracking-widest uppercase text-xs mb-2 block">Free Resource</span>
                         <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">Exhibition Success Guide</h2>
                         <p className="text-gray-400 text-lg mb-8">
                             A practical step-by-step guide to planning your next UAE exhibition: timelines, budgets, approvals and the checklist our team uses on every stand.
@@ -417,8 +364,8 @@ const FeaturedResource: React.FC = () => (
                         </Link>
                     </div>
                     <div className="md:w-1/2 flex justify-center">
-                        <div className="relative w-64 h-80 bg-gradient-to-br from-gray-800 to-black border border-white/10 rounded-lg shadow-2xl p-6 flex flex-col justify-between transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                            <div className="text-xs font-bold text-gray-500 uppercase">FANN Intelligence</div>
+                        <div className="relative w-64 h-80 bg-gradient-to-br from-gray-800 to-black border border-white/10 rounded-lg shadow-2xl p-6 flex flex-col justify-between">
+                            <div className="text-xs font-bold text-fann-grey-muted uppercase">FANN Intelligence</div>
                             <div className="text-center">
                                 <div className="text-4xl font-bold text-white mb-2">2026</div>
                                 <div className="text-sm text-fann-gold uppercase tracking-[0.2em]">Future Trends</div>
@@ -437,21 +384,21 @@ const CtaSection: React.FC = () => (
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="container relative z-10 text-center">
             <ScrollReveal>
-                <h2 className="text-4xl md:text-6xl font-serif text-white mb-8">Ready to elevate your brand?</h2>
+                <h2 className="text-4xl md:text-6xl font-serif text-white mb-8">Exhibiting soon? Start with 3 free designs.</h2>
                 <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-12">
-                    Let's discuss your upcoming project. Our team of experts is ready to bring your vision to life with precision and style.
+                    Send your show name, stand size and deadline. You get 3 free stand designs within 48 hours, drawn around your floor plan — then a scoped quote for the build, only if you want it.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link to="/book-consultation">
+                    <Link to="/exhibition-stand-quote">
                         <button className="btn-gold text-sm py-4 px-10">
-                            Book Free Consultation
+                            Send your brief — get 3 free designs
                         </button>
                     </Link>
-                    <Link to="/contact">
+                    <a href="tel:+971505667502">
                         <button className="btn-outline text-sm py-4 px-10">
-                            Contact Us
+                            Call +971 50 566 7502
                         </button>
-                    </Link>
+                    </a>
                 </div>
             </ScrollReveal>
         </div>

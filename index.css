@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Reduced motion: no non-essential animation or smooth scrolling (design-hillclimb round 01) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   background-color: rgb(var(--fann-charcoal));
@@ -62,7 +76,7 @@ body {
 
 /* Premium Button */
 .btn-gold {
-  @apply relative overflow-hidden bg-fann-gold text-black font-bold py-3 px-8 transition-all duration-300 rounded-sm uppercase tracking-widest text-xs shadow-md;
+  @apply relative overflow-hidden bg-fann-gold text-black font-bold py-3 px-8 transition-all duration-300 rounded-sm uppercase tracking-widest text-sm shadow-md;
 }
 
 .btn-gold:hover {
@@ -71,7 +85,7 @@ body {
 }
 
 .btn-outline {
-  @apply relative overflow-hidden border border-white/30 text-white font-bold py-3 px-8 transition-all duration-300 rounded-sm uppercase tracking-widest text-xs;
+  @apply relative overflow-hidden border border-white/30 text-white font-bold py-3 px-8 transition-all duration-300 rounded-sm uppercase tracking-widest text-sm;
 }
 
 .btn-outline:hover {

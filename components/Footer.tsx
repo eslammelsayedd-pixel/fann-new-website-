@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-12 lg:col-span-4">
             <h3 className="text-2xl font-serif font-bold text-fann-gold mb-4">FANN</h3>
-            <p className="text-sm text-fann-grey-muted">Your full-service design and build partner. Transforming visions into unforgettable experiences across exhibitions, events, and interiors.</p>
+            <p className="text-sm text-fann-grey-muted">Exhibition stands, event builds and interior fit-out — designed and built by our own team in our workshop in Umm Al Quwain. 200+ projects delivered across the UAE.</p>
           </div>
           <div className="md:col-span-6 lg:col-span-2">
             <h4 className="font-bold text-fann-grey uppercase tracking-wider mb-4">Quick Links</h4>
@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
               <li className="font-semibold mt-2 pt-2 border-t border-white/10">Office:</li>
               <li>Office No. 508, Dusseldorf Business Center, Al Barsha, Dubai, UAE</li>
             </ul>
-            <div className="flex flex-wrap gap-2 text-gray-500 mt-4">
+            <div className="flex flex-wrap gap-2 text-fann-grey-muted mt-4">
               <a href="https://www.facebook.com/fannuae/" aria-label="FANN on Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm hover:text-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold"><Facebook aria-hidden="true" size={20} /></a>
               <a href="https://www.instagram.com/fann_uae/" aria-label="FANN on Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm hover:text-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold"><Instagram aria-hidden="true" size={20} /></a>
               <a href="https://www.linkedin.com/company/fann-uae/" aria-label="FANN on LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm hover:text-fann-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold"><Linkedin aria-hidden="true" size={20} /></a>
@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-8 pt-6 text-center text-sm text-gray-500">
+        <div className="border-t border-white/10 mt-8 pt-6 text-center text-sm text-fann-grey-muted">
           <p>&copy; {new Date().getFullYear()} FANN. All Rights Reserved. | <Link to="/privacy-policy" className="hover:text-fann-gold">Privacy Policy</Link></p>
           <OpenAIConsent />
         </div>

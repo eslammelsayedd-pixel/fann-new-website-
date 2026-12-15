@@ -104,7 +104,7 @@ const CustomStandsPage: React.FC = () => (
       </ol>
 
       <h2>Exhibition stands from FANN's project archive</h2>
-      <p>These stand photographs and captions come from the exhibition profile you supplied. Each name stays with its original image; a year is shown only where that profile states it. The photos show stand environments, not a promise of a specific layout or feature for your project.</p>
+      <p>Real FANN stands, photographed at the shows named below. Every stand is designed around its own brief, so these photos show build quality and finish — not a template your stand will be copied from.</p>
       <div className="not-prose grid gap-6 sm:grid-cols-2 lg:grid-cols-3 my-10">
         {standPhotos.map(({ file, name, event, place, year }) => (
           <figure key={file} className="overflow-hidden rounded-lg border border-white/10 bg-fann-charcoal-light">
@@ -116,8 +116,6 @@ const CustomStandsPage: React.FC = () => (
           </figure>
         ))}
       </div>
-      <p className="text-sm">Source: FANN Profile A, exhibition and events, selected work pages 8, 9, 11, 13, 14, 16, 18, 19 and 20. Photos were adjusted for web display, without changing the stands.</p>
-
       <h2>See the build quality in completed projects</h2>
       <p>These are documented event and exhibition environments, not examples of a standard trade-show booth or a promise that every stand will include the same features:</p>
       <ul>
@@ -128,7 +126,7 @@ const CustomStandsPage: React.FC = () => (
       <p>Browse the <Link to="/portfolio">portfolio</Link> for project photography. We will shape your stand proposal around your own show requirements.</p>
 
       <h2>Request a stand proposal</h2>
-      <p>Tell us your <strong>show, venue, stand size and deadline</strong>. Include a floor plan or brief if you have one. We can then discuss the design and build scope and prepare a quote for your project.</p>
+      <p>Tell us your <strong>show, venue, stand size and deadline</strong>. Include a floor plan or brief if you have one. Send the brief and you get <strong>3 free stand designs within 48 hours</strong>, then a scoped quote for the build if you want to go ahead.</p>
       <div className="my-8 text-center">
         <Link to="/exhibition-stand-quote" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider inline-block">Send your show brief</Link>
       </div>

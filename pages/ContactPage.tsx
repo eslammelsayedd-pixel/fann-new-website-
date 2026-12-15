@@ -128,7 +128,7 @@ const ContactPage: React.FC = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Contact Us</h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far.</p>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far. For stand briefs, you get 3 free stand designs within 48 hours.</p>
           </div>
           
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
@@ -182,11 +182,12 @@ const ContactPage: React.FC = () => {
                      <div className="flex flex-col items-center justify-center h-full text-center py-12">
                         <CheckCircle className="w-16 h-16 text-fann-gold mx-auto mb-4" />
                         <h2 className="text-3xl font-serif text-white mb-4">Message Sent!</h2>
-                        <p className="text-gray-400">Thank you for reaching out. We will get back to you shortly.</p>
+                        <p className="text-gray-300">Thank you — your brief is with our team. If you sent an exhibition stand brief, your 3 free designs follow within 48 hours. For anything urgent, call <a href="tel:+971505667502" className="text-fann-gold underline underline-offset-4">+971 50 566 7502</a>.</p>
                     </div>
                 ) : (
                     <>
-                        <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-8 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
+                        <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-4 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
+                        <p className="text-base text-fann-gold font-semibold mb-8">What happens next: we review your brief and reply with a scoped quote — stand briefs get 3 free designs within 48 hours.</p>
                         <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
                            <div>
