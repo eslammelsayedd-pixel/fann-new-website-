@@ -43,7 +43,7 @@ function StandDiagram({ closed }: { closed: string[] }) {
   return <svg viewBox="0 0 48 48" className="h-10 w-10 shrink-0" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="#171717" />{Object.entries(edges).map(([side, points]) => <line key={side} x1={points[0]} y1={points[1]} x2={points[2]} y2={points[3]} stroke={closed.includes(side) ? '#f5f2eb' : '#c9a962'} strokeWidth={closed.includes(side) ? 4 : 2} strokeDasharray={closed.includes(side) ? undefined : '3 3'} />)}</svg>;
 }
 
-const fieldClass = 'mt-1 w-full rounded-sm border border-white/20 bg-[#171717] px-2 py-2.5 text-base text-[#f5f2eb] md:px-3 md:py-3 placeholder:text-white/40 focus:border-[#c9a962] focus:outline-none';
+const fieldClass = 'mt-1 w-full rounded-sm border !border-[#777] !bg-[#171717] px-3 py-3 text-base !text-[#f5f2eb] placeholder:!text-[#aaa49b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962]';
 
 export default function ExhibitionAdsLandingPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', showName: '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
@@ -102,7 +102,7 @@ export default function ExhibitionAdsLandingPage() {
     { key: 'phone', label: 'Phone', type: 'tel', hint: '+971 50 123 4567' },
     { key: 'email', label: 'Work email', type: 'email', hint: 'you@company.com' },
     { key: 'showName', label: 'Show (optional)', hint: 'e.g. GITEX' },
-    { key: 'standSize', label: 'Size (optional)', hint: 'e.g. 6 x 3 m or 18 sqm' },
+    { key: 'standSize', label: 'Size (optional)', hint: 'e.g. 18 sqm' },
   ];
   return <>
     <SEO title="3 free stand designs within 48 hours" description="Get 3 free stand designs within 48 hours. Choose the design you want, then receive a quote. FANN designs and builds exhibition stands in the UAE." />
@@ -124,17 +124,23 @@ export default function ExhibitionAdsLandingPage() {
           {sent ? <div role="status" className="py-10 text-center"><h2 className="font-serif text-3xl text-[#e1c78d]">Your request has been sent</h2><p className="mt-4 text-[#d4d1cb]">Thank you. FANN will contact you about your brief and 3 free stand designs within 48 hours.</p></div> : <>
             <h2 className="font-serif text-2xl text-[#f5f2eb]">Tell Us About Your Stand</h2>
             <p className="mt-2 text-sm text-[#d4d1cb]">Name, phone and work email are required. Show, stand size, open sides and floor plan are optional. Get 3 free stand designs within 48 hours, then a quote for the design you choose.</p>
-            <form onSubmit={send} className="mt-3 grid grid-cols-2 gap-2 md:mt-5 md:gap-3">
-              {fields.map(({key,label,type='text',hint}) => <React.Fragment key={key}><label className={`text-xs font-medium text-[#e4dfd7] md:text-sm${key === 'phone' ? ' col-span-2' : ''}`}>{label}{['name','phone','email'].includes(key) ? ' *' : ''}{key === 'phone'
-                ? <PhoneInput name="phone" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onCountryChange={c => setForm(f => ({ ...f, phoneCountry: c }))} className={fieldClass} />
-                : <input className={fieldClass} name={key} type={type} placeholder={hint} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : undefined} required={['name','phone','email'].includes(key)} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />}</label>{key === 'email' && <HeardAboutField value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} />}</React.Fragment>)}
-              <div className="col-span-2"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? 'Sending...' : 'Request My 3 Free Designs'}</button>
-              {error && <p role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
-              <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">Your details go to FANN for this request. <Link to="/privacy-policy" className="underline">Privacy policy</Link>.</p></div>
-              <details className="col-span-2 mt-2 border-t border-white/15 pt-3"><summary className="cursor-pointer py-2 text-sm text-[#e1c78d]">Add open sides or floor plan (optional)</summary><div className="mt-3 space-y-4">              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">Open sides (optional)<select name="openSides" className={fieldClass} value={form.openSides} onChange={e => setForm({ ...form, openSides: e.target.value })}><option value="">Select</option>{openSideOptions.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}</select></label>
-              <div className="col-span-2"><div className="grid grid-cols-2 gap-2">{openSideOptions.map(option => <div key={option.value} className={`flex items-center gap-2 rounded border p-2 text-xs ${form.openSides === option.value ? 'border-[#c9a962] bg-[#171717]' : 'border-white/15'}`}><StandDiagram closed={option.closed}/><span>{option.value}</span></div>)}</div><p className="mt-2 text-xs text-[#aaa49b]">Not sure? Leave open sides blank. Solid white = closed wall. Dashed gold = open side. Front = bottom edge of each diagram.</p></div>
-              <label className="col-span-2 text-xs font-medium text-[#e4dfd7] md:text-sm">Floor plan (optional)<input className={fieldClass} name="floorPlan" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.'); return; } setError(''); setFloorPlan(file); }} /><span className="mt-1 block text-xs text-[#aaa49b]">PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.</span></label>
+            <form onSubmit={send} className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-5 [&>div:has(#heard-about-fann)]:col-span-full">
+              {fields.map(({key,label,type='text',hint}) => <React.Fragment key={key}>
+                <div className={['name', 'phone', 'email'].includes(key) ? 'col-span-full' : undefined}>
+                  <label htmlFor={`quote-${key}`} className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{label}{['name','phone','email'].includes(key) ? ' *' : ''}</label>
+                  {key === 'phone'
+                    ? <PhoneInput name="phone" id="quote-phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${fieldClass} sm:w-36 sm:shrink-0`} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onCountryChange={c => setForm(f => ({ ...f, phoneCountry: c }))} className={fieldClass} />
+                    : <input id={`quote-${key}`} className={fieldClass} name={key} type={type} placeholder={hint} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : undefined} required={['name','phone','email'].includes(key)} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />}
+                </div>
+                {key === 'email' && <HeardAboutField value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} />}
+              </React.Fragment>)}
+              <details className="col-span-full mt-2 border-t border-white/15 pt-3"><summary className="cursor-pointer py-2 text-sm text-[#e1c78d]">Add open sides or floor plan (optional)</summary><div className="mt-3 space-y-4">              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">Open sides (optional)<select name="openSides" className={fieldClass} value={form.openSides} onChange={e => setForm({ ...form, openSides: e.target.value })}><option value="">Select</option>{openSideOptions.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}</select></label>
+              <div className="col-span-2"><div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{openSideOptions.map(option => <div key={option.value} className={`flex items-center gap-2 rounded border p-2 text-xs ${form.openSides === option.value ? 'border-[#c9a962] bg-[#171717]' : 'border-white/15'}`}><StandDiagram closed={option.closed}/><span>{option.value}</span></div>)}</div><p className="mt-2 text-xs text-[#aaa49b]">Not sure? Leave open sides blank. Solid white = closed wall. Dashed gold = open side. Front = bottom edge of each diagram.</p></div>
+              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">Floor plan (optional)<input className={fieldClass} name="floorPlan" aria-describedby="quote-floor-plan-help" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.'); return; } setError(''); setFloorPlan(file); }} /><span id="quote-floor-plan-help" className="mt-1 block text-xs text-[#aaa49b]">PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.</span></label>
 </div></details>
+              <div className="col-span-full"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? 'Sending...' : 'Request My 3 Free Designs'}</button>
+              {error && <p id="quote-form-error" role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
+              <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">Your details go to FANN for this request. <Link to="/privacy-policy" className="underline">Privacy policy</Link>.</p></div>
             </form>
           </>}
         </div>
