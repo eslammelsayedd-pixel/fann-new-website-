@@ -48,6 +48,8 @@ const ContactPage: React.FC = () => {
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const enquiryFieldClass = 'w-full rounded-md border border-[#777] bg-fann-charcoal px-4 py-3 text-base text-fann-grey placeholder:text-fann-grey-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold';
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSending(true);
@@ -179,7 +181,7 @@ const ContactPage: React.FC = () => {
             >
                 
                 {isSent ? (
-                     <div className="flex flex-col items-center justify-center h-full text-center py-12">
+                     <div role="status" className="flex flex-col items-center justify-center h-full text-center py-12">
                         <CheckCircle className="w-16 h-16 text-fann-gold mx-auto mb-4" />
                         <h2 className="text-3xl font-serif text-white mb-4">Message Sent!</h2>
                         <p className="text-gray-400">Thank you for reaching out. We will get back to you shortly.</p>
@@ -187,30 +189,35 @@ const ContactPage: React.FC = () => {
                 ) : (
                     <>
                         <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-8 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
-                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-6 [&_button[type=submit]]:scroll-mb-24">
+                        <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-5 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
+                           <p className="text-sm text-fann-grey-muted">Fields marked with * are required.</p>
                            <div>
-                               <input type="text" name="name" placeholder="Your Name" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <label htmlFor="contact-name" className="mb-2 block text-sm font-medium">Your name *</label>
+                               <input id="contact-name" type="text" name="name" autoComplete="name" required className={enquiryFieldClass} />
                            </div>
                            <div>
-                               <input type="email" name="email" placeholder="Your Work Email" required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <label htmlFor="contact-email" className="mb-2 block text-sm font-medium">Work email *</label>
+                               <input id="contact-email" type="email" name="email" autoComplete="email" placeholder="you@company.com" required className={enquiryFieldClass} />
                            </div>
                            <div>
-                               <PhoneInput name="phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName="w-full sm:w-52 sm:shrink-0 bg-fann-charcoal border border-white/10 rounded-md px-3 py-3 text-white focus:outline-none focus:border-fann-gold" className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors" />
+                               <label htmlFor="contact-phone" className="mb-2 block text-sm font-medium">Phone number *</label>
+                               <PhoneInput name="phone" id="contact-phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${enquiryFieldClass} sm:w-52 sm:shrink-0`} className={enquiryFieldClass} />
                            </div>
                            <div className="space-y-2 text-sm">
                                <label htmlFor="contact-project-type" className="block font-medium">Project type <span className="text-gray-400">(optional)</span></label>
-                               <select id="contact-project-type" name="projectType" value={projectType} onChange={(event) => setProjectType(event.target.value as keyof typeof projectBriefs | '')} className="w-full bg-fann-charcoal border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold">
+                               <select id="contact-project-type" name="projectType" value={projectType} onChange={(event) => setProjectType(event.target.value as keyof typeof projectBriefs | '')} className={enquiryFieldClass}>
                                    <option value="">Select a project type</option>
                                    {Object.keys(projectBriefs).map((type) => <option key={type} value={type}>{type}</option>)}
                                </select>
                                <p id="contact-brief-help" className="text-gray-300" aria-live="polite">{projectType ? projectBriefs[projectType] : 'Tell us where the project is, what you need and when you need it.'}</p>
                            </div>
-                           <HeardAboutField />
+                           <HeardAboutField inputClass={`mt-2 ${enquiryFieldClass}`} />
                            <div>
-                               <textarea name="message" aria-describedby="contact-brief-help" placeholder="Your project brief" rows={5} required className="w-full bg-black/30 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-fann-gold transition-colors"></textarea>
+                               <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">Project brief *</label>
+                               <textarea id="contact-message" name="message" aria-describedby="contact-brief-help" rows={5} required className={enquiryFieldClass}></textarea>
                            </div>
-                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                            {error && <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-300">{error}</p>}
                            <div>
                                <motion.button 
                                 whileHover={{ scale: 1.05, y: -2 }}
@@ -219,7 +226,7 @@ const ContactPage: React.FC = () => {
                                 disabled={isSending}
                                 className="w-full bg-fann-gold text-black font-bold py-3 px-6 rounded-full flex items-center justify-center gap-2 disabled:opacity-70"
                                 >
-                                   {isSending ? <Loader2 className="animate-spin" /> : 'Send Message'}
+                                   {isSending ? <><Loader2 aria-hidden="true" className="animate-spin" /> Sending…</> : 'Send Message'}
                                 </motion.button>
                            </div>
                         </form>
