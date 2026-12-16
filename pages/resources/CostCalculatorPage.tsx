@@ -5,7 +5,7 @@ import PhoneInput from '../../components/PhoneInput';
 import AttributionFields from '../../components/AttributionFields';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, DollarSign, MapPin, Box, Check, Loader2, ArrowRight, AlertTriangle, Info, PieChart, Download, Share2, RotateCcw, Mail, User, Phone, Building } from 'lucide-react';
+import { Calculator, DollarSign, MapPin, Box, Check, Loader2, ArrowRight, AlertTriangle, Info, PieChart, Download, Share2, RotateCcw, Phone, Building } from 'lucide-react';
 import AnimatedPage from '../../components/AnimatedPage';
 import SEO from '../../components/SEO';
 
@@ -51,6 +51,8 @@ const featuresList = [
     { id: "Furniture Package", price: 1800, label: "Furniture Package (+AED 1,800)" },
     { id: "WiFi Setup", price: 1500, label: "WiFi Setup (+AED 1,500)" },
 ];
+
+const contactFieldClass = 'w-full rounded-md border border-[#777] bg-fann-charcoal px-4 py-3 text-base text-fann-grey placeholder:text-fann-grey-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold';
 
 const CostCalculatorPage: React.FC = () => {
     // --- State ---
@@ -318,32 +320,35 @@ const CostCalculatorPage: React.FC = () => {
                                     <h2 className="text-2xl font-serif text-white">Where should we send the detailed breakdown?</h2>
                                     
                                     <div className="space-y-4">
-                                        <div className="grid md:grid-cols-2 gap-4">
-                                            <div className="relative">
-                                                <User className="absolute left-3 top-3 text-gray-500" size={16}/>
-                                                <input type="text" name="name" placeholder="Full Name *" value={state.contact.name} onChange={handleContactChange} className="w-full pl-10 bg-black/50 border border-white/20 rounded-lg p-3 text-white focus:border-fann-gold outline-none placeholder-gray-500"/>
+                                        <p className="text-sm text-fann-grey-muted">Fields marked with * are required.</p>
+                                        <div className="grid gap-4 md:grid-cols-2">
+                                            <div>
+                                                <label htmlFor="estimate-name" className="mb-2 block text-sm font-medium">Full name *</label>
+                                                <input id="estimate-name" name="name" type="text" autoComplete="name" required value={state.contact.name} onChange={handleContactChange} className={contactFieldClass} />
                                             </div>
-                                            <div className="relative">
-                                                <Building className="absolute left-3 top-3 text-gray-500" size={16}/>
-                                                <input type="text" name="company" placeholder="Company Name *" value={state.contact.company} onChange={handleContactChange} className="w-full pl-10 bg-black/50 border border-white/20 rounded-lg p-3 text-white focus:border-fann-gold outline-none placeholder-gray-500"/>
-                                            </div>
-                                        </div>
-                                        <div className="grid md:grid-cols-2 gap-4">
-                                            <div className="relative">
-                                                <Mail className="absolute left-3 top-3 text-gray-500" size={16}/>
-                                                <input type="email" name="email" placeholder="Work Email *" value={state.contact.email} onChange={handleContactChange} className="w-full pl-10 bg-black/50 border border-white/20 rounded-lg p-3 text-white focus:border-fann-gold outline-none placeholder-gray-500"/>
-                                            </div>
-                                            <div className="relative">
-                                                <PhoneInput name="phone" value={state.contact.phone} onChange={handleContactChange} onCountryChange={c => setState(prev => ({ ...prev, contact: { ...prev.contact, phoneCountry: c } }))} className="w-full bg-black/50 border border-white/20 rounded-lg p-3 text-white focus:border-fann-gold outline-none placeholder-gray-500"/>
+                                            <div>
+                                                <label htmlFor="estimate-company" className="mb-2 block text-sm font-medium">Company name <span className="text-fann-grey-muted">(optional)</span></label>
+                                                <input id="estimate-company" name="company" type="text" autoComplete="organization" value={state.contact.company} onChange={handleContactChange} className={contactFieldClass} />
                                             </div>
                                         </div>
-                                        <div className="relative">
-                                            <input type="text" name="eventName" placeholder="Event Name (Optional)" value={state.contact.eventName} onChange={handleContactChange} className="w-full bg-black/50 border border-white/20 rounded-lg p-3 text-white focus:border-fann-gold outline-none placeholder-gray-500"/>
+                                        <div className="grid gap-4 md:grid-cols-2">
+                                            <div>
+                                                <label htmlFor="estimate-email" className="mb-2 block text-sm font-medium">Work email *</label>
+                                                <input id="estimate-email" name="email" type="email" autoComplete="email" required placeholder="you@company.com" value={state.contact.email} onChange={handleContactChange} className={contactFieldClass} />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="estimate-phone" className="mb-2 block text-sm font-medium">Phone number *</label>
+                                                <PhoneInput id="estimate-phone" name="phone" required value={state.contact.phone} onChange={handleContactChange} onCountryChange={c => setState(prev => ({ ...prev, contact: { ...prev.contact, phoneCountry: c } }))} wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${contactFieldClass} sm:w-36 sm:shrink-0`} className={contactFieldClass} />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label htmlFor="estimate-event" className="mb-2 block text-sm font-medium">Event name <span className="text-fann-grey-muted">(optional)</span></label>
+                                            <input id="estimate-event" name="eventName" type="text" value={state.contact.eventName} onChange={handleContactChange} className={contactFieldClass} />
                                         </div>
                                     </div>
                                     <AttributionFields />
 
-                                    {error && <div className="text-red-400 text-sm text-center bg-red-900/20 p-2 rounded">{error}</div>}
+                                    {error && <div role="alert" className="text-sm text-center rounded bg-red-50 p-2 text-red-800 dark:bg-red-900/20 dark:text-red-300">{error}</div>}
 
                                     <div className="flex justify-between items-center pt-4">
                                         <button onClick={() => setState(prev => ({ ...prev, step: 3 }))} className="text-gray-400 hover:text-white font-medium">Back</button>
