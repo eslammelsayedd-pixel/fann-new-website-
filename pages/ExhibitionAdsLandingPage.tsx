@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { submitLead, isInternalLeadTest, type LeadPayload, type LeadResult } from '../lib/submitLead';
@@ -50,6 +50,13 @@ export default function ExhibitionAdsLandingPage() {
   const [floorPlan, setFloorPlan] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = confirmationRef.current;
+    if (!sent || !heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [sent]);
   const [error, setError] = useState('');
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -121,7 +128,7 @@ export default function ExhibitionAdsLandingPage() {
           <Link to="/portfolio/trevos-light-middle-east" className="mt-3 hidden md:flex items-center gap-3 text-xs md:text-sm text-[#d4d1cb]"><img loading="lazy" decoding="async" src="/images/stands/1-trevos-light-middle-east.webp" alt="Completed FANN TREVOS stand at Light Middle East 2023" width="120" height="68" className="hidden md:block h-16 w-28 object-cover"/><span>Real FANN work: TREVOS, Light Middle East 2023</span></Link>
         </div>
         <div id="brief" className="scroll-mt-28 rounded-sm border border-[#c9a962]/40 bg-[#222] p-4 shadow-2xl md:p-7">
-          {sent ? <div role="status" className="py-10 text-center"><h2 className="font-serif text-3xl text-[#e1c78d]">Your request has been sent</h2><p className="mt-4 text-[#d4d1cb]">Thank you. FANN will contact you about your brief and 3 free stand designs within 48 hours.</p></div> : <>
+          {sent ? <div role="status" className="py-10 text-center"><h2 ref={confirmationRef} tabIndex={-1} className="font-serif text-3xl text-[#e1c78d]">Your request has been sent</h2><p className="mt-4 text-[#d4d1cb]">Thank you. FANN will contact you about your brief and 3 free stand designs within 48 hours.</p></div> : <>
             <h2 className="font-serif text-2xl text-[#f5f2eb]">Tell Us About Your Stand</h2>
             <p className="mt-2 text-sm text-[#d4d1cb]">Name, phone and work email are required. Show, stand size, open sides and floor plan are optional. Get 3 free stand designs within 48 hours, then a quote for the design you choose.</p>
             <form onSubmit={send} className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-5 [&>div:has(#heard-about-fann)]:col-span-full">
