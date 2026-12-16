@@ -142,7 +142,7 @@ const ServicesPage: React.FC = () => {
     <AnimatedPage>
       <SEO
           title="Exhibition, Event & Interior Design Services in Dubai | FANN"
-          description="Exhibition stand design and build, event setup and interior fit-out in Dubai and Abu Dhabi. In-house workshop, 200+ projects. Get 3 free stand designs within 48 hours."
+          description="Exhibition stand design and build, event setup and interior fit-out in Dubai and Abu Dhabi. In-house workshop, 200+ projects. Get 3 free stand designs within 24 hours."
       >
           <script type="application/ld+json">
               {JSON.stringify(servicesSchema)}
@@ -151,7 +151,7 @@ const ServicesPage: React.FC = () => {
       <div className="bg-fann-charcoal pt-32 pb-20 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Our Core Capabilities</h1>
-          <p className="max-w-3xl text-lg text-gray-300 font-light leading-relaxed">FANN provides three services in the UAE: exhibition stand design and build, event setup and production, and interior fit-out and renovation for commercial spaces and villas. All three are produced in FANN's own workshop, so design, fabrication and installation are handled by one team. Stand clients receive 3 free designs within 48 hours of sending a brief; fit-out enquiries go to business@fann.ae.</p>
+          <p className="max-w-3xl text-lg text-gray-300 font-light leading-relaxed">FANN provides three services in the UAE: exhibition stand design and build, event setup and production, and interior fit-out and renovation for commercial spaces and villas. All three are produced in FANN's own workshop, so design, fabrication and installation are handled by one team. Stand clients receive 3 free designs within 24 hours of sending a brief; fit-out enquiries go to business@fann.ae.</p>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
             As a full-service design and build firm, we deliver end-to-end solutions with precision, creativity, and a commitment to excellence.
           </p>
