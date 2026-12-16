@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import AnimatedPage from '../components/AnimatedPage';
 import SEO from '../components/SEO';
@@ -46,6 +46,13 @@ const ContactPage: React.FC = () => {
   }, [hash]);
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = confirmationRef.current;
+    if (!isSent || !heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [isSent]);
   const [error, setError] = useState<string | null>(null);
 
   const enquiryFieldClass = 'w-full rounded-md border border-[#777] bg-fann-charcoal px-4 py-3 text-base text-fann-grey placeholder:text-fann-grey-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fann-gold';
@@ -183,7 +190,7 @@ const ContactPage: React.FC = () => {
                 {isSent ? (
                      <div role="status" className="flex flex-col items-center justify-center h-full text-center py-12">
                         <CheckCircle className="w-16 h-16 text-fann-gold mx-auto mb-4" />
-                        <h2 className="text-3xl font-serif text-white mb-4">Message Sent!</h2>
+                        <h2 ref={confirmationRef} tabIndex={-1} className="text-3xl font-serif text-white mb-4">Message Sent!</h2>
                         <p className="text-gray-400">Thank you for reaching out. We will get back to you shortly.</p>
                     </div>
                 ) : (
