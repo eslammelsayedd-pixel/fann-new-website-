@@ -36,6 +36,7 @@ export const PHONE_COUNTRIES: { code: string; name: string; dial: string }[] = [
 
 interface PhoneInputProps {
   name?: string;
+  id?: string;
   countryName?: string;
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -48,7 +49,7 @@ interface PhoneInputProps {
 }
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
-  name = 'phone', countryName = 'phoneCountry', value, onChange, onCountryChange,
+  name = 'phone', id, countryName = 'phoneCountry', value, onChange, onCountryChange,
   required = false, placeholder = '50 123 4567', className = '', selectClassName = '', wrapperClassName = '',
 }) => {
   const [country, setCountry] = useState('AE');
@@ -70,7 +71,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
         <select value={country} onChange={e => selectCountry(e.target.value)} aria-label="Country code" className={selectClassName || className.replace(/pl-\d+/g, 'pl-2')} style={selectClassName ? undefined : { width: '7.5rem', flexShrink: 0 }}>
           {PHONE_COUNTRIES.map(c => <option key={c.code} value={c.code}>{c.name} {c.dial}</option>)}
         </select>
-        <input type="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={placeholder} className={className} style={{ minWidth: 0 }} />
+        <input type="tel" id={id ?? name} autoComplete="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={placeholder} className={className} style={{ minWidth: 0 }} />
         <input type="hidden" name={countryName} value={country} />
       </div>
       {hint && <p className="text-xs text-fann-gold mt-1">{hint}</p>}
