@@ -112,7 +112,7 @@ const ExitIntentPopup: React.FC = () => {
             </h2>
             
             <p className="text-gray-300 mb-8 leading-relaxed">
-              Get <span className="text-fann-gold font-bold">3 free stand designs within 48 hours</span> when you send your exhibition brief.
+              Get <span className="text-fann-gold font-bold">3 free stand designs within 24 hours</span> when you send your exhibition brief.
             </p>
 
             <a

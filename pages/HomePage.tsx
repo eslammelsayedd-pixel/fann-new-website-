@@ -463,14 +463,14 @@ const HomePage: React.FC = () => {
         <div className="bg-fann-charcoal min-h-screen">
             <SEO
                 title="Exhibition Stand Contractor Dubai & Abu Dhabi"
-                description="FANN designs and builds custom exhibition stands, event setups and interior fit-outs in Dubai and Abu Dhabi. In-house workshop, 200+ projects. Get 3 free stand designs within 48 hours."
+                description="FANN designs and builds custom exhibition stands, event setups and interior fit-outs in Dubai and Abu Dhabi. In-house workshop, 200+ projects. Get 3 free stand designs within 24 hours."
             />
             
             <HeroSection />
             <section className="py-16 bg-fann-charcoal border-b border-white/5">
                 <div className="container max-w-4xl">
                     <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">Who builds exhibition stands in Dubai?</h2>
-                    <p className="text-gray-300 text-lg leading-relaxed font-light">FANN is an exhibition stand contractor in Dubai and Abu Dhabi that designs, builds and installs custom exhibition stands, event setups and interior fit-outs from its own in-house workshop. FANN has delivered 200+ projects across UAE venues including Dubai World Trade Centre and ADNEC. Exhibitors can get 3 free stand designs within 48 hours by sending their show name, stand size and brief. Contact FANN at sales@fann.ae or +971 50 566 7502.</p>
+                    <p className="text-gray-300 text-lg leading-relaxed font-light">FANN is an exhibition stand contractor in Dubai and Abu Dhabi that designs, builds and installs custom exhibition stands, event setups and interior fit-outs from its own in-house workshop. FANN has delivered 200+ projects across UAE venues including Dubai World Trade Centre and ADNEC. Exhibitors can get 3 free stand designs within 24 hours by sending their show name, stand size and brief. Contact FANN at sales@fann.ae or +971 50 566 7502.</p>
                 </div>
             </section>
             <AboutSection />
