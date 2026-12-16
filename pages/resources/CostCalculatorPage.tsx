@@ -70,7 +70,7 @@ const CostCalculatorPage: React.FC = () => {
     const [isCalculating, setIsCalculating] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
     const [result, setResult] = useState<any | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<{ message: string; kind: 'validation' | 'delivery' } | null>(null);
 
     // --- Helpers ---
     const totalSqm = state.dimensions.length * state.dimensions.width;
@@ -91,7 +91,12 @@ const CostCalculatorPage: React.FC = () => {
         }));
     };
 
+    const clearContactValidation = () => {
+        setError(current => current?.kind === 'validation' ? null : current);
+    };
+
     const handleContactChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (['name', 'email', 'phone'].includes(e.target.name)) clearContactValidation();
         setState(prev => ({
             ...prev,
             contact: { ...prev.contact, [e.target.name]: e.target.value }
@@ -100,12 +105,12 @@ const CostCalculatorPage: React.FC = () => {
 
     const calculateCost = async () => {
         if (!state.contact.name || !state.contact.email || !state.contact.phone) {
-            setError("Please fill in all required contact fields.");
+            setError({ message: "Please fill in all required contact fields.", kind: 'validation' });
             return;
         }
         const phoneError = validateLeadPhone(state.contact.phone, (state.contact as any).phoneCountry || 'AE');
-        if (phoneError) { setError(phoneError); return; }
-        if (!isWorkEmail(state.contact.email)) { setError(WORK_EMAIL_ERROR); return; }
+        if (phoneError) { setError({ message: phoneError, kind: 'validation' }); return; }
+        if (!isWorkEmail(state.contact.email)) { setError({ message: WORK_EMAIL_ERROR, kind: 'validation' }); return; }
         
         setIsCalculating(true);
         setError(null);
@@ -122,7 +127,7 @@ const CostCalculatorPage: React.FC = () => {
             await submitLead({ formType: 'Cost Calculator estimate', name: state.contact.name, email: state.contact.email, phone: state.contact.phone, phoneCountry: (state.contact as any).phoneCountry || 'AE', company: state.contact.company, details: { ...state, estimate: data } });
             setResult(data);
         } catch (err: any) {
-            setError(err.message || "Something went wrong");
+            setError({ message: err.message || 'Something went wrong', kind: 'delivery' });
         } finally {
             setIsCalculating(false);
         }
@@ -338,7 +343,7 @@ const CostCalculatorPage: React.FC = () => {
                                             </div>
                                             <div>
                                                 <label htmlFor="estimate-phone" className="mb-2 block text-sm font-medium">Phone number *</label>
-                                                <PhoneInput id="estimate-phone" name="phone" required value={state.contact.phone} onChange={handleContactChange} onCountryChange={c => setState(prev => ({ ...prev, contact: { ...prev.contact, phoneCountry: c } }))} wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${contactFieldClass} sm:w-36 sm:shrink-0`} className={contactFieldClass} />
+                                                <PhoneInput id="estimate-phone" name="phone" required value={state.contact.phone} onChange={handleContactChange} onCountryChange={c => { clearContactValidation(); setState(prev => ({ ...prev, contact: { ...prev.contact, phoneCountry: c } })); }} wrapperClassName="[&>div]:flex-col" selectClassName={contactFieldClass} className={contactFieldClass} />
                                             </div>
                                         </div>
                                         <div>
@@ -348,7 +353,7 @@ const CostCalculatorPage: React.FC = () => {
                                     </div>
                                     <AttributionFields />
 
-                                    {error && <div role="alert" className="text-sm text-center rounded bg-red-50 p-2 text-red-800 dark:bg-red-900/20 dark:text-red-300">{error}</div>}
+                                    {error && <div role="alert" className="text-sm text-center rounded bg-red-50 p-2 text-red-800 dark:bg-red-900/20 dark:text-red-300">{error.message}</div>}
 
                                     <div className="flex justify-between items-center pt-4">
                                         <button onClick={() => setState(prev => ({ ...prev, step: 3 }))} className="text-gray-400 hover:text-white font-medium">Back</button>
