@@ -16,7 +16,7 @@ This module implements a high-conversion WhatsApp integration designed for mobil
   - Mouse leaving top of window (Desktop).
   - Scrolling past 50% (Mobile/General).
   - 30 seconds time on page.
-- **Offer**: 3 free stand designs within 48 hours.
+- **Offer**: 3 free stand designs within 24 hours.
 - **Frequency**: Shows once per session (controlled by `exit_popup_shown` in localStorage).
 
 ### 3. Configuration (`whatsappConfig.ts`)
