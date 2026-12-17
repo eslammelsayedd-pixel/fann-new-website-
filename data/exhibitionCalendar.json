@@ -116,6 +116,7 @@
       "venue": "Dubai Exhibition Centre, Expo City Dubai & Dubai World Trade Centre",
       "country": "UAE",
       "industry": "Healthcare",
+      "planningLink": { "path": "/whx-dubai-health-expo-stand-design", "label": "Plan your WHX Dubai exhibition stand" },
       "source": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/"
     },
     {
