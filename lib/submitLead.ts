@@ -143,6 +143,13 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult | und
     throw error;
   }
 }
+// Display only. The legacy formType is still used for routing, receipts and analytics.
+function leadDisplayLabel(formType: string): string {
+  return formType === 'Google Ads exhibition landing - 3 designs within 48 hours'
+    ? 'Google Ads exhibition landing - 3 designs within 24 hours'
+    : formType;
+}
+
 async function deliverSubmission(payload: LeadPayload, submissionId: string): Promise<LeadResult | undefined> {
   const attribution = captureLeadAttribution();
   captureLeadSource();
@@ -166,11 +173,12 @@ async function deliverSubmission(payload: LeadPayload, submissionId: string): Pr
     // Web3Forms must be called from the browser (server-side calls are blocked on the free plan).
     // The access key is designed to be public; submissions go to the inbox it was created with (sales@fann.ae).
     const name = payload.name || '';
+    const label = leadDisplayLabel(payload.formType);
     const detailLines = Object.entries(details)
       .filter(([, v]) => v !== '' && v !== null && v !== undefined)
       .map(([k, v]) => `${k === 'heardAbout' ? 'Heard about FANN via' : k === 'heardAboutOther' ? 'Other source detail' : k}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`);
     const text = [
-      `New ${payload.formType} from fann.ae`, '',
+      `New ${label} from fann.ae`, '',
       `Name: ${name || '-'}`, `Email: ${payload.email || '-'}`, `Phone: ${payload.phone || '-'}`, `Company: ${payload.company || '-'}`, '',
       payload.message ? `Message:\n${payload.message}\n` : '',
       detailLines.length ? `Details:\n${detailLines.join('\n')}\n` : '',
@@ -188,7 +196,7 @@ async function deliverSubmission(payload: LeadPayload, submissionId: string): Pr
           signal: controller.signal, method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ access_key: web3Key,
-            subject: `[fann.ae] ${payload.formType}${name ? ' - ' + name : ''}${payload.company ? ' (' + payload.company + ')' : ''}`,
+            subject: `[fann.ae] ${label}${name ? ' - ' + name : ''}${payload.company ? ' (' + payload.company + ')' : ''}`,
             from_name: 'FANN Website', replyto: payload.email || undefined,
             message: `${text}\nSubmission reference: ${submissionId}`, botcheck: '' }),
         });
