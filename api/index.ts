@@ -1010,6 +1010,13 @@ async function cleanupLeadReceipts(req: VercelRequest, res: VercelResponse) {
   } catch { console.error('Private receipt cleanup network failure'); return res.status(502).json({ success: false }); }
 }
 
+// Display only. Keep in sync with lib/submitLead.ts; this API is tested standalone.
+function leadDisplayLabel(formType: string): string {
+  return formType === 'Google Ads exhibition landing - 3 designs within 48 hours'
+    ? 'Google Ads exhibition landing - 3 designs within 24 hours'
+    : formType;
+}
+
 async function leadReceipt(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ persisted: false });
@@ -1024,12 +1031,14 @@ async function leadReceipt(req: VercelRequest, res: VercelResponse) {
   const ip = clean(req.headers['x-forwarded-for'], 100).split(',')[0];
   if (isRateLimited('receipt:' + ip)) return res.status(429).json({ persisted: false });
   const email = clean(b.email, 160), phone = clean(b.phone, 40);
-  if (!clean(b.formType, 80)) return res.status(400).json({ persisted: false });
+  const formType = clean(b.formType, 80);
+  if (!formType) return res.status(400).json({ persisted: false });
+  const formLabel = leadDisplayLabel(formType);
   if ((!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return res.status(400).json({ persisted: false });
   // Shared opaque token joins future analytics to this private receipt; row UUID stays server-issued.
   const requestToken = clean(b.requestToken, 80);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestToken)) return res.status(400).json({ persisted: false });
-  const submission = { analytics_submission_id: requestToken, formType: clean(b.formType, 80), name: clean(b.name, 120), email, phone,
+  const submission = { analytics_submission_id: requestToken, formType, ...(formLabel !== formType ? { formLabel } : {}), name: clean(b.name, 120), email, phone,
     company: clean(b.company, 160), message: clean(b.message, 5000),
     deliveryStatus: b.deliveryConfirmed ? 'delivered' : b.deliveryState === 'pending' ? 'pending' : 'failed',
     ...(!b.deliveryConfirmed ? { deliveryError: b.deliveryState === 'pending' ? 'Captured before delivery; confirmation pending.' : 'Email delivery unconfirmed after bounded browser recovery and existing server fallback.' } : {}),
@@ -1190,6 +1199,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
   if (isRateLimited(ip)) return res.status(429).json({ success: false, error: 'Too many submissions. Please try again in a few minutes or WhatsApp us.' });
 
   const formType = clean(b.formType || b.type || defaultType, 80);
+  const formLabel = leadDisplayLabel(formType);
   const recipient = ['Event Studio concept request', 'Interior Studio design request'].includes(formType) ? 'business@fann.ae' : LEAD_TO;
   const name = clean(b.name || [b.firstName, b.lastName].filter(Boolean).join(' '), 120);
   const email = clean(b.email, 160);
@@ -1232,7 +1242,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
     .map(([k, v]) => `${k === 'heardAbout' ? 'Heard about FANN via' : k === 'heardAboutOther' ? 'Other source detail' : k}: ${clean(typeof v === 'object' ? JSON.stringify(v) : v, 1000)}`);
 
   const text = [
-    `New ${formType} from fann.ae`,
+    `New ${formLabel} from fann.ae`,
     '',
     `Name: ${name || '-'}`,
     `Email: ${email || '-'}`,
@@ -1248,7 +1258,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
   ].join('\n');
 
   try {
-    await deliverLead(`[fann.ae] ${formType}${name ? ' - ' + name : ''}${company ? ' (' + company + ')' : ''}`, text, email || undefined, recipient);
+    await deliverLead(`[fann.ae] ${formLabel}${name ? ' - ' + name : ''}${company ? ' (' + company + ')' : ''}`, text, email || undefined, recipient);
     console.log(`Lead delivered: ${formType}`);
     if (formType === 'Cost Calculator estimate') {
       try { await autoReplyLead({ formType, name, email, extra: { ...extra, company }, est }); }
@@ -1261,7 +1271,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
       try {
         const { randomUUID } = await import('node:crypto');
         const id = randomUUID();
-        persisted = await persistLeadReceipt(fetch, process.env.FANN_LEADS_SUPABASE_URL, process.env.FANN_LEADS_SUPABASE_SERVICE_KEY, id, { ...(typeof b.analyticsSubmissionId === 'string' && /^[0-9a-f-]{36}$/i.test(b.analyticsSubmissionId) ? { analytics_submission_id: b.analyticsSubmissionId } : {}), formType, name, email, phone, company, message, details: extra });
+        persisted = await persistLeadReceipt(fetch, process.env.FANN_LEADS_SUPABASE_URL, process.env.FANN_LEADS_SUPABASE_SERVICE_KEY, id, { ...(typeof b.analyticsSubmissionId === 'string' && /^[0-9a-f-]{36}$/i.test(b.analyticsSubmissionId) ? { analytics_submission_id: b.analyticsSubmissionId } : {}), formType, ...(formLabel !== formType ? { formLabel } : {}), name, email, phone, company, message, details: extra });
         if (persisted) submissionId = id;
       } catch { console.error('Lead receipt persistence unavailable; conversion suppressed.'); }
     }
@@ -1276,7 +1286,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
     if (process.env.FANN_OPENAI_LEAD_RECEIPTS_ENABLED === 'true' && failedKey) {
       try {
         const { randomUUID } = await import('node:crypto');
-        await persistLeadReceipt(fetch, FLOORPLAN_STORAGE, failedKey, randomUUID(), { ...(typeof b.analyticsSubmissionId === 'string' && /^[0-9a-f-]{36}$/i.test(b.analyticsSubmissionId) ? { analytics_submission_id: b.analyticsSubmissionId } : {}), formType, name, email, phone, company, message, details: extra, deliveryStatus: 'failed', deliveryError: clean(err?.message || 'delivery failed', 200) });
+        await persistLeadReceipt(fetch, FLOORPLAN_STORAGE, failedKey, randomUUID(), { ...(typeof b.analyticsSubmissionId === 'string' && /^[0-9a-f-]{36}$/i.test(b.analyticsSubmissionId) ? { analytics_submission_id: b.analyticsSubmissionId } : {}), formType, ...(formLabel !== formType ? { formLabel } : {}), name, email, phone, company, message, details: extra, deliveryStatus: 'failed', deliveryError: clean(err?.message || 'delivery failed', 200) });
       } catch { console.error('Failed-lead persistence unavailable.'); }
     }
     return res.status(502).json({ success: false, error: `Sorry, your message could not be sent right now. Please WhatsApp us on +971 50 566 7502 or email ${recipient}.` });
