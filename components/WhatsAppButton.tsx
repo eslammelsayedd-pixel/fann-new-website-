@@ -14,17 +14,17 @@ const WhatsAppIconSVG = () => (
 
 const WhatsAppButton: React.FC = () => {
   const location = useLocation();
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [startTime, setStartTime] = useState(Date.now());
   
   // A/B Test: 'A' = Icon Only, 'B' = Icon + Text
   const variant = useABTest('wa_button_v1');
 
   useEffect(() => {
+    // Render on first paint (no entrance delay) so the WhatsApp route is
+    // present immediately for visitors and for crawlers that render the page.
     setStartTime(Date.now());
-    // Slight delay for entrance animation
-    const timer = setTimeout(() => setIsVisible(true), 500);
-    return () => clearTimeout(timer);
+    setIsVisible(true);
   }, []);
 
   const handleClick = () => {
