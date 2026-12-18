@@ -2309,7 +2309,7 @@
     "city": "Dubai",
     "breadcrumb": "GISEC stand design Dubai",
     "subheading": "Stand design, fabrication and installation for GISEC Global exhibitors, 4-6 May 2027.",
-    "intro": "FANN designs and builds exhibition stands for GISEC Global exhibitors. GISEC Global 2027 runs 4-6 May 2027 at Dubai Exhibition Centre, Expo City. A build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed contractor.",
+    "intro": "Exhibiting at GISEC Global 2027 (4-6 May 2027, Dubai Exhibition Centre, Expo City)? FANN designs and builds stands for GISEC - design, fabrication in our own Umm Al Quwain workshop, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nA build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed contractor.",
     "hero": "/images/stands/1-trevos-light-middle-east.webp",
     "heroAlt": "TREVOS stand at Light Middle East, Dubai World Trade Centre, 2023, completed by FANN, with overhead identity feature and product displays",
     "heroCaption": "Completed FANN project at a Dubai World Trade Centre show: TREVOS at Light Middle East, Dubai, 2023. It documents Dubai show experience; it does not establish a GISEC appointment, a past GISEC edition or a measured visitor result.",
@@ -2387,6 +2387,18 @@
       {
         "question": "Does FANN handle organiser approvals and utilities?",
         "answer": "Organiser approvals, utility orders and product wording remain with the exhibitor and the organiser. FANN itemises what it supplies in the quote and identifies organiser services as separate items so responsibilities are clear."
+      },
+      {
+        "question": "How much does a GISEC stand cost?",
+        "answer": "FANN does not publish a fixed rate: the cost follows your stand size, open sides, demo and screen count, meeting space and the scope agreed in writing. Send your hall, stand number, dimensions and floor plan and FANN will itemise design, fabrication, graphics, lighting, furniture, AV coordination, transport, installation and dismantling in one scoped quote, with organiser services and utilities marked separately."
+      },
+      {
+        "question": "How long does a GISEC stand take to design and build?",
+        "answer": "Design starts as soon as your brief, hall allocation and floor plan arrive: send your stand size and open sides and you get 3 free stand designs within 24 hours. Fabrication then runs in FANN's own Umm Al Quwain workshop against your confirmed build-up window at Dubai Exhibition Centre, so the earlier the allocation is shared, the more production time the stand keeps."
+      },
+      {
+        "question": "Can FANN build a stand around live cybersecurity demos?",
+        "answer": "Yes. GISEC stands are planned around the demo plan: list every demonstration station with screen sizes, state which demos run live and what each needs for power, data and networking, and say how many meetings must run in parallel and at what privacy level. The layout, storage and replenishment routes are then designed around those numbers."
       }
     ],
     "related": [
