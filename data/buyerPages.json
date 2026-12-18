@@ -702,7 +702,7 @@
     "city": "Dubai",
     "breadcrumb": "Gulfood stand design Dubai",
     "subheading": "Bring product ranges, tasting plans and buyer meetings into one stand brief.",
-    "intro": "Bringing a food range to Gulfood? Send us your stand plan and product list. We will work out where the displays, tasting, storage and buyer meetings can fit, then prepare a proposal for the build.\n\nGulfood 2027 runs from 15 to 19 March 2027 across two venues: Dubai World Trade Centre and Dubai Exhibition Centre. Your booking shows which venue and hall you are in. Please check it before sending the brief.\n\nFANN designs, fabricates and installs exhibition stands in the UAE. Our workshop is in Umm Al Quwain. We are an independent stand builder, not the Gulfood organiser and not an appointed official contractor.",
+    "intro": "Exhibiting at Gulfood 2027 (15-19 March 2027, Dubai World Trade Centre and Dubai Exhibition Centre)? FANN designs and builds custom stands for Gulfood - design, fabrication in our own Umm Al Quwain workshop, venue submissions, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nBringing a food range to Gulfood? Send us your stand plan and product list. We will work out where the displays, tasting, storage and buyer meetings can fit, then prepare a proposal for the build.\n\nGulfood 2027 runs from 15 to 19 March 2027 across two venues: Dubai World Trade Centre and Dubai Exhibition Centre. Your booking shows which venue and hall you are in. Please check it before sending the brief.\n\nFANN designs, fabricates and installs exhibition stands in the UAE. Our workshop is in Umm Al Quwain. We are an independent stand builder, not the Gulfood organiser and not an appointed official contractor.",
     "hero": "/images/stands/2-bayara-gulfood.webp",
     "heroAlt": "Bayara stand at Gulfood, Dubai, 2020, from FANN supplied project archive, with covered fixtures visible",
     "heroCaption": "FANN archive reference: Bayara at Gulfood, Dubai, 2020. Some fixtures and products are still covered; this image does not establish visitor-ready handover or food-handling compliance.",
@@ -804,6 +804,26 @@
       {
         "path": "/insights/custom-exhibition-stand-process-dubai",
         "label": "How a custom stand gets built, brief to installation"
+      },
+      {
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "label": "Intersec exhibition stand design guide"
+      },
+      {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "WHX Dubai exhibition stand design guide"
+      },
+      {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "AEEDC exhibition stand design guide"
+      },
+      {
+        "path": "/idex-exhibition-stand-design-abu-dhabi",
+        "label": "IDEX exhibition stand design guide"
+      },
+      {
+        "path": "/contact",
+        "label": "Contact FANN"
       }
     ],
     "sourcesHeading": "Organiser sources and planning limits",
@@ -1663,7 +1683,7 @@
     "city": "Dubai",
     "breadcrumb": "Intersec stand design Dubai",
     "subheading": "Stand design, fabrication and installation for Intersec exhibitors, 12-14 January 2027.",
-    "intro": "FANN designs and builds exhibition stands for Intersec exhibitors at Dubai World Trade Centre. Intersec 2027 runs 12-14 January 2027, organised by Messe Frankfurt Middle East. A build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed or Messe Frankfurt-appointed contractor.",
+    "intro": "Exhibiting at Intersec 2027 (12-14 January 2027, Dubai World Trade Centre)? FANN designs and builds custom stands for Intersec - design, fabrication in our own Umm Al Quwain workshop, venue submissions, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nFANN designs and builds exhibition stands for Intersec exhibitors at Dubai World Trade Centre. Intersec 2027 runs 12-14 January 2027, organised by Messe Frankfurt Middle East. A build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed or Messe Frankfurt-appointed contractor.",
     "hero": "/images/stands/1-trevos-light-middle-east.webp",
     "heroAlt": "TREVOS stand at Light Middle East, Dubai World Trade Centre, 2023, completed by FANN, with overhead identity feature and product displays",
     "heroCaption": "TREVOS stand, built by FANN for Light Middle East 2023 at Dubai World Trade Centre. This is a completed DWTC project, not an Intersec stand.",
@@ -1735,6 +1755,13 @@
         "name": "Awazel - The Big 5",
         "location": "Dubai, 2012",
         "text": "Completed stand at Dubai World Trade Centre for an industrial exhibitor. Use it to discuss durable finishes and product-led layouts rather than copying another exhibitor's layout."
+      },
+      {
+        "path": "/portfolio/acumen-safety-pewag-adipec-2026",
+        "image": "/images/3-3-adipec-2026-additional-acumen-safety-pewag.webp",
+        "name": "Acumen Safety / pewag - ADIPEC 2026",
+        "location": "Abu Dhabi, 2026",
+        "text": "A safety and lifting exhibitor stand designed and built by FANN at ADIPEC 2026, ADNEC. Shown as a safety-sector reference, not an Intersec stand."
       }
     ],
     "proposalHeading": "Turn your Intersec booking into a scoped stand proposal",
@@ -1789,6 +1816,26 @@
       {
         "path": "/insights/shell-scheme-vs-custom-vs-modular-stands",
         "label": "Shell scheme vs custom vs modular stands"
+      },
+      {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "WHX Dubai exhibition stand design guide"
+      },
+      {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "AEEDC exhibition stand design guide"
+      },
+      {
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "label": "Gulfood exhibition stand design guide"
+      },
+      {
+        "path": "/idex-exhibition-stand-design-abu-dhabi",
+        "label": "IDEX exhibition stand design guide"
+      },
+      {
+        "path": "/contact",
+        "label": "Contact FANN"
       }
     ],
     "sources": [
@@ -4070,7 +4117,7 @@
     "city": "Abu Dhabi",
     "breadcrumb": "IDEX stand design Abu Dhabi",
     "subheading": "Plan the equipment display, delegation route and meeting brief before the stand goes into production.",
-    "intro": "A defence exhibition stand has to carry real equipment, private meetings and protocol-level hospitality at the same time. FANN can develop an exhibition stand design and build proposal around your IDEX allocation, equipment displays, demonstration needs and meeting programme. Our Dubai office coordinates the brief and our Umm Al Quwain workshop supports the agreed fabrication. We are an independent contractor, not the IDEX organiser or an appointed official contractor.",
+    "intro": "Exhibiting at IDEX 2027 (25-29 January 2027, ADNEC Centre Abu Dhabi)? FANN designs and builds custom stands for IDEX - design, fabrication in our own Umm Al Quwain workshop, venue submissions, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nA defence exhibition stand has to carry real equipment, private meetings and protocol-level hospitality at the same time. FANN can develop an exhibition stand design and build proposal around your IDEX allocation, equipment displays, demonstration needs and meeting programme. Our Dubai office coordinates the brief and our Umm Al Quwain workshop supports the agreed fabrication. We are an independent contractor, not the IDEX organiser or an appointed official contractor.",
     "hero": "/images/stands/6-geven-aircraft-interiors.webp",
     "heroAlt": "Completed Geven aircraft interiors exhibition stand built by FANN",
     "heroCaption": "Completed FANN stand: Geven, aircraft interiors. An engineering-sector reference, not an IDEX project.",
@@ -4105,6 +4152,20 @@
         "name": "TREVOS - Light Middle East",
         "location": "Dubai, 2023",
         "text": "The photograph shows the completed TREVOS stand at Light Middle East 2023, with overhead identity feature and product displays. It documents UAE show experience; it does not establish an ADIPEC appointment or a measured visitor result."
+      },
+      {
+        "path": "/portfolio/leonardo-airshow-exhibition-chalet",
+        "image": "/images/gallery/192-portfolio-p14-01.jpg",
+        "name": "Leonardo - Airshow Exhibition Chalet",
+        "location": "UAE",
+        "text": "Exhibition chalet designed and built by FANN for Leonardo, the aerospace and defence group, at an airshow. Shown as a defence-sector reference, not an IDEX stand."
+      },
+      {
+        "path": "/portfolio/falcor-adipec-2026",
+        "image": "/images/1-adipec-2026-falcor-build-up.webp",
+        "name": "FALCOR - ADIPEC 2026",
+        "location": "Abu Dhabi, 2026",
+        "text": "Stand designed and built by FANN for FALCOR at ADIPEC 2026 at ADNEC Centre Abu Dhabi, the same venue as IDEX."
       }
     ],
     "proofHeading": "A completed UAE show stand to inform your brief",
@@ -4121,6 +4182,14 @@
       {
         "question": "Can FANN build double-deck stands for IDEX?",
         "answer": "Double-deck structures are possible subject to venue approval and the exhibitor manual rules for the show. Share your allocation and requirements and FANN will confirm feasibility inside the scoped proposal."
+      },
+      {
+        "question": "Do you handle ADNEC approvals and venue submissions?",
+        "answer": "FANN prepares the stand design and the supporting drawings for the ADNEC organiser submission process and builds to the approved design. Venue services, organiser fees and the current submission deadlines are confirmed against the IDEX exhibitor manual for your allocation."
+      },
+      {
+        "question": "How do I get a quote for an IDEX stand?",
+        "answer": "Send your stand size, open sides and floor plan if you have one. FANN returns 3 free stand designs within 24 hours, then an itemised quote for the agreed scope. Call +971 50 566 7502 or email sales@fann.ae."
       }
     ],
     "related": [
@@ -4139,6 +4208,26 @@
       {
         "path": "/exhibition-stand-design-dubai",
         "label": "Exhibition stand design in Dubai"
+      },
+      {
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "label": "Intersec exhibition stand design guide"
+      },
+      {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "WHX Dubai exhibition stand design guide"
+      },
+      {
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "label": "Gulfood exhibition stand design guide"
+      },
+      {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "AEEDC exhibition stand design guide"
+      },
+      {
+        "path": "/contact",
+        "label": "Contact FANN"
       }
     ],
     "sources": [
@@ -5221,7 +5310,7 @@
     "city": "Dubai",
     "breadcrumb": "AEEDC Dubai 2027 stand planning",
     "subheading": "19–21 January 2027 at Dubai World Trade Centre. Plan the stand around what your equipment needs to do.",
-    "intro": "FANN designs and builds exhibition stands at Dubai World Trade Centre. For AEEDC Dubai 2027, start with your booked stand plan and mark each unit as display-only, a powered dry demo or a live setup. That distinction affects the layout, the equipment support and which venue services need checking before fabrication.",
+    "intro": "Exhibiting at AEEDC Dubai 2027 (19-21 January 2027, Dubai World Trade Centre)? FANN designs and builds custom stands for AEEDC - design, fabrication in our own Umm Al Quwain workshop, venue submissions, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nFANN designs and builds exhibition stands at Dubai World Trade Centre. For AEEDC Dubai 2027, start with your booked stand plan and mark each unit as display-only, a powered dry demo or a live setup. That distinction affects the layout, the equipment support and which venue services need checking before fabrication.",
     "hero": "/images/stands/9-abbott-arab-health.webp",
     "heroAlt": "Abbott healthcare product display at Arab Health, pictured in FANN’s project archive",
     "heroCaption": "Abbott at Arab Health, Dubai, from FANN’s project archive. Shown as a healthcare exhibition reference, not an AEEDC project.",
@@ -5285,6 +5374,10 @@
       {
         "question": "Where can I confirm the stand approval deadline?",
         "answer": "Use the official exhibitor login and your current manual. If the deadline or submission requirements are unclear, use the organiser's exhibitor contact page. Public exhibition hours do not establish a contractor deadline."
+      },
+      {
+        "question": "How do I get a quote for an AEEDC stand?",
+        "answer": "Send your stand size, open sides and floor plan if you have one, and mark which units are display-only, dry demos or live setups. FANN returns 3 free stand designs within 24 hours, then an itemised quote for the agreed scope. Call +971 50 566 7502 or email sales@fann.ae."
       }
     ],
     "related": [
@@ -5299,6 +5392,26 @@
       {
         "path": "/events-calendar",
         "label": "UAE exhibitions calendar"
+      },
+      {
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "label": "Intersec exhibition stand design guide"
+      },
+      {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "WHX Dubai exhibition stand design guide"
+      },
+      {
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "label": "Gulfood exhibition stand design guide"
+      },
+      {
+        "path": "/idex-exhibition-stand-design-abu-dhabi",
+        "label": "IDEX exhibition stand design guide"
+      },
+      {
+        "path": "/contact",
+        "label": "Contact FANN"
       }
     ],
     "sources": [
@@ -5325,370 +5438,397 @@
     ]
   },
   "/ataya-exhibition-stand-design-abu-dhabi": {
-      "title": "Ataya Exhibition 2027 Stand Builder in Abu Dhabi | FANN",
-      "description": "Exhibiting at Ataya Exhibition 2027 (4-8 January, Marina Hall, ADNEC Centre Abu Dhabi)? FANN designs and builds exhibition stands in the UAE. Send your stand size and open sides for 3 free stand designs within 24 hours.",
-      "heading": "Ataya Exhibition 2027 stand design in Abu Dhabi",
-      "city": "Abu Dhabi",
-      "breadcrumb": "Ataya stand design Abu Dhabi",
-      "subheading": "Display that sells at close range for fashion, jewellery, accessories and home brands, built by one UAE team.",
-      "intro": "Exhibiting at the Ataya Exhibition 2027, 4-8 January at Marina Hall, ADNEC Centre Abu Dhabi? FANN, Exhibitions & Interiors designs and builds exhibition stands in Abu Dhabi and across the UAE from its own workshop, with its own crew. Send us your stand size, open sides and floor plan and we will send 3 free stand designs within 24 hours - no commitment. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the Ataya organiser or an appointed official contractor.",
-      "hero": "/images/stands/6-geven-aircraft-interiors.webp",
-      "heroAlt": "Completed Geven aircraft interiors exhibition stand built by FANN",
-      "heroCaption": "Completed FANN stand: Geven, aircraft interiors. A UAE show reference, not an Ataya project.",
-      "action": "Share your Ataya stand brief",
-      "sections": [
-          {
-              "heading": "Ataya 2027 at a glance",
-              "text": "Ataya Exhibition runs 4-8 January 2027 at Marina Hall, ADNEC Centre Abu Dhabi. It is organised by Emirates Red Crescent as a charity exhibition; \"Ataya\" means \"giving\" in Arabic. Always confirm dates, hours and exhibitor rules against the official ADNEC listing and your exhibitor documents before you plan around them."
-          },
-          {
-              "heading": "What FANN builds for Ataya exhibitors",
-              "text": "Fashion, jewellery, accessories and home-product brands need display that sells at close range: lit showcases, secure product display, fitting or consultation space, storage, and branding readable across a busy hall. FANN builds shell-scheme upgrades, modular stands and fully custom space-only stands - design, fabrication in our own workshop, graphics, lighting, installation at ADNEC and dismantling handled by one team."
-          },
-          {
-              "heading": "How it works",
-              "text": "Send your stand number and size, open sides (front only, corner, three sides or island), floor plan and what you will display. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open, then dismantles after close."
-          },
-          {
-              "heading": "Timing - read this before you book",
-              "text": "Ataya opens 4 January 2027, straight after the New Year period. Custom stands need design approval, venue paperwork and workshop time, so brief as early as possible in December; shell-scheme dressing and modular builds can turn around faster. Exact build-up windows, height limits and service-order deadlines come from the organiser's exhibitor manual - FANN works to the manual for your booked space and confirms each deadline with you in writing."
-          }
-      ],
-      "faqs": [
-          {
-              "question": "Who organises Ataya?",
-              "answer": "Emirates Red Crescent organises Ataya; see the official ADNEC event listing linked below."
-          },
-          {
-              "question": "Where and when is Ataya 2027?",
-              "answer": "Marina Hall, ADNEC Centre Abu Dhabi, 4-8 January 2027. Confirm current dates and hours on the official listing before travelling."
-          },
-          {
-              "question": "Can FANN dress a shell scheme instead of building custom?",
-              "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
-          },
-          {
-              "question": "What do you need from me for the free designs?",
-              "answer": "Your name, phone number and work email, then your stand size, open sides, floor plan or hall, the products you will display and brand files if available."
-          },
-          {
-              "question": "Do you build in Abu Dhabi?",
-              "answer": "Yes - FANN designs and builds across the UAE, including ADNEC Centre Abu Dhabi, coordinated from our Dubai office with fabrication in our own workshop."
-          },
-          {
-              "question": "What does a stand cost?",
-              "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
-          }
-      ],
-      "related": [
-          {
-              "path": "/adnec-exhibition-stand-design-abu-dhabi",
-              "label": "ADNEC Centre Abu Dhabi stand planning guide"
-          },
-          {
-              "path": "/abu-dhabi-sustainability-week-stand-design",
-              "label": "Abu Dhabi Sustainability Week 2027 stand design"
-          },
-          {
-              "path": "/exhibition-stands-abu-dhabi",
-              "label": "Exhibition stands in Abu Dhabi"
-          },
-          {
-              "path": "/exhibition-stand-design-abu-dhabi",
-              "label": "Exhibition stand design in Abu Dhabi"
-          }
-      ],
-      "sources": [
-          {
-              "url": "https://www.adnec.ae/en/eventlisting/ataya-exhibition-2027",
-              "label": "Ataya Exhibition 2027 - ADNEC official event listing",
-              "note": "Checked 13 December 2026: 4-8 January 2027, Marina Hall, ADNEC Centre Abu Dhabi, organised by Emirates Red Crescent. Confirm dates, hours and exhibitor rules on the listing and in your exhibitor manual."
-          }
-      ]
+    "title": "Ataya Exhibition 2027 Stand Builder in Abu Dhabi | FANN",
+    "description": "Exhibiting at Ataya Exhibition 2027 (4-8 January, Marina Hall, ADNEC Centre Abu Dhabi)? FANN designs and builds exhibition stands in the UAE. Send your stand size and open sides for 3 free stand designs within 24 hours.",
+    "heading": "Ataya Exhibition 2027 stand design in Abu Dhabi",
+    "city": "Abu Dhabi",
+    "breadcrumb": "Ataya stand design Abu Dhabi",
+    "subheading": "Display that sells at close range for fashion, jewellery, accessories and home brands, built by one UAE team.",
+    "intro": "Exhibiting at the Ataya Exhibition 2027, 4-8 January at Marina Hall, ADNEC Centre Abu Dhabi? FANN, Exhibitions & Interiors designs and builds exhibition stands in Abu Dhabi and across the UAE from its own workshop, with its own crew. Send us your stand size, open sides and floor plan and we will send 3 free stand designs within 24 hours - no commitment. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the Ataya organiser or an appointed official contractor.",
+    "hero": "/images/stands/6-geven-aircraft-interiors.webp",
+    "heroAlt": "Completed Geven aircraft interiors exhibition stand built by FANN",
+    "heroCaption": "Completed FANN stand: Geven, aircraft interiors. A UAE show reference, not an Ataya project.",
+    "action": "Share your Ataya stand brief",
+    "sections": [
+      {
+        "heading": "Ataya 2027 at a glance",
+        "text": "Ataya Exhibition runs 4-8 January 2027 at Marina Hall, ADNEC Centre Abu Dhabi. It is organised by Emirates Red Crescent as a charity exhibition; \"Ataya\" means \"giving\" in Arabic. Always confirm dates, hours and exhibitor rules against the official ADNEC listing and your exhibitor documents before you plan around them."
+      },
+      {
+        "heading": "What FANN builds for Ataya exhibitors",
+        "text": "Fashion, jewellery, accessories and home-product brands need display that sells at close range: lit showcases, secure product display, fitting or consultation space, storage, and branding readable across a busy hall. FANN builds shell-scheme upgrades, modular stands and fully custom space-only stands - design, fabrication in our own workshop, graphics, lighting, installation at ADNEC and dismantling handled by one team."
+      },
+      {
+        "heading": "How it works",
+        "text": "Send your stand number and size, open sides (front only, corner, three sides or island), floor plan and what you will display. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open, then dismantles after close."
+      },
+      {
+        "heading": "Timing - read this before you book",
+        "text": "Ataya opens 4 January 2027, straight after the New Year period. Custom stands need design approval, venue paperwork and workshop time, so brief as early as possible in December; shell-scheme dressing and modular builds can turn around faster. Exact build-up windows, height limits and service-order deadlines come from the organiser's exhibitor manual - FANN works to the manual for your booked space and confirms each deadline with you in writing."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who organises Ataya?",
+        "answer": "Emirates Red Crescent organises Ataya; see the official ADNEC event listing linked below."
+      },
+      {
+        "question": "Where and when is Ataya 2027?",
+        "answer": "Marina Hall, ADNEC Centre Abu Dhabi, 4-8 January 2027. Confirm current dates and hours on the official listing before travelling."
+      },
+      {
+        "question": "Can FANN dress a shell scheme instead of building custom?",
+        "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
+      },
+      {
+        "question": "What do you need from me for the free designs?",
+        "answer": "Your name, phone number and work email, then your stand size, open sides, floor plan or hall, the products you will display and brand files if available."
+      },
+      {
+        "question": "Do you build in Abu Dhabi?",
+        "answer": "Yes - FANN designs and builds across the UAE, including ADNEC Centre Abu Dhabi, coordinated from our Dubai office with fabrication in our own workshop."
+      },
+      {
+        "question": "What does a stand cost?",
+        "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
+      }
+    ],
+    "related": [
+      {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "ADNEC Centre Abu Dhabi stand planning guide"
+      },
+      {
+        "path": "/abu-dhabi-sustainability-week-stand-design",
+        "label": "Abu Dhabi Sustainability Week 2027 stand design"
+      },
+      {
+        "path": "/exhibition-stands-abu-dhabi",
+        "label": "Exhibition stands in Abu Dhabi"
+      },
+      {
+        "path": "/exhibition-stand-design-abu-dhabi",
+        "label": "Exhibition stand design in Abu Dhabi"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/ataya-exhibition-2027",
+        "label": "Ataya Exhibition 2027 - ADNEC official event listing",
+        "note": "Checked 13 December 2026: 4-8 January 2027, Marina Hall, ADNEC Centre Abu Dhabi, organised by Emirates Red Crescent. Confirm dates, hours and exhibitor rules on the listing and in your exhibitor manual."
+      }
+    ]
   },
   "/abu-dhabi-sustainability-week-stand-design": {
-      "title": "Abu Dhabi Sustainability Week 2027 Stand Builder | FANN",
-      "description": "Exhibiting during Abu Dhabi Sustainability Week 2027 (10-14 January, ADNEC)? FANN designs and builds stands in the UAE. Send size and open sides for 3 free designs in 24 hours.",
-      "heading": "Abu Dhabi Sustainability Week 2027 stand design",
-      "city": "Abu Dhabi",
-      "breadcrumb": "ADSW 2027 stand design",
-      "subheading": "Stands and pavilion spaces for the energy, water and climate community, built by one UAE team.",
-      "intro": "Exhibiting at Abu Dhabi Sustainability Week 2027, 10-14 January in Abu Dhabi? FANN designs and builds exhibition stands and pavilion spaces across the UAE from its own workshop. Send your stand size, open sides and floor plan for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the ADSW organiser or an appointed official contractor.",
-      "hero": "/images/stands/6-geven-aircraft-interiors.webp",
-      "heroAlt": "Completed Geven aircraft interiors exhibition stand built by FANN",
-      "heroCaption": "Completed FANN stand: Geven, aircraft interiors. A UAE show reference, not an ADSW project.",
-      "action": "Share your ADSW stand brief",
-      "sections": [
-          {
-              "heading": "ADSW 2027 at a glance",
-              "text": "Abu Dhabi Sustainability Week runs 10-14 January 2027, hosted by Masdar, with the exhibition programme at ADNEC Centre Abu Dhabi. The World Future Energy Summit sits inside the week as its exhibition. Confirm your hall, allocation and exhibitor manual through your booked exhibitor route - show dates are not build-up or dismantling windows."
-          },
-          {
-              "heading": "What FANN builds for ADSW exhibitors",
-              "text": "Energy, water and climate brands, government-adjacent pavilions and technology exhibitors: demo walls for working technology, meeting pods for delegation talks, and reusable or modular structures where the brief calls for them. FANN handles design, fabrication in our own workshop, graphics, installation at ADNEC and dismantling under one scoped contract."
-          },
-          {
-              "heading": "How it works",
-              "text": "Send your stand number and size, open sides, floor plan and what you will demonstrate. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
-          }
-      ],
-      "faqs": [
-          {
-              "question": "What is the difference between ADSW and WFES?",
-              "answer": "Abu Dhabi Sustainability Week is the week-long platform hosted by Masdar; the World Future Energy Summit is the exhibition held inside it at ADNEC. Your exhibitor booking confirms which programme and hall your stand sits in."
-          },
-          {
-              "question": "When and where is ADSW 2027?",
-              "answer": "10-14 January 2027 in Abu Dhabi, with the exhibition programme at ADNEC Centre Abu Dhabi. Confirm dates and access in your exhibitor manual."
-          },
-          {
-              "question": "Can FANN dress a shell scheme instead of building custom?",
-              "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
-          },
-          {
-              "question": "What does a stand cost?",
-              "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
-          }
-      ],
-      "related": [
-          {
-              "path": "/wfes-future-energy-summit-stand-design-abu-dhabi",
-              "label": "WFES 2027 stand design Abu Dhabi"
-          },
-          {
-              "path": "/adnec-exhibition-stand-design-abu-dhabi",
-              "label": "ADNEC Centre Abu Dhabi stand planning guide"
-          },
-          {
-              "path": "/exhibition-stands-abu-dhabi",
-              "label": "Exhibition stands in Abu Dhabi"
-          },
-          {
-              "path": "/ataya-exhibition-stand-design-abu-dhabi",
-              "label": "Ataya Exhibition 2027 stand design"
-          }
-      ],
-      "sources": [
-          {
-              "url": "https://www.adnec.ae/en/eventlisting/abu-dhabi-sustainability-week-and-zayed-sustainability-prize-awards-ceremony-2027",
-              "label": "Abu Dhabi Sustainability Week 2027 - ADNEC official event listing",
-              "note": "Checked 13 December 2026. Confirm programme dates, halls and exhibitor rules on the listing and in your exhibitor manual."
-          }
-      ]
+    "title": "Abu Dhabi Sustainability Week 2027 Stand Builder | FANN",
+    "description": "Exhibiting during Abu Dhabi Sustainability Week 2027 (10-14 January, ADNEC)? FANN designs and builds stands in the UAE. Send size and open sides for 3 free designs in 24 hours.",
+    "heading": "Abu Dhabi Sustainability Week 2027 stand design",
+    "city": "Abu Dhabi",
+    "breadcrumb": "ADSW 2027 stand design",
+    "subheading": "Stands and pavilion spaces for the energy, water and climate community, built by one UAE team.",
+    "intro": "Exhibiting at Abu Dhabi Sustainability Week 2027, 10-14 January in Abu Dhabi? FANN designs and builds exhibition stands and pavilion spaces across the UAE from its own workshop. Send your stand size, open sides and floor plan for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the ADSW organiser or an appointed official contractor.",
+    "hero": "/images/stands/6-geven-aircraft-interiors.webp",
+    "heroAlt": "Completed Geven aircraft interiors exhibition stand built by FANN",
+    "heroCaption": "Completed FANN stand: Geven, aircraft interiors. A UAE show reference, not an ADSW project.",
+    "action": "Share your ADSW stand brief",
+    "sections": [
+      {
+        "heading": "ADSW 2027 at a glance",
+        "text": "Abu Dhabi Sustainability Week runs 10-14 January 2027, hosted by Masdar, with the exhibition programme at ADNEC Centre Abu Dhabi. The World Future Energy Summit sits inside the week as its exhibition. Confirm your hall, allocation and exhibitor manual through your booked exhibitor route - show dates are not build-up or dismantling windows."
+      },
+      {
+        "heading": "What FANN builds for ADSW exhibitors",
+        "text": "Energy, water and climate brands, government-adjacent pavilions and technology exhibitors: demo walls for working technology, meeting pods for delegation talks, and reusable or modular structures where the brief calls for them. FANN handles design, fabrication in our own workshop, graphics, installation at ADNEC and dismantling under one scoped contract."
+      },
+      {
+        "heading": "How it works",
+        "text": "Send your stand number and size, open sides, floor plan and what you will demonstrate. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between ADSW and WFES?",
+        "answer": "Abu Dhabi Sustainability Week is the week-long platform hosted by Masdar; the World Future Energy Summit is the exhibition held inside it at ADNEC. Your exhibitor booking confirms which programme and hall your stand sits in."
+      },
+      {
+        "question": "When and where is ADSW 2027?",
+        "answer": "10-14 January 2027 in Abu Dhabi, with the exhibition programme at ADNEC Centre Abu Dhabi. Confirm dates and access in your exhibitor manual."
+      },
+      {
+        "question": "Can FANN dress a shell scheme instead of building custom?",
+        "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
+      },
+      {
+        "question": "What does a stand cost?",
+        "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
+      }
+    ],
+    "related": [
+      {
+        "path": "/wfes-future-energy-summit-stand-design-abu-dhabi",
+        "label": "WFES 2027 stand design Abu Dhabi"
+      },
+      {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "ADNEC Centre Abu Dhabi stand planning guide"
+      },
+      {
+        "path": "/exhibition-stands-abu-dhabi",
+        "label": "Exhibition stands in Abu Dhabi"
+      },
+      {
+        "path": "/ataya-exhibition-stand-design-abu-dhabi",
+        "label": "Ataya Exhibition 2027 stand design"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/abu-dhabi-sustainability-week-and-zayed-sustainability-prize-awards-ceremony-2027",
+        "label": "Abu Dhabi Sustainability Week 2027 - ADNEC official event listing",
+        "note": "Checked 13 December 2026. Confirm programme dates, halls and exhibitor rules on the listing and in your exhibitor manual."
+      }
+    ]
   },
   "/wfes-future-energy-summit-stand-design-abu-dhabi": {
-      "title": "WFES 2027 Stand Builder in Abu Dhabi | FANN",
-      "description": "Exhibiting at WFES 2027 (12-14 January, ADNEC Abu Dhabi)? FANN builds clean-energy stands in the UAE. 3 free stand designs within 24 hours.",
-      "heading": "WFES 2027 stand design in Abu Dhabi",
-      "city": "Abu Dhabi",
-      "breadcrumb": "WFES 2027 stand design Abu Dhabi",
-      "subheading": "Stands for solar, storage, hydrogen, water and clean-tech exhibitors, built by one UAE team.",
-      "intro": "Exhibiting at the World Future Energy Summit 2027, 12-14 January at ADNEC Centre Abu Dhabi? FANN designs and builds stands for solar, storage, hydrogen, water and clean-tech exhibitors from its own UAE workshop. Send your stand size and open sides for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WFES organiser or an appointed official contractor.",
-      "hero": "/images/stands/1-trevos-light-middle-east.webp",
-      "heroAlt": "Completed TREVOS exhibition stand built by FANN at Light Middle East",
-      "heroCaption": "Completed FANN stand: TREVOS at Light Middle East, Dubai. A UAE show reference, not a WFES project.",
-      "action": "Share your WFES stand brief",
-      "sections": [
-          {
-              "heading": "WFES 2027 at a glance",
-              "text": "The World Future Energy Summit runs 12-14 January 2027 at ADNEC Centre Abu Dhabi, organised by RX and hosted by Masdar inside Abu Dhabi Sustainability Week. Confirm your hall, allocation, rigging and height rules in the current exhibitor manual - show dates are not build-up or dismantling windows."
-          },
-          {
-              "heading": "What FANN builds for WFES exhibitors",
-              "text": "Heavy equipment plinths and power planning for working kit, live demo zones, lead-capture counters and bilingual English/Arabic graphics. For the fast January turnaround, modular and shell-scheme upgrade routes sit alongside fully custom builds. Design, fabrication in our own workshop, installation at ADNEC and dismantling are handled by one team."
-          },
-          {
-              "heading": "How it works",
-              "text": "Send your stand number and size, open sides, floor plan and demonstration needs, including equipment weights and power requirements. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
-          }
-      ],
-      "faqs": [
-          {
-              "question": "Is WFES part of Abu Dhabi Sustainability Week?",
-              "answer": "Yes - WFES is the exhibition held inside Abu Dhabi Sustainability Week at ADNEC Centre Abu Dhabi, hosted by Masdar."
-          },
-          {
-              "question": "When and where is WFES 2027?",
-              "answer": "12-14 January 2027 at ADNEC Centre Abu Dhabi. Confirm halls, hours and build-up windows in your exhibitor manual."
-          },
-          {
-              "question": "Can FANN support live equipment demonstrations?",
-              "answer": "Yes, where the venue and manual allow: share equipment dimensions, weights, floor loading and power needs with your brief so the design and the venue orders match."
-          },
-          {
-              "question": "What does a stand cost?",
-              "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
-          }
-      ],
-      "related": [
-          {
-              "path": "/abu-dhabi-sustainability-week-stand-design",
-              "label": "Abu Dhabi Sustainability Week 2027 stand design"
-          },
-          {
-              "path": "/adnec-exhibition-stand-design-abu-dhabi",
-              "label": "ADNEC Centre Abu Dhabi stand planning guide"
-          },
-          {
-              "path": "/wetex-exhibition-stand-design-dubai",
-              "label": "WETEX stand design Dubai"
-          },
-          {
-              "path": "/exhibition-stands-abu-dhabi",
-              "label": "Exhibition stands in Abu Dhabi"
-          }
-      ],
-      "sources": [
-          {
-              "url": "https://www.adnec.ae/en/eventlisting/world-future-energy-summit-2027",
-              "label": "World Future Energy Summit 2027 - ADNEC official event listing",
-              "note": "Checked 13 December 2026: 12-14 January 2027, ADNEC Centre Abu Dhabi. Confirm halls and exhibitor rules on the listing and in your exhibitor manual."
-          },
-          {
-              "url": "https://www.worldfutureenergysummit.com",
-              "label": "World Future Energy Summit official event site",
-              "note": "Organiser site for the current exhibitor information; obtain the exhibitor manual through your booked exhibitor route."
-          }
-      ]
+    "title": "WFES 2027 Stand Builder in Abu Dhabi | FANN",
+    "description": "Exhibiting at WFES 2027 (12-14 January, ADNEC Abu Dhabi)? FANN builds clean-energy stands in the UAE. 3 free stand designs within 24 hours.",
+    "heading": "WFES 2027 stand design in Abu Dhabi",
+    "city": "Abu Dhabi",
+    "breadcrumb": "WFES 2027 stand design Abu Dhabi",
+    "subheading": "Stands for solar, storage, hydrogen, water and clean-tech exhibitors, built by one UAE team.",
+    "intro": "Exhibiting at the World Future Energy Summit 2027, 12-14 January at ADNEC Centre Abu Dhabi? FANN designs and builds stands for solar, storage, hydrogen, water and clean-tech exhibitors from its own UAE workshop. Send your stand size and open sides for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WFES organiser or an appointed official contractor.",
+    "hero": "/images/stands/1-trevos-light-middle-east.webp",
+    "heroAlt": "Completed TREVOS exhibition stand built by FANN at Light Middle East",
+    "heroCaption": "Completed FANN stand: TREVOS at Light Middle East, Dubai. A UAE show reference, not a WFES project.",
+    "action": "Share your WFES stand brief",
+    "sections": [
+      {
+        "heading": "WFES 2027 at a glance",
+        "text": "The World Future Energy Summit runs 12-14 January 2027 at ADNEC Centre Abu Dhabi, organised by RX and hosted by Masdar inside Abu Dhabi Sustainability Week. Confirm your hall, allocation, rigging and height rules in the current exhibitor manual - show dates are not build-up or dismantling windows."
+      },
+      {
+        "heading": "What FANN builds for WFES exhibitors",
+        "text": "Heavy equipment plinths and power planning for working kit, live demo zones, lead-capture counters and bilingual English/Arabic graphics. For the fast January turnaround, modular and shell-scheme upgrade routes sit alongside fully custom builds. Design, fabrication in our own workshop, installation at ADNEC and dismantling are handled by one team."
+      },
+      {
+        "heading": "How it works",
+        "text": "Send your stand number and size, open sides, floor plan and demonstration needs, including equipment weights and power requirements. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is WFES part of Abu Dhabi Sustainability Week?",
+        "answer": "Yes - WFES is the exhibition held inside Abu Dhabi Sustainability Week at ADNEC Centre Abu Dhabi, hosted by Masdar."
+      },
+      {
+        "question": "When and where is WFES 2027?",
+        "answer": "12-14 January 2027 at ADNEC Centre Abu Dhabi. Confirm halls, hours and build-up windows in your exhibitor manual."
+      },
+      {
+        "question": "Can FANN support live equipment demonstrations?",
+        "answer": "Yes, where the venue and manual allow: share equipment dimensions, weights, floor loading and power needs with your brief so the design and the venue orders match."
+      },
+      {
+        "question": "What does a stand cost?",
+        "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
+      }
+    ],
+    "related": [
+      {
+        "path": "/abu-dhabi-sustainability-week-stand-design",
+        "label": "Abu Dhabi Sustainability Week 2027 stand design"
+      },
+      {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "ADNEC Centre Abu Dhabi stand planning guide"
+      },
+      {
+        "path": "/wetex-exhibition-stand-design-dubai",
+        "label": "WETEX stand design Dubai"
+      },
+      {
+        "path": "/exhibition-stands-abu-dhabi",
+        "label": "Exhibition stands in Abu Dhabi"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/world-future-energy-summit-2027",
+        "label": "World Future Energy Summit 2027 - ADNEC official event listing",
+        "note": "Checked 13 December 2026: 12-14 January 2027, ADNEC Centre Abu Dhabi. Confirm halls and exhibitor rules on the listing and in your exhibitor manual."
+      },
+      {
+        "url": "https://www.worldfutureenergysummit.com",
+        "label": "World Future Energy Summit official event site",
+        "note": "Organiser site for the current exhibitor information; obtain the exhibitor manual through your booked exhibitor route."
+      }
+    ]
   },
   "/whx-dubai-health-expo-stand-design": {
-      "title": "WHX Dubai 2027 Stand Builder (World Health Expo) | FANN",
-      "description": "Exhibiting at WHX Dubai 2027 (25-28 January, DEC Expo City + DWTC)? FANN builds healthcare stands in Dubai. 3 free stand designs within 24 hours.",
-      "heading": "WHX Dubai 2027 stand design",
-      "city": "Dubai",
-      "breadcrumb": "WHX Dubai 2027 stand design",
-      "subheading": "Healthcare stands across two venues, planned around your sector, hall and equipment.",
-      "intro": "Exhibiting at WHX Dubai 2027, 25-28 January across Dubai Exhibition Centre, Expo City and Dubai World Trade Centre? Tell FANN which venue and hall - we design and build healthcare stands from our own workshop and crew. Send your stand size, open sides and floor plan for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WHX organiser or an appointed official contractor.",
-      "hero": "/images/stands/9-abbott-arab-health.webp",
-      "heroAlt": "Completed Abbott exhibition stand built by FANN at Arab Health",
-      "heroCaption": "Completed FANN stand: Abbott at Arab Health, the predecessor event to WHX Dubai.",
-      "action": "Share your WHX stand brief",
-      "sections": [
-          {
-              "heading": "WHX Dubai 2027 at a glance",
-              "text": "WHX Dubai (World Health Expo, formerly Arab Health) runs 25-28 January 2027, organised by Informa Markets across Dubai Exhibition Centre at Expo City and Dubai World Trade Centre, with the Labs zone at DWTC. Your sector decides your venue - confirm hall and allocation in your exhibitor documents before design starts."
-          },
-          {
-              "heading": "What FANN builds for WHX exhibitors",
-              "text": "Medical device demonstration areas, imaging and heavy-kit logistics planned into the floor, clinical-clean finishes, private meeting and consultation rooms, and wayfinding graphics that work across a two-venue show. Design, fabrication in our own workshop, installation and dismantling are handled by one team at both venues."
-          },
-          {
-              "heading": "How it works",
-              "text": "Send your venue, hall, stand number and size, open sides, floor plan and the equipment you will demonstrate, including weights and power needs. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
-          }
-      ],
-      "faqs": [
-          {
-              "question": "Which venue is my WHX sector in?",
-              "answer": "WHX Dubai 2027 splits across Dubai Exhibition Centre (Expo City) and Dubai World Trade Centre, with Labs at DWTC. Your exhibitor booking confirms your venue and hall - send it with your brief."
-          },
-          {
-              "question": "Is WHX the same event as Arab Health?",
-              "answer": "WHX Dubai is the World Health Expo, the successor name to Arab Health, organised by Informa Markets. FANN's healthcare references include completed stands at Arab Health."
-          },
-          {
-              "question": "Can FANN dress a shell scheme instead of building custom?",
-              "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme at either venue."
-          },
-          {
-              "question": "What does a stand cost?",
-              "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
-          }
-      ],
-      "related": [
-          {
-              "path": "/arab-health-exhibition-stand-design-dubai",
-              "label": "Arab Health exhibition stand design Dubai"
-          },
-          {
-              "path": "/dec-expo-city-exhibition-stand-design-dubai",
-              "label": "DEC and Expo City stand planning"
-          },
-          {
-              "path": "/dwtc-exhibition-stand-design-dubai",
-              "label": "DWTC stand planning in Dubai"
-          },
-          {
-              "path": "/aeedc-exhibition-stand-design-dubai",
-              "label": "AEEDC stand design Dubai"
-          }
-      ],
-      "sources": [
-          {
-              "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/",
-              "label": "WHX Dubai - official event FAQs (World Health Expo)",
-              "note": "Checked 13 December 2026: 25-28 January 2027, Dubai Exhibition Centre Expo City and Dubai World Trade Centre. Confirm your venue, hall and exhibitor rules in your exhibitor manual."
-          }
-      ]
+    "title": "WHX Dubai 2027 Stand Builder (World Health Expo) | FANN",
+    "description": "Exhibiting at WHX Dubai 2027 (25-28 January, DEC Expo City + DWTC)? FANN builds healthcare stands in Dubai. 3 free stand designs within 24 hours.",
+    "heading": "WHX Dubai 2027 stand design",
+    "city": "Dubai",
+    "breadcrumb": "WHX Dubai 2027 stand design",
+    "subheading": "Healthcare stands across two venues, planned around your sector, hall and equipment.",
+    "intro": "Exhibiting at WHX Dubai 2027, 25-28 January across Dubai Exhibition Centre, Expo City and Dubai World Trade Centre? Tell FANN which venue and hall - we design and build healthcare stands from our own workshop and crew. Send your stand size, open sides and floor plan for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WHX organiser or an appointed official contractor.",
+    "hero": "/images/stands/9-abbott-arab-health.webp",
+    "heroAlt": "Completed Abbott exhibition stand built by FANN at Arab Health",
+    "heroCaption": "Completed FANN stand: Abbott at Arab Health, the predecessor event to WHX Dubai.",
+    "action": "Share your WHX stand brief",
+    "sections": [
+      {
+        "heading": "WHX Dubai 2027 at a glance",
+        "text": "WHX Dubai (World Health Expo, formerly Arab Health) runs 25-28 January 2027, organised by Informa Markets across Dubai Exhibition Centre at Expo City and Dubai World Trade Centre, with the Labs zone at DWTC. Your sector decides your venue - confirm hall and allocation in your exhibitor documents before design starts."
+      },
+      {
+        "heading": "What FANN builds for WHX exhibitors",
+        "text": "Medical device demonstration areas, imaging and heavy-kit logistics planned into the floor, clinical-clean finishes, private meeting and consultation rooms, and wayfinding graphics that work across a two-venue show. Design, fabrication in our own workshop, installation and dismantling are handled by one team at both venues."
+      },
+      {
+        "heading": "How it works",
+        "text": "Send your venue, hall, stand number and size, open sides, floor plan and the equipment you will demonstrate, including weights and power needs. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which venue is my WHX sector in?",
+        "answer": "WHX Dubai 2027 splits across Dubai Exhibition Centre (Expo City) and Dubai World Trade Centre, with Labs at DWTC. Your exhibitor booking confirms your venue and hall - send it with your brief."
+      },
+      {
+        "question": "Is WHX the same event as Arab Health?",
+        "answer": "WHX Dubai is the World Health Expo, the successor name to Arab Health, organised by Informa Markets. FANN's healthcare references include completed stands at Arab Health."
+      },
+      {
+        "question": "Can FANN dress a shell scheme instead of building custom?",
+        "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme at either venue."
+      },
+      {
+        "question": "What does a stand cost?",
+        "answer": "Cost depends on size, build type, materials and services. Send your brief and FANN will quote for your exact space."
+      }
+    ],
+    "related": [
+      {
+        "path": "/arab-health-exhibition-stand-design-dubai",
+        "label": "Arab Health exhibition stand design Dubai"
+      },
+      {
+        "path": "/dec-expo-city-exhibition-stand-design-dubai",
+        "label": "DEC and Expo City stand planning"
+      },
+      {
+        "path": "/dwtc-exhibition-stand-design-dubai",
+        "label": "DWTC stand planning in Dubai"
+      },
+      {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "AEEDC stand design Dubai"
+      },
+      {
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "label": "Intersec exhibition stand design guide"
+      },
+      {
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "label": "Gulfood exhibition stand design guide"
+      },
+      {
+        "path": "/idex-exhibition-stand-design-abu-dhabi",
+        "label": "IDEX exhibition stand design guide"
+      },
+      {
+        "path": "/contact",
+        "label": "Contact FANN"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/",
+        "label": "WHX Dubai - official event FAQs (World Health Expo)",
+        "note": "Checked 13 December 2026: 25-28 January 2027, Dubai Exhibition Centre Expo City and Dubai World Trade Centre. Confirm your venue, hall and exhibitor rules in your exhibitor manual."
+      }
+    ],
+    "proofHeading": "Completed stands to inform your design brief",
+    "proofNote": "FANN's healthcare exhibition references include completed stands at Arab Health, the predecessor event to WHX Dubai.",
+    "proof": [
+      {
+        "path": "/portfolio/abbott-arab-health",
+        "image": "/images/stands/9-abbott-arab-health.webp",
+        "name": "Abbott at Arab Health",
+        "location": "Dubai",
+        "text": "Completed FANN stand for Abbott at Arab Health in Dubai - healthcare product display, demonstration areas and brand visibility, produced in FANN's own workshop."
+      }
+    ]
   },
   "/exhibition-stand-cost-dubai": {
-      "title": "Exhibition Stand Cost in Dubai - Market Guide | FANN",
-      "description": "What does an exhibition stand cost in Dubai? Published UAE market ranges by build type, what drives the price, and how FANN quotes - 3 free stand designs within 24 hours before any number.",
-      "heading": "Exhibition stand cost in Dubai",
-      "city": "Dubai",
-      "breadcrumb": "Exhibition stand cost Dubai",
-      "subheading": "Published market ranges, the factors that move them, and how to get an exact quote for your space.",
-      "intro": "Short answer: it depends on size, build type and services - and published UAE market ranges (checked December 2026, from competitor and directory sources, not FANN prices) look like this: modular and system stands from about AED 950 per sqm; custom stands commonly published from about AED 1,200-3,500 per sqm, with some sources quoting custom builds up to AED 6,500 per sqm depending on specification; shell-scheme dressing and graphics priced per stand, well below a custom build. MARKET ESTIMATE - these are other companies' published ranges, shown so you can budget. They are not FANN prices and not a quote.",
-      "hero": "/images/stands/1-trevos-light-middle-east.webp",
-      "heroAlt": "Completed TREVOS exhibition stand built by FANN at Light Middle East",
-      "heroCaption": "Completed FANN stand: TREVOS at Light Middle East, Dubai. Photographs show build quality, not prices - every FANN quote is scoped per brief.",
-      "action": "Get 3 free designs and an exact quote",
-      "sections": [
-          {
-              "heading": "Market ranges by build type (market estimates, not FANN prices)",
-              "text": "Modular / system stands: from about AED 950 per sqm (published market starting point). Custom stands: commonly published from about AED 1,200-3,500 per sqm, with some sources quoting up to AED 6,500 per sqm for high specifications. Shell-scheme dressing and graphics: priced per stand, well below a custom build. MARKET ESTIMATE - these are other companies' published ranges, shown so you can budget. They are not FANN prices and not a quote."
-          },
-          {
-              "heading": "What actually drives the price",
-              "text": "Stand size and open sides; structure and materials; graphics and branding area; lighting and AV; furniture and flooring; venue services such as power, rigging and water; the build-up window and organiser deadlines; and design and approval rounds. Two quotes are only comparable when they cover the same scope, which is why FANN itemises every proposal against the same checklist."
-          },
-          {
-              "heading": "How FANN quotes",
-              "text": "Send your stand size, open sides and floor plan: FANN sends 3 free stand designs within 24 hours, then a quotation for your exact space - no per-sqm guessing. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). Office 508, Dusseldorf Business Center, Al Barsha, Dubai."
-          }
-      ],
-      "faqs": [
-          {
-              "question": "Are these FANN's prices?",
-              "answer": "No - they are published market ranges from other UAE sources, labelled as market estimates. FANN prices only against a real brief."
-          },
-          {
-              "question": "Why do ranges vary so much?",
-              "answer": "Specification: materials, height, AV, double-deck structures, venue and deadline change the build cost more than floor area alone."
-          },
-          {
-              "question": "Can FANN dress a shell scheme instead?",
-              "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
-          },
-          {
-              "question": "How do I get an exact price?",
-              "answer": "Send your show, stand size, open sides and floor plan. FANN sends 3 free stand designs within 24 hours, then an itemised quote for the design you choose."
-          }
-      ],
-      "related": [
-          {
-              "path": "/insights/exhibition-stand-cost-dubai",
-              "label": "What drives exhibition stand cost in Dubai - FANN guide"
-          },
-          {
-              "path": "/exhibition-stand-quote",
-              "label": "Get 3 free stand designs within 24 hours"
-          },
-          {
-              "path": "/exhibition-stand-builders-dubai",
-              "label": "Exhibition stand builders in Dubai"
-          },
-          {
-              "path": "/how-to-choose-exhibition-stand-builder-dubai",
-              "label": "How to choose an exhibition stand builder in Dubai"
-          }
-      ],
-      "sources": [
-          {
-              "url": "https://fann.ae/insights/exhibition-stand-cost-dubai",
-              "label": "FANN guide: Exhibition Stand Cost in Dubai - What Drives the Price",
-              "note": "FANN's own breakdown of the cost drivers behind any stand quote; the market ranges on this page are labelled estimates from published UAE sources, checked December 2026."
-          }
-      ]
+    "title": "Exhibition Stand Cost in Dubai - Market Guide | FANN",
+    "description": "What does an exhibition stand cost in Dubai? Published UAE market ranges by build type, what drives the price, and how FANN quotes - 3 free stand designs within 24 hours before any number.",
+    "heading": "Exhibition stand cost in Dubai",
+    "city": "Dubai",
+    "breadcrumb": "Exhibition stand cost Dubai",
+    "subheading": "Published market ranges, the factors that move them, and how to get an exact quote for your space.",
+    "intro": "Short answer: it depends on size, build type and services - and published UAE market ranges (checked December 2026, from competitor and directory sources, not FANN prices) look like this: modular and system stands from about AED 950 per sqm; custom stands commonly published from about AED 1,200-3,500 per sqm, with some sources quoting custom builds up to AED 6,500 per sqm depending on specification; shell-scheme dressing and graphics priced per stand, well below a custom build. MARKET ESTIMATE - these are other companies' published ranges, shown so you can budget. They are not FANN prices and not a quote.",
+    "hero": "/images/stands/1-trevos-light-middle-east.webp",
+    "heroAlt": "Completed TREVOS exhibition stand built by FANN at Light Middle East",
+    "heroCaption": "Completed FANN stand: TREVOS at Light Middle East, Dubai. Photographs show build quality, not prices - every FANN quote is scoped per brief.",
+    "action": "Get 3 free designs and an exact quote",
+    "sections": [
+      {
+        "heading": "Market ranges by build type (market estimates, not FANN prices)",
+        "text": "Modular / system stands: from about AED 950 per sqm (published market starting point). Custom stands: commonly published from about AED 1,200-3,500 per sqm, with some sources quoting up to AED 6,500 per sqm for high specifications. Shell-scheme dressing and graphics: priced per stand, well below a custom build. MARKET ESTIMATE - these are other companies' published ranges, shown so you can budget. They are not FANN prices and not a quote."
+      },
+      {
+        "heading": "What actually drives the price",
+        "text": "Stand size and open sides; structure and materials; graphics and branding area; lighting and AV; furniture and flooring; venue services such as power, rigging and water; the build-up window and organiser deadlines; and design and approval rounds. Two quotes are only comparable when they cover the same scope, which is why FANN itemises every proposal against the same checklist."
+      },
+      {
+        "heading": "How FANN quotes",
+        "text": "Send your stand size, open sides and floor plan: FANN sends 3 free stand designs within 24 hours, then a quotation for your exact space - no per-sqm guessing. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). Office 508, Dusseldorf Business Center, Al Barsha, Dubai."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Are these FANN's prices?",
+        "answer": "No - they are published market ranges from other UAE sources, labelled as market estimates. FANN prices only against a real brief."
+      },
+      {
+        "question": "Why do ranges vary so much?",
+        "answer": "Specification: materials, height, AV, double-deck structures, venue and deadline change the build cost more than floor area alone."
+      },
+      {
+        "question": "Can FANN dress a shell scheme instead?",
+        "answer": "Yes - graphics, flooring, lighting, counters and display fitted to the organiser's shell scheme."
+      },
+      {
+        "question": "How do I get an exact price?",
+        "answer": "Send your show, stand size, open sides and floor plan. FANN sends 3 free stand designs within 24 hours, then an itemised quote for the design you choose."
+      }
+    ],
+    "related": [
+      {
+        "path": "/insights/exhibition-stand-cost-dubai",
+        "label": "What drives exhibition stand cost in Dubai - FANN guide"
+      },
+      {
+        "path": "/exhibition-stand-quote",
+        "label": "Get 3 free stand designs within 24 hours"
+      },
+      {
+        "path": "/exhibition-stand-builders-dubai",
+        "label": "Exhibition stand builders in Dubai"
+      },
+      {
+        "path": "/how-to-choose-exhibition-stand-builder-dubai",
+        "label": "How to choose an exhibition stand builder in Dubai"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://fann.ae/insights/exhibition-stand-cost-dubai",
+        "label": "FANN guide: Exhibition Stand Cost in Dubai - What Drives the Price",
+        "note": "FANN's own breakdown of the cost drivers behind any stand quote; the market ranges on this page are labelled estimates from published UAE sources, checked December 2026."
+      }
+    ]
   }
 }
