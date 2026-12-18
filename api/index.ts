@@ -1543,6 +1543,8 @@ const SITEMAP_PATHS = [
   '/insights/exhibition-stand-cost-dubai',
   '/insights/custom-vs-modular-exhibition-stand-dubai',
   '/insights/shell-scheme-vs-custom-vs-modular-stands',
+  '/insights/dwtc-stand-approval-guide',
+  '/insights/whx-dubai-2027-two-venues-guide',
   '/ar/insights/exhibition-stand-brief-checklist',
   '/ar/insights/custom-exhibition-stand-process-dubai',
   '/ar/insights/shell-scheme-vs-custom-vs-modular-stands',
