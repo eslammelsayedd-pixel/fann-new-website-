@@ -1,5 +1,7 @@
 import buyerFaqs from '../../data/buyerScopeFaqs.json';
-import React from 'react';
+import standPlanning from '../../data/customStandPlanning.json';
+import React, { useEffect } from 'react';
+import { ORGANIZATION_SCHEMA_ID, setStandPageOrganizationEmail } from '../../utils/fannOrganizationContact.js';
 import AnimatedPage from '../../components/AnimatedPage';
 import SEO from '../../components/SEO';
 import ServicePageLayout from '../../components/ServicePageLayout';
@@ -55,7 +57,16 @@ const schema = {
   ]
 };
 
-const CustomStandsPage: React.FC = () => (
+const CustomStandsPage: React.FC = () => {
+  useEffect(() => {
+    const organization = document.getElementById(ORGANIZATION_SCHEMA_ID);
+    if (!organization?.textContent) return;
+    organization.textContent = setStandPageOrganizationEmail(organization.textContent, false);
+    return () => {
+      if (organization.textContent) organization.textContent = setStandPageOrganizationEmail(organization.textContent, true);
+    };
+  }, []);
+  return (
   <AnimatedPage>
     <SEO
       title="Exhibition Stand Builder & Contractor Dubai | FANN"
@@ -94,6 +105,11 @@ const CustomStandsPage: React.FC = () => (
         </div>
         <p className="mt-4"><Link to="/insights/shell-scheme-vs-custom-vs-modular-stands" className="text-fann-gold underline underline-offset-4">Compare shell scheme, custom and modular stand approaches</Link></p>
       </section>
+      <section aria-labelledby="stand-show-planning">
+        <h2 id="stand-show-planning">{standPlanning.heading}</h2>
+        <p>{standPlanning.intro}</p>
+        <ul>{standPlanning.shows.map(show => <li key={show.path}><Link to={show.path}>{show.label}</Link></li>)}</ul>
+      </section>
       <h2>From floor plan to handover</h2>
       <ol>
         <li><strong>Brief and site details:</strong> Share your show, venue, stand size, deadline, floor plan and what visitors should be able to do in the space.</li>
@@ -127,15 +143,17 @@ const CustomStandsPage: React.FC = () => (
       </ul>
       <p>Browse the <Link to="/portfolio">portfolio</Link> for project photography. We will shape your stand proposal around your own show requirements.</p>
 
-      <h2>Request a stand proposal</h2>
-      <p>Tell us your <strong>show, venue, stand size and deadline</strong>. Include a floor plan or brief if you have one. We can then discuss the design and build scope and prepare a quote for your project.</p>
-      <div className="my-8 text-center">
-        <Link to="/exhibition-stand-quote" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider inline-block">Send your show brief</Link>
+      <h2>{standPlanning.offer}</h2>
+      <p>{standPlanning.quoteStep}</p>
+      <div className="not-prose my-8 flex flex-wrap items-center gap-3">
+        <a href={standPlanning.whatsapp} className="inline-flex min-h-12 items-center rounded-full border border-fann-gold px-5 py-3 font-bold text-fann-gold hover:bg-fann-gold/10">{standPlanning.whatsappLabel}</a>
+        <Link to="/exhibition-stand-quote" className="inline-flex min-h-12 items-center rounded-full bg-fann-gold px-5 py-3 font-bold text-black hover:bg-fann-gold/90">Use the quote form</Link>
       </div>
       <p lang="ar" dir="rtl"><Link to="/ar/exhibition-stands-dubai" className="text-fann-gold underline">اقرأ دليل أجنحة المعارض باللغة العربية</Link></p>
       <FaqAccordion faqs={faqs} />
     </ServicePageLayout>
   </AnimatedPage>
-);
+  );
+};
 
 export default CustomStandsPage;
