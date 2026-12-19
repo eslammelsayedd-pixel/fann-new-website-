@@ -7,6 +7,8 @@ import path from 'node:path';
 import { buyerPageSchema } from '../data/buyerPageSchema.js';
 import adipecPortfolioLinks from '../data/adipecPortfolioLinks.json' with { type: 'json' };
 
+import { ORGANIZATION_SCHEMA_ID, setStandPageOrganizationEmail } from '../utils/fannOrganizationContact.js';
+import standPlanning from '../data/customStandPlanning.json' with { type: 'json' };
 import turnkeyPage from '../data/turnkeyPage.json' with { type: 'json' };
 const SITE = 'https://fann.ae';
 const dist = path.resolve('dist');
@@ -82,6 +84,12 @@ standRoute.body = standRoute.body.replace('<h2>From floor plan to handover</h2>'
 // Rebuilt stand-service answer and comparison checklist mirror the visible page.
 standRoute.body = standRoute.body.replace("Design, fabrication and installation planned around your show, floor plan and opening date.", "FANN designs, fabricates and installs custom exhibition stands for Dubai shows. The layout and build scope are agreed around your stand allocation, venue requirements and opening date.");
 standRoute.body = standRoute.body.replace("<h2>From floor plan to handover</h2>", "<section><h2>Compare stand proposals against the same brief</h2><p>Use one checklist for each builder so you can compare the same work. Mark every item as included, excluded or supplied by others before approving the quote.</p><table><caption>Stand quote comparison checklist</caption><thead><tr><th>Part of the brief</th><th>What to confirm</th><th>Why it matters</th></tr></thead><tbody><tr><th>Stand allocation</th><td>Show, venue, hall, dimensions and open sides</td><td>Layout and site access must match the allocated space.</td></tr><tr><th>Visitor activity</th><td>Products, demonstrations, reception, meetings and storage</td><td>The design needs to support the work visitors will do.</td></tr><tr><th>Build specification</th><td>Drawings, materials, finishes, graphics and lighting</td><td>Compare the same specification, not only the headline total.</td></tr><tr><th>Other suppliers</th><td>Furniture, AV, internet and venue services</td><td>Name what is included, excluded or supplied by others.</td></tr><tr><th>Submissions and dates</th><td>Current manual, drawing deadlines and installation window</td><td>Confirm responsibilities before production; show opening is not the build-up deadline.</td></tr><tr><th>After the show</th><td>Dismantling, transport, reuse and storage requirements</td><td>Include only the services agreed in the quotation.</td></tr></tbody></table><p><a href=\"/insights/shell-scheme-vs-custom-vs-modular-stands\">Compare shell scheme, custom and modular stand approaches</a></p></section>" + "<h2>From floor plan to handover</h2>");
+const standShowPlanning = `<section aria-labelledby="stand-show-planning"><h2 id="stand-show-planning">${calendarEscape(standPlanning.heading)}</h2><p>${calendarEscape(standPlanning.intro)}</p><ul>${standPlanning.shows.map(show => `<li><a href="${calendarEscape(show.path)}">${calendarEscape(show.label)}</a></li>`).join('')}</ul></section>`;
+standRoute.body = standRoute.body.replace('<h2>From floor plan to handover</h2>', standShowPlanning + '<h2>From floor plan to handover</h2>');
+const standOffer = `<section><h2>${calendarEscape(standPlanning.offer)}</h2><p>${calendarEscape(standPlanning.quoteStep)}</p><p><a href="${calendarEscape(standPlanning.whatsapp)}">${calendarEscape(standPlanning.whatsappLabel)}</a> · <a href="/exhibition-stand-quote">Use the quote form</a></p></section>`;
+const standOfferHeading = '<h2>Request a stand proposal</h2>';
+if (!standRoute.body.includes(standOfferHeading)) throw new Error('Stand proposal section not found');
+standRoute.body = standRoute.body.replace(/<h2>Request a stand proposal<\/h2>[\s\S]*?<a href="\/exhibition-stand-quote"[^>]*>Send your show brief<\/a>/, standOffer);
 // Contextual Abu Dhabi exhibition path is also available before JavaScript loads.
 routes['/'].body += '<section><h2>Exhibition stands in Abu Dhabi</h2><p>Planning a stand at ADNEC? Explore our <a href="/exhibition-stands-abu-dhabi">exhibition stands in Abu Dhabi</a> for design, build and venue planning.</p></section>';
 routes['/'].body += '<p>Choosing your next show? Check our <a href="/events-calendar">UAE and Saudi Arabia exhibitions calendar</a> for sourced dates and venues, then prepare your stand brief.</p>';
@@ -327,6 +335,11 @@ for (const item of Object.values(routes)) item.body += '<nav aria-label="Worksho
 for (const [route, r] of Object.entries(routes)) {
   const url = SITE + (route === '/' ? '/' : route);
   let html = template;
+  if (route === '/services/custom-exhibition-stands-dubai') {
+    const organizationScript = new RegExp(`(<script id="${ORGANIZATION_SCHEMA_ID}" type="application/ld\\+json">)([\\s\\S]*?)(</script>)`);
+    if (!organizationScript.test(html)) throw new Error('Base Organization schema not found');
+    html = html.replace(organizationScript, (_match, open, json, close) => `${open}${setStandPageOrganizationEmail(json, false)}${close}`);
+  }
   html = html.replace(/<html lang="en"/, `<html lang="${r.lang || 'en'}"`);
   if (r.direction === 'rtl') html = html.replace(/<html lang="/, '<html dir="rtl" lang="');
   const guidePairs = [
