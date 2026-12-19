@@ -125,6 +125,9 @@ export function buyerPageSchema(path, page) {
  if (planningGuide && !page.related.some(link => link.path === planningGuide.path)) {
   page.related = [planningGuide, ...page.related];
  }
+ if (path === '/intersec-exhibition-stand-design-dubai' && !page.related.some(link => link.path === '/exhibition-stand-design-dubai')) {
+  page.related.splice(1, 0, {path: '/exhibition-stand-design-dubai', label: 'Dubai exhibition stand design: from brief to build'});
+ }
  // Keep rendered copy and FAQ schema aligned with the quote form's required fields.
  // Limit this correction to UAE pages; Saudi pages are outside this content pass.
  if (!/riyadh|jeddah/.test(path)) {
