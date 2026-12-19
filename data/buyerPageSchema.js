@@ -113,15 +113,17 @@ export function buyerPageSchema(path, page) {
   '/cabsat-exhibition-stand-design-dubai': {'/integrate-middle-east-exhibition-stand-design': {path: '/dec-expo-city-exhibition-stand-design-dubai', label: 'DEC and Expo City stand planning'}}
  }[path];
  if (relatedRepairs) page.related = page.related.map(link => relatedRepairs[link.path] || link);
- // Specific show briefs should lead directly to their current venue-planning guide.
+ // Link buyers directly to a relevant planning guide.
  // This adapter runs before both React rendering and crawler prerendering.
- const venueGuide = {
+ const planningGuide = {
   '/adipec-exhibition-stand-design-abu-dhabi': {path: '/adnec-exhibition-stand-design-abu-dhabi', label: 'ADNEC stand planning in Abu Dhabi'},
   '/automechanika-dubai-exhibition-stand-design-dubai': {path: '/dec-expo-city-exhibition-stand-design-dubai', label: 'DEC and Expo City stand planning'},
-  '/intersec-exhibition-stand-design-dubai': {path: '/dwtc-exhibition-stand-design-dubai', label: 'DWTC stand planning in Dubai'}
+  '/intersec-exhibition-stand-design-dubai': {path: '/dwtc-exhibition-stand-design-dubai', label: 'DWTC stand planning in Dubai'},
+  '/dwtc-exhibition-stand-design-dubai': {path: '/insights/dwtc-stand-approval-guide', label: 'DWTC stand approval checklist'},
+  '/whx-dubai-health-expo-stand-design': {path: '/insights/whx-dubai-2027-two-venues-guide', label: 'WHX Dubai 2027 guide to both venues and their rules'}
  }[path];
- if (venueGuide && !page.related.some(link => link.path === venueGuide.path)) {
-  page.related = [venueGuide, ...page.related];
+ if (planningGuide && !page.related.some(link => link.path === planningGuide.path)) {
+  page.related = [planningGuide, ...page.related];
  }
  // Keep rendered copy and FAQ schema aligned with the quote form's required fields.
  // Limit this correction to UAE pages; Saudi pages are outside this content pass.
