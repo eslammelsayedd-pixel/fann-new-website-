@@ -2303,13 +2303,13 @@
     ]
   },
   "/gisec-exhibition-stand-design-dubai": {
-    "title": "GISEC Exhibition Stand Design Dubai | 4-6 May 2027 | FANN",
-    "description": "Exhibition stand design and build for GISEC Global 2027 exhibitors: 4-6 May at Dubai Exhibition Centre, Expo City. See completed FANN stands at Dubai trade shows and send your hall and floor plan for a scoped quote.",
+    "title": "GISEC Exhibition Stand Design Dubai | 29 June to 1 July 2027 | FANN",
+    "description": "Exhibition stand design and build for GISEC Global 2027 exhibitors: 29 June to 1 July at Dubai Exhibition Centre, Expo City. See completed FANN stands at Dubai trade shows and send your hall and floor plan for a scoped quote.",
     "heading": "GISEC exhibition stand design in Dubai",
     "city": "Dubai",
     "breadcrumb": "GISEC stand design Dubai",
-    "subheading": "Stand design, fabrication and installation for GISEC Global exhibitors, 4-6 May 2027.",
-    "intro": "Exhibiting at GISEC Global 2027 (4-6 May 2027, Dubai Exhibition Centre, Expo City)? FANN designs and builds stands for GISEC - design, fabrication in our own Umm Al Quwain workshop, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nA build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed contractor.",
+    "subheading": "Stand design, fabrication and installation for GISEC Global exhibitors, 29 June to 1 July 2027.",
+    "intro": "Exhibiting at GISEC Global 2027 (29 June to 1 July 2027, Dubai Exhibition Centre, Expo City)? FANN designs and builds stands for GISEC - design, fabrication in our own Umm Al Quwain workshop, installation and dismantling by one team. Send your stand size and open sides and get 3 free stand designs within 24 hours. Call +971 50 566 7502 or email sales@fann.ae.\n\nA build brief starts with your booked hall, stand number and floor plan, then agrees the design, materials, graphics, transport, installation and handover scope. FANN is an independent contractor, not an organiser-appointed contractor.",
     "hero": "/images/stands/1-trevos-light-middle-east.webp",
     "heroAlt": "TREVOS stand at Light Middle East, Dubai World Trade Centre, 2023, completed by FANN, with overhead identity feature and product displays",
     "heroCaption": "Completed FANN project at a Dubai World Trade Centre show: TREVOS at Light Middle East, Dubai, 2023. It documents Dubai show experience; it does not establish a GISEC appointment, a past GISEC edition or a measured visitor result.",
@@ -2317,7 +2317,7 @@
     "sections": [
       {
         "heading": "GISEC Global 2027: confirm your hall before the layout",
-        "text": "GISEC Global 2027 runs 4-6 May at Dubai Exhibition Centre, Expo City. Each hall and allocation carries its own access, build-up window and service arrangements, so design and logistics follow your booking and the exhibitor manual, not the show name alone.",
+        "text": "GISEC Global 2027 runs 29 June to 1 July at Dubai Exhibition Centre, Expo City. Each hall and allocation carries its own access, build-up window and service arrangements, so design and logistics follow your booking and the exhibitor manual, not the show name alone.",
         "items": [
           "Confirm hall, stand number, dimensions and open sides from your booking before design starts.",
           "Check the exhibitor manual for your hall's build-up, submission and dismantling deadlines.",
@@ -2378,7 +2378,7 @@
     "faqs": [
       {
         "question": "When and where is GISEC Global 2027?",
-        "answer": "The organiser currently lists 4-6 May 2027 at Dubai Exhibition Centre, Expo City. Confirm your booked hall separately. Show dates do not establish build-up, submission or dismantling deadlines."
+        "answer": "The organiser currently lists 29 June to 1 July 2027 at Dubai Exhibition Centre, Expo City. Confirm your booked hall separately. Show dates do not establish build-up, submission or dismantling deadlines."
       },
       {
         "question": "What should I send for a GISEC stand-design proposal?",
@@ -2418,14 +2418,14 @@
     "sourcesHeading": "Organiser sources and planning limits",
     "sources": [
       {
-        "url": "https://gisec.ae/",
+        "url": "https://gisec.ae/about-the-show",
         "label": "GISEC Global official event page",
-        "note": "Checked 17 October 2026: 4-6 May 2027, Dubai Exhibition Centre, Expo City."
+        "note": "Checked 20 December 2026: 29 June to 1 July 2027, Dubai Exhibition Centre, Expo City."
       },
       {
-        "url": "https://visit.gisec.ae/",
-        "label": "GISEC Global official visitor page",
-        "note": "Confirms the 2027 edition at Dubai Exhibition Centre, Expo City."
+        "url": "https://www.dubaiexhibitioncentre.com/en/whats-on/gulf-information-security-expo-conference-gisec-2027",
+        "label": "Dubai Exhibition Centre official GISEC 2027 listing",
+        "note": "The venue also confirms 29 June to 1 July 2027 at Dubai Exhibition Centre, Expo City."
       }
     ]
   },
