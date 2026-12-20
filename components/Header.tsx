@@ -20,6 +20,7 @@ const Header: React.FC = () => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
         };
+        handleScroll();
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -53,7 +54,7 @@ const Header: React.FC = () => {
 
     return (
         <header 
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isAdsLanding ? 'ads-landing-header bg-[#111] border-b border-white/10 py-4' : headerClasses}`}
+            className={`fixed top-0 left-0 right-0 z-50 duration-500 ${isAdsLanding ? 'ads-landing-header transition-all bg-[#111] border-b border-white/10 py-4' : `transition-[padding] lg:transition-all ${headerClasses}`}`}
         >
             <div className="container mx-auto flex items-center justify-between">
                 {/* LOGO */}
