@@ -80,7 +80,7 @@ const App: React.FC = () => {
                         <Route path="/steelfab-exhibition-stand-design-sharjah" element={<BuyerIntentPage />} />
                         <Route path="/navdex-exhibition-stand-design-abu-dhabi" element={<BuyerIntentPage />} />
                         <Route path="/entertainment-leisure-mena-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
-                        <Route path="/world-of-coffee-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
+                        <Route path="/worldofcoffee-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/breakbulk-middle-east-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/exhibition-stand-cost-dubai" element={<BuyerIntentPage />} />
                         <Route path="/arabian-travel-market-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
