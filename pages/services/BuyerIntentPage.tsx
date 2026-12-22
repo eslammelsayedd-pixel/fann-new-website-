@@ -7,6 +7,7 @@ import FaqAccordion from '../../components/FaqAccordion';
 import buyerPages from '../../data/buyerPages.json';
 import searchPriorityPages from '../../data/searchPriorityPages.json';
 import { buyerPageSchema } from '../../data/buyerPageSchema.js';
+import { quotePathForShowGuide } from '../../data/showGuideQuote.js';
 
 const slugify=(text:string)=>String(text||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const rt=(text:string,cls?:string)=>String(text||'').split('\n\n').map((para,i)=><p key={i} className={cls}>{para.split(/(\[[^\]]+\]\([^)\s]+\))/g).map((part,j)=>{const m=/^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);if(!m)return part;const href=m[2].replace(/^https:\/\/fann\.ae/,'');return href.startsWith('/')?<Link key={j} to={href}>{m[1]}</Link>:<a key={j} href={href}>{m[1]}</a>;})}</p>);
@@ -20,7 +21,7 @@ const BuyerIntentPage: React.FC = () => {
  }, [path, hash]);
  const page: any=searchPriorityPages[path as keyof typeof searchPriorityPages] || buyerPages[path as keyof typeof buyerPages];
  if(!page) return null;
- const actionPath=path === "/fit-out-company-dubai" ? "/contact#commercial-fit-out-brief" : page.actionPath || "/exhibition-stand-quote";
+ const actionPath=quotePathForShowGuide(path, path === "/fit-out-company-dubai" ? "/contact#commercial-fit-out-brief" : page.actionPath || "/exhibition-stand-quote");
  return <AnimatedPage><div className="buyer-intent-page" lang={page.lang || "en"} dir={page.direction || "ltr"}><style>{`.buyer-intent-page[dir="rtl"] { text-align: right; } .buyer-intent-page[dir="rtl"] button { text-align: right; gap: 1rem; } .buyer-intent-page[dir="rtl"] ol { gap: .5rem; flex-wrap: wrap; } .buyer-intent-page[dir="rtl"] ol li { margin: 0; } .buyer-intent-page h2, .buyer-intent-page button[aria-expanded] { scroll-margin-top: 112px; } .buyer-intent-page #missed-the-mro-middle-east-or-aime-2027-stand-plan-deadline { scroll-margin-top: 112px; }`}</style><SEO title={page.title} description={page.description} schema={buyerPageSchema(path,page)} image={page.hero ? 'https://fann.ae'+page.hero : undefined}/>
  <ServicePageLayout heroImage={page.hero} heroAltText={page.heroAlt || page.heading} pageTitle={page.heading} pageDescription={page.subheading || "A design brief built around your products, visitor journey and actual venue allocation."} heroAction={{label:page.action,path:actionPath}} breadcrumbs={[{name:page.homeLabel || 'Home',path:'/'},{name:page.servicesLabel || 'Services',path:'/services'},{name:page.breadcrumb || 'Stand design Abu Dhabi',path}]}>
  <p className="text-sm">{page.heroCaption}</p>{page.intro && rt(page.intro,'lead')}

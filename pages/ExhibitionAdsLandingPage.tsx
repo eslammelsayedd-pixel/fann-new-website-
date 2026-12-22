@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { readShowGuide } from '../data/showGuideQuote.js';
 import SEO from '../components/SEO';
 import { submitLead, isInternalLeadTest, type LeadPayload, type LeadResult } from '../lib/submitLead';
 import { validateLeadPhone, isWorkEmail, WORK_EMAIL_ERROR } from '../lib/leadValidation';
@@ -46,7 +47,10 @@ function StandDiagram({ closed }: { closed: string[] }) {
 const fieldClass = 'mt-1 w-full rounded-sm border !border-[#777] !bg-[#171717] px-3 py-3 text-base !text-[#f5f2eb] placeholder:!text-[#aaa49b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962]';
 
 export default function ExhibitionAdsLandingPage() {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', showName: '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
+  const { search } = useLocation();
+  const showGuide = readShowGuide(search);
+  const briefWhatsAppUrl = showGuide ? 'https://wa.me/971505667502?text=' + encodeURIComponent("Hi FANN, I'd like to discuss my " + showGuide.show + " stand. My stand size and brief are:") : whatsappUrl;
+  const [form, setForm] = useState({ name: '', phone: '', email: '', showName: showGuide?.show || '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
   const [floorPlan, setFloorPlan] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -90,7 +94,8 @@ export default function ExhibitionAdsLandingPage() {
         formType: 'Google Ads exhibition landing - 3 designs within 48 hours',
         name: form.name.trim(), phone: form.phone.trim(), phoneCountry: (form as any).phoneCountry || 'AE', email: form.email.trim(),
         details: {
-          source: 'Google Ads exhibition landing',
+          source: showGuide ? 'FANN show guide' : 'Google Ads exhibition landing',
+          ...(showGuide ? { showGuidePath: showGuide.route } : {}),
           heardAbout: form.heardAbout, heardAboutOther: form.heardAbout === 'Other' ? form.heardAboutOther : '',
           floorPlan: floorPlanUrl, floorPlanFilename: floorPlan?.name || '', floorPlanLinkExpires: floorPlanUrl ? '30 days' : '',
           offer: '3D stand concepts from your show brief',
@@ -127,13 +132,14 @@ export default function ExhibitionAdsLandingPage() {
           <p className="mt-2 text-xs md:text-sm text-[#e1c78d]">In-house design, fabrication and installation across the UAE. Scope and price agreed before production.</p><a href="#brief" className="mt-4 inline-flex min-h-[48px] items-center rounded-sm bg-[#c9a962] px-5 py-3 font-bold text-black">Get My 3 Free Designs</a>
           <div className="mt-3 flex flex-wrap gap-2 md:mt-5 md:gap-3">
             <a href="tel:+971505667502" data-track="ads-call" className="rounded-sm border border-[#c9a962] px-3 py-2 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#e1c78d] hover:bg-[#c9a962] hover:text-black">Call +971 50 566 7502</a>
-            <a href={whatsappUrl} data-track="ads-whatsapp" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#25d366] px-3 py-2 text-sm font-bold text-[#071b0e] hover:bg-[#50e080]">WhatsApp instead</a>
+            <a href={briefWhatsAppUrl} data-track="ads-whatsapp" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#25d366] px-3 py-2 text-sm font-bold text-[#071b0e] hover:bg-[#50e080]">WhatsApp instead</a>
           </div>
           <Link to="/portfolio/trevos-light-middle-east" className="mt-3 hidden md:flex items-center gap-3 text-xs md:text-sm text-[#d4d1cb]"><img loading="lazy" decoding="async" src="/images/stands/1-trevos-light-middle-east.webp" alt="Completed FANN TREVOS stand at Light Middle East 2023" width="120" height="68" className="hidden md:block h-16 w-28 object-cover"/><span>Real FANN work: TREVOS, Light Middle East 2023</span></Link>
         </div>
         <div id="brief" className="scroll-mt-28 rounded-sm border border-[#c9a962]/40 bg-[#222] p-4 shadow-2xl md:p-7">
           {sent ? <div role="status" className="py-10 text-center"><h2 ref={confirmationRef} tabIndex={-1} className="font-serif text-3xl text-[#e1c78d]">Your request has been sent</h2><p className="mt-4 text-[#d4d1cb]">Thank you. FANN will contact you about your brief and 3 free stand designs within 24 hours.</p></div> : <>
             <h2 className="font-serif text-2xl text-[#f5f2eb]">Tell Us About Your Stand</h2>
+            {showGuide && <p className="mt-2 text-sm text-[#e1c78d]">Your show is already filled in: {showGuide.show}. You can edit it below.</p>}
             <p className="mt-2 text-sm text-[#d4d1cb]">Name, phone and work email are required. Show, stand size, open sides and floor plan are optional. Get 3 free stand designs within 24 hours, then a quote for the design you choose.</p>
             <form onSubmit={send} className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-5 [&>div:has(#heard-about-fann)]:col-span-full">
               {fields.map(({key,label,type='text',hint}) => <React.Fragment key={key}>
@@ -151,7 +157,7 @@ export default function ExhibitionAdsLandingPage() {
 </div></details>
               <div className="col-span-full"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? 'Sending...' : 'Request My 3 Free Designs'}</button>
               {error && <p id="quote-form-error" role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
-              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">If you cannot use the form, <a href="https://wa.me/971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">send your brief on WhatsApp</a> or <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">call +971 50 566 7502</a>.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">If you cannot use the form, <a href={showGuide ? briefWhatsAppUrl : "https://wa.me/971505667502"} className="font-semibold text-[#e1c78d] underline underline-offset-4">send your brief on WhatsApp</a> or <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">call +971 50 566 7502</a>.</p>
               <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">Your details go to FANN for this request. <Link to="/privacy-policy" className="underline">Privacy policy</Link>.</p></div>
             </form>
           </>}
