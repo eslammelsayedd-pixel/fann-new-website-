@@ -24,9 +24,9 @@ const schema = {
             "@type": "Service",
             "serviceType": "Exhibition Stand Fabrication",
             "name": "Exhibition Stand Fabrication Dubai",
-            "description": "FANN offers expert exhibition stand fabrication in Dubai from our in-house workshop. The production scope, materials, approvals and installation schedule are agreed for each show.",
+            "description": "FANN fabricates exhibition stands for UAE exhibitors and international agencies through its workshop, with production and installation scope agreed for each show.",
             "provider": { "@type": "Organization", "name": "FANN" },
-            "areaServed": { "@type": "City", "name": "Dubai" }
+            "areaServed": [{ "@type": "City", "name": "Dubai" }, { "@type": "City", "name": "Abu Dhabi" }]
         },
         {
             "@type": "BreadcrumbList",
@@ -55,8 +55,8 @@ const FabricationPage: React.FC = () => {
   return (
     <AnimatedPage>
       <SEO
-        title="Exhibition Stand Fabrication Dubai | In-House Production | FANN"
-        description="Exhibition stand fabrication for Dubai shows, supported by FANN's workshop. Send your drawings, stand size, venue and deadline for a scoped quote."
+        title="Exhibition Stand Fabrication Dubai | UAE Agency Build Partner | FANN"
+        description="Local exhibition stand fabrication in Dubai and Abu Dhabi for exhibitors and international agencies. Send your design, venue and dates for a UAE build quote."
         schema={schema}
       />
       <ServicePageLayout
@@ -70,6 +70,18 @@ const FabricationPage: React.FC = () => {
         <h2>From approved drawings to the exhibition floor</h2>
         <p>FANN supports exhibition stand fabrication for Dubai shows through its in-house joinery workshop. Our Dubai office coordinates the project. The production and installation scope is agreed around the stand allocation, approved design and venue access, rather than a standard promise for every build.</p>
         <p>Send your show, venue, dimensions, open sides, drawings, graphics requirements and deadline. If you need the concept developed as well, see our <Link to="/services/custom-exhibition-stands-dubai">custom exhibition stand design and build service</Link>.</p>
+        <h2>Local exhibition production for international agencies</h2>
+        <p>Already have a stand design for a UAE show? FANN can review your existing drawings and quote local fabrication and installation, without restarting the concept design. This is useful for overseas event and exhibition agencies bidding for Dubai or Abu Dhabi projects.</p>
+        <p>Your agency supplies the current drawings, finishes schedule and artwork requirements; we agree the local production scope, material alternatives, approval responsibilities, delivery and installation window before releasing work. If white-label delivery, client-contact boundaries or confidentiality are important, specify them in the brief so the commercial terms can be agreed in writing before exchanging sensitive files.</p>
+        <p>To get a fabrication estimate, send the show and venue, stand dimensions, drawing revision or BOQ, key finishes, build-up and dismantling dates, and any items your team will supply. If you only have a render, include the floor plan and mark the dimensions still to be confirmed.</p>
+        <p>See existing FANN project references at all three major venues:</p>
+        <ul>
+          <li><Link to="/portfolio/sipa-gulfood-manufacturing-2026">SIPA, Gulfood Manufacturing, DWTC Dubai</Link></li>
+          <li><Link to="/portfolio/discover-fujairah-gitex-2026">Discover Fujairah, GITEX Global 2026, Dubai Exhibition Centre</Link></li>
+          <li><Link to="/portfolio/mitsubishi-heavy-industries-adipec-2026">Mitsubishi Heavy Industries, ADIPEC 2026, ADNEC Abu Dhabi</Link></li>
+        </ul>
+        <p>These show actual completed or build-up work; they do not imply organiser endorsement or prove a particular agency relationship. <Link to="/our-workshop">See FANN’s production workshop.</Link></p>
+        <p><a href="mailto:sales@fann.ae?subject=UAE%20agency%20fabrication%20brief">Email your agency fabrication brief</a> or <Link to="/contact">contact FANN</Link>.</p>
         <h2>One fabrication brief, three locations</h2>
         <p>The office, workshop and exhibition hall have different jobs. Use this production-release checklist to connect them without assuming that a finished stand photograph establishes the scope or technical requirements of your new build.</p>
         <div className="not-prose grid gap-4 my-8 sm:grid-cols-2">
