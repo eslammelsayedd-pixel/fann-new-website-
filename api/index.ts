@@ -1512,6 +1512,7 @@ const SITEMAP_PATHS = [
     '/dec-expo-city-exhibition-stand-design-dubai',
     '/adipec-exhibition-stand-design-abu-dhabi',
     '/aeedc-exhibition-stand-design-dubai',
+    '/duphat-vitashow-exhibition-stand-design-dubai',
     '/airport-show-dubai-exhibition-stand-design',
     '/arab-health-exhibition-stand-design-dubai',
     '/ataya-exhibition-stand-design-abu-dhabi',

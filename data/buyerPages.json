@@ -5499,6 +5499,10 @@
       {
         "path": "/contact",
         "label": "Contact FANN"
+      },
+      {
+        "path": "/duphat-vitashow-exhibition-stand-design-dubai",
+        "label": "DUPHAT & VitaShow 2027 stand design Dubai"
       }
     ],
     "sources": [
@@ -5827,6 +5831,10 @@
       {
         "path": "/contact",
         "label": "Contact FANN"
+      },
+      {
+        "path": "/duphat-vitashow-exhibition-stand-design-dubai",
+        "label": "DUPHAT & VitaShow 2027 stand design Dubai"
       }
     ],
     "sources": [
@@ -6841,6 +6849,167 @@
         "url": "https://www.adnec.ae/en/eventlisting",
         "label": "تقويم فعاليات أدنيك",
         "note": "راجع الفعالية ثم اطلب من المنظم دليل العارضين الحالي ومواعيد التقديم والدخول."
+      }
+    ]
+  },
+  "/duphat-vitashow-exhibition-stand-design-dubai": {
+    "title": "DUPHAT & VitaShow 2027 Exhibition Stand Design Dubai | FANN",
+    "description": "Design and build your DUPHAT or VitaShow stand for 30 March–1 April 2027 at DWTC. Plan pharma and wellness displays, buyer meetings, storage and agency fabrication. Send your booked plot for three free designs.",
+    "heading": "DUPHAT & VitaShow 2027 exhibition stand design in Dubai",
+    "city": "Dubai",
+    "breadcrumb": "DUPHAT & VitaShow stand builder Dubai",
+    "subheading": "Pharma, healthcare and wellness exhibition stand design, fabrication and installation for 30 March–1 April 2027 at Dubai World Trade Centre.",
+    "intro": "FANN designs and fabricates custom exhibition stands in the UAE. DUPHAT and its co-located VitaShow run 30 March–1 April 2027 at Dubai World Trade Centre. For a pharmaceutical, nutraceutical or packaging exhibitor, the starting point is a booked plot, product dimensions, meeting needs and the organiser’s contractor and stand approval requirements. FANN is independent; outside-contractor eligibility and show requirements must be confirmed for your allocation.",
+    "hero": "/images/stands/9-abbott-arab-health.webp",
+    "heroAlt": "Abbott healthcare product display at Arab Health, pictured in FANN’s project archive",
+    "heroCaption": "Abbott at Arab Health, Dubai, from FANN’s project archive: a relevant healthcare display reference, not a DUPHAT or VitaShow project.",
+    "action": "Send your DUPHAT or VitaShow stand brief",
+    "sections": [
+      {
+        "heading": "Choose the layout for the product and buyer",
+        "text": "DUPHAT covers pharmaceuticals, raw materials, manufacturing technology and distribution. Co-located VitaShow focuses on wellness and nutrition products. The right stand is determined by what buyers must see or discuss, not a generic healthcare graphic.",
+        "items": [
+          "Finished pharmaceutical products: secure sample display, accessible literature and a meeting area separated from visitor traffic.",
+          "Packaging and processing machinery: equipment footprint, service clearance, delivery weight, and whether a live or static demonstration is required.",
+          "Wellness and nutrition brands: visible product range, replenishment access and a sample counter where permission allows. Confirm any sampling or food-handling requirements first."
+        ]
+      },
+      {
+        "heading": "Plan buyer appointments without blocking the aisle",
+        "text": "The organiser describes pre-scheduled one-to-one buyer meetings through its Pharma Business Hub. If those meetings are part of your plan, reserve practical seating before adding oversized LED displays or decorative columns.",
+        "items": [
+          "Tell us the number of simultaneous meetings and desired privacy.",
+          "Locate storage beside the staff route; do not rely on public aisles for stock.",
+          "Mark product or screen demonstrations on the floor plan so queues remain inside your plot."
+        ]
+      },
+      {
+        "heading": "Confirm custom build, shell scheme and contractor rules",
+        "text": "The organiser lists INDEX Design for custom stand designs and Top Exhibitions for shell-scheme fittings and services. Before commissioning an independent build, ask the official stand-approval contact whether your allocation allows an external contractor and what registration, documentation, submissions and restrictions apply. A confirmed booking alone is not construction approval.",
+        "items": [
+          "Send the booking confirmation, allocation type, hall and plot dimensions with open sides marked.",
+          "Obtain the current exhibitor manual and written confirmation of contractor eligibility.",
+          "Identify separately the venue/organiser services, including power, internet, rigging, water or special equipment handling where required."
+        ]
+      },
+      {
+        "heading": "Local UAE fabrication for overseas agencies and exhibitors",
+        "text": "If your design team already has a concept, FANN can scope local fabrication and installation against the supplied drawings instead of starting over. For a group of exhibitors, first define the repeated modules and the shared lounge, storage and identity elements.",
+        "items": [
+          "Supply dimensioned drawings, branded artwork, materials/finish schedules and a breakdown of AV, furniture and logistics.",
+          "Agree which production, site approvals and client communications each party owns.",
+          "Separate heavy exhibit movement, venue utility orders and third-party service charges from local fabrication pricing."
+        ]
+      },
+      {
+        "heading": "Compare quotes on the same scope",
+        "text": "Ask for an itemised scope against the same plot and approved design: flooring, walls, branding and printing, structures, product shelving, lighting, AV, furniture, storage, transportation, build and dismantling. Identify items provided by the exhibitor and the organiser. Product claims, regulated wording and approvals remain with the appropriate owners.",
+        "items": [
+          "Confirm sample quantities, shelf loads, graphic claims and equipment datasheets before release.",
+          "Request explicit inclusions, exclusions, artwork/sign-off milestones and responsibility for venue orders.",
+          "Confirm access and handover dates from the current manual; the public show date is not the build-up deadline."
+        ]
+      }
+    ],
+    "proofHeading": "Healthcare and Dubai exhibition references",
+    "proofNote": "These are existing FANN archive references for comparable display and trade-show work. They do not establish an appointment at DUPHAT or VitaShow 2027.",
+    "proofLinkLabel": "View FANN project",
+    "proof": [
+      {
+        "path": "/portfolio/abbott-arab-health",
+        "image": "/images/stands/9-abbott-arab-health.webp",
+        "name": "Abbott at Arab Health",
+        "location": "Dubai",
+        "text": "Healthcare product display and brand visibility in FANN’s archive. Shown as a layout reference, not a prior DUPHAT or VitaShow project."
+      },
+      {
+        "path": "/portfolio/trevos-light-middle-east",
+        "image": "/images/stands/1-trevos-light-middle-east.webp",
+        "name": "TREVOS - Light Middle East",
+        "location": "Dubai, 2023",
+        "text": "A completed DWTC example with overhead identity and visible product displays; useful for understanding the construction context, not a pharma-specific claim."
+      }
+    ],
+    "proposalHeading": "Turn your booked space into a stand proposal",
+    "proposalText": "For the online quote form, prepare your name, phone and work email. Include the show (DUPHAT or VitaShow), hall/stand number, floor plan, open sides, display requirements and meeting count. If you are an overseas agency, send the design drawings and local fabrication scope instead. You can also send your brief by WhatsApp.",
+    "faqs": [
+      {
+        "question": "When and where are DUPHAT and VitaShow Dubai 2027?",
+        "answer": "Both official show websites list 30 March–1 April 2027 at Dubai World Trade Centre. Confirm your exact hall and technical schedule with the organiser."
+      },
+      {
+        "question": "Can I appoint my own stand contractor at DUPHAT or VitaShow?",
+        "answer": "Confirm this with the organiser’s stand-approval contact for your booked plot before ordering. Its official service-provider page lists INDEX Design for custom stands and Top Exhibitions for shell scheme. FANN is not claiming organiser-appointed status or guaranteed external-contractor admission."
+      },
+      {
+        "question": "What should a pharma or wellness stand brief include?",
+        "answer": "Provide the booked plot, open sides, products or machinery and their dimensions, sample display requirements, buyer meeting capacity, storage and any AV or utility needs, along with branding artwork."
+      },
+      {
+        "question": "Can FANN fabricate a stand designed by an overseas exhibition agency?",
+        "answer": "FANN can assess UAE fabrication and installation against supplied drawings, scope and venue conditions. Confirm technical approvals, material specifications, logistics and the party responsible for site services before pricing."
+      },
+      {
+        "question": "Can I include a live machine demonstration or sampling counter?",
+        "answer": "Possibly, subject to the current exhibitor manual, clearance, equipment handling, utility provision and applicable sampling or product rules. Share the equipment specifications and whether anything must be operational before layout design."
+      },
+      {
+        "question": "Does a stand design quote include power, rigging or venue fees?",
+        "answer": "Do not assume so. Request itemised inclusions and exclusions, and confirm official organiser orders and fees separately. FANN’s proposal must identify what it supplies and who is responsible for each item."
+      }
+    ],
+    "related": [
+      {
+        "path": "/dwtc-exhibition-stand-design-dubai",
+        "label": "DWTC exhibition stand planning guide"
+      },
+      {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "AEEDC healthcare exhibition stand design"
+      },
+      {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "WHX Dubai healthcare exhibition stand design"
+      },
+      {
+        "path": "/services/exhibition-stand-fabrication-dubai",
+        "label": "UAE local fabrication for international agencies"
+      },
+      {
+        "path": "/country-pavilion-exhibition-stand-builder-uae",
+        "label": "Country pavilion and group stand fabrication"
+      },
+      {
+        "path": "/insights/shell-scheme-vs-custom-vs-modular-stands",
+        "label": "Custom or shell-scheme stands"
+      }
+    ],
+    "sourcesHeading": "Official event information and contractor planning",
+    "sources": [
+      {
+        "url": "https://duphat.ae/",
+        "label": "DUPHAT official event page",
+        "note": "Checked 23 December 2026: dates, DWTC venue and pharmaceutical sector."
+      },
+      {
+        "url": "https://vitashowdubai.ae/",
+        "label": "Co-located VitaShow official event page",
+        "note": "Checked 23 December 2026: dates and DWTC venue."
+      },
+      {
+        "url": "https://duphat.ae/book-your-stand-exhibitors/",
+        "label": "DUPHAT exhibitor sectors and booking options",
+        "note": "Product sectors and the organiser’s buyer-meeting programme."
+      },
+      {
+        "url": "https://duphat.ae/official-service-providers/",
+        "label": "DUPHAT official service providers",
+        "note": "Official custom-design and shell-scheme service providers; not evidence of external contractor eligibility."
+      },
+      {
+        "url": "https://duphat.ae/contact-us/",
+        "label": "DUPHAT official stand approval contact",
+        "note": "Confirm your booking-specific approvals and contractor requirements directly with the organiser."
       }
     ]
   }
