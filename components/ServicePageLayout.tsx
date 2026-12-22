@@ -15,7 +15,8 @@ interface ServicePageLayoutProps {
   pageDescription: string;
   breadcrumbs: Breadcrumb[];
   children: React.ReactNode;
-  heroAction?: { label: string; path: string };
+  heroAction?: { label: string; path: string } | { label: string; href: string };
+  heroSecondaryAction?: { label: string; path: string };
 }
 
 
@@ -27,7 +28,9 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
   breadcrumbs,
   children,
   heroAction,
+  heroSecondaryAction,
 }) => {
+  const heroActionClass = 'inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 text-base font-bold text-black hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
   return (
     <div className="bg-fann-charcoal text-white">
       {/* Hero Section */}
@@ -51,7 +54,12 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
           <p className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-gray-200 drop-shadow">
             {pageDescription}
           </p>
-          {heroAction && <Link to={heroAction.path} className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 text-base font-bold text-black hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{heroAction.label}</Link>}
+          {heroAction && (heroSecondaryAction ? (
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              {'href' in heroAction ? <a href={heroAction.href} className={heroActionClass}>{heroAction.label}</a> : <Link to={heroAction.path} className={heroActionClass}>{heroAction.label}</Link>}
+              <Link to={heroSecondaryAction.path} className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/60 bg-black/40 px-6 py-3 text-base font-bold text-white hover:bg-black/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{heroSecondaryAction.label}</Link>
+            </div>
+          ) : ('href' in heroAction ? <a href={heroAction.href} className={`mt-6 ${heroActionClass}`}>{heroAction.label}</a> : <Link to={heroAction.path} className={`mt-6 ${heroActionClass}`}>{heroAction.label}</Link>))}
         </div>
       </section>
 
