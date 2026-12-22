@@ -1505,6 +1505,7 @@ const SITEMAP_PATHS = [
     '/saudi-build-exhibition-stand-design-riyadh',
     '/wetex-exhibition-stand-design-dubai',
     '/adnec-exhibition-stand-design-abu-dhabi',
+    '/iaapa-expo-middle-east-exhibition-stand-builder-abu-dhabi',
     '/dwtc-exhibition-stand-design-dubai',
     '/dec-expo-city-exhibition-stand-design-dubai',
     '/adipec-exhibition-stand-design-abu-dhabi',

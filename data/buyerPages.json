@@ -6280,5 +6280,107 @@
         "note": "Checked 21 December 2026: Breakbulk Middle East 2027, 2 to 3 February 2027, Dubai World Trade Centre, Halls 5, 6, 7, 8 and Pavilion per the organiser FAQ, hours 10:00-18:00 and 10:00-17:00. Confirm dates, hours, halls and exhibitor rules on the official site and in your exhibitor manual."
       }
     ]
+  },
+  "/iaapa-expo-middle-east-exhibition-stand-builder-abu-dhabi": {
+    "title": "IAAPA Expo Middle East 2027 Stand Builder Abu Dhabi | FANN",
+    "description": "Exhibiting at IAAPA 2027 at ADNEC, 13–15 April? FANN designs and builds custom stands and shell-scheme upgrades. Plan your booth before 1 March submissions.",
+    "heading": "IAAPA Expo Middle East 2027 stand design and build in Abu Dhabi",
+    "city": "Abu Dhabi",
+    "breadcrumb": "IAAPA Expo Middle East stand builder Abu Dhabi",
+    "subheading": "Show your attraction, product or technology in a stand planned around live demonstrations, visitors and the ADNEC rules.",
+    "intro": "IAAPA Expo Middle East takes place at ADNEC Centre Abu Dhabi. The trade show runs 13–15 April 2027; education runs 12–15 April. FANN designs, fabricates and installs exhibition stands across the UAE, including shell-scheme upgrades and custom space-only stands. Send the booked stand size, open sides, product list and floor plan for 3 free stand designs within 24 hours. FANN is an independent design-and-build contractor, not the IAAPA organiser or an official appointed contractor.",
+    "hero": "/images/gallery/180-portfolio-p10-m04.jpg",
+    "heroAlt": "FANN portfolio archive photograph of a Gaming Summit conference stage and seating",
+    "heroCaption": "FANN archive reference: Gaming Summit, conference stage and seating. Past event work, not an IAAPA project.",
+    "action": "Get 3 free IAAPA stand designs",
+    "sections": [
+      {
+        "heading": "What IAAPA exhibitors need to know now",
+        "text": "The organiser lists Halls 9, 10, 11 and ICC at ADNEC Centre Abu Dhabi, with a 13–15 April 2027 trade show. The official booth layout form requires submission by 1 March 2027. Space-only or special-design exhibitors and exhibits displaying inflatables need more detailed layout documentation. Confirm your booking and latest exhibitor manual; no design or build date should be assumed from the show opening day."
+      },
+      {
+        "heading": "Shell scheme or custom build?",
+        "text": "The organiser's published shell scheme includes wall panels, nameboard, lighting, a power socket and carpet. Start by checking what your package actually supplies. For a small front-open booth, printed graphics, a concise product demonstration and compact counter can avoid unnecessary custom work. For space-only, plan floor covering, adjacent walls, visitor entry, storage, signage and utility access from the beginning. IAAPA's published pages differ on adjacent-wall and shallow-booth heights; obtain the applicable instruction in writing before fixing the final elevation or fabrication."
+      },
+      {
+        "heading": "Design the demonstration before designing the stand",
+        "text": "Attraction technology, ticketing systems, games, ride components and other products may need different display areas. Brief the demonstration duration, equipment dimensions, power, network, heat output, safe visitor clearances and queue length. Design reception and meeting space around actual circulation. If an exhibit is heavy, moving, suspended or inflatable, supply manufacturer requirements and technical details for specialist and venue review; never infer clearance or approval from a render."
+      },
+      {
+        "heading": "What FANN can include",
+        "text": "Concept options, graphics, displays, branded counters, custom joinery and agreed lighting, fabrication, transport, installation and dismantling. Discuss AV, powered exhibits, structural engineering, official inspections, venue service orders and rigging separately, against the actual booking and agreed proposal. Existing stand layouts and official requirements inform the design; final scope and price are confirmed before production."
+      },
+      {
+        "heading": "Send your brief before the approval deadline",
+        "text": "Share the allocation and stand type, exact dimensions, open sides, company website, product list, equipment dimensions and power, demo or meeting goals, storage, and any budget range. For raw space, bring the current layout guidelines and submission requirements. Choose a concept, then agree a scoped quote and technical responsibilities before production. [Send your IAAPA stand brief](/exhibition-stand-quote)."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When is IAAPA Expo Middle East 2027?",
+        "answer": "The show floor is open 13–15 April 2027 at ADNEC Centre Abu Dhabi. The education programme begins on 12 April."
+      },
+      {
+        "question": "When are IAAPA 2027 booth layouts due?",
+        "answer": "The official Booth Layout Form gives 1 March 2027. Space-only, special design and inflatable exhibitors have additional drawing requirements. Check current rules and the applicable approval steps before fabrication."
+      },
+      {
+        "question": "Can FANN upgrade an existing IAAPA shell scheme?",
+        "answer": "Yes. Share the booked shell package and floor plan; FANN can propose graphics, branded displays, furniture and custom elements that fit the actual approved allocation."
+      },
+      {
+        "question": "Can FANN build a space-only IAAPA stand?",
+        "answer": "FANN designs and fabricates custom UAE stands and can scope installation at ADNEC. The final combination of height, power, structure and any specialist venue approvals must be checked against the current exhibitor manual."
+      },
+      {
+        "question": "How do I get an exhibition stand quote?",
+        "answer": "Send your name, phone number, work email, stand size, open sides, product list and any floor plan. FANN offers three free stand designs within 24 hours, then prepares a quote for the selected design."
+      }
+    ],
+    "related": [
+      {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "ADNEC stand planning guide"
+      },
+      {
+        "path": "/exhibition-stands-abu-dhabi",
+        "label": "Exhibition stands in Abu Dhabi"
+      },
+      {
+        "path": "/portfolio/gaming-summit",
+        "label": "Gaming Summit event-production reference"
+      },
+      {
+        "path": "/exhibition-stand-quote",
+        "label": "Send your stand brief"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east",
+        "label": "IAAPA official show page",
+        "note": "Checked 22 December 2026: 12–15 April education, 13–15 April trade show, ADNEC Abu Dhabi."
+      },
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-form",
+        "label": "IAAPA official Booth Layout Form",
+        "note": "Checked 22 December 2026: 1 March submission and additional layout documentation for space-only, special design and inflatables."
+      },
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east/booth-configurations",
+        "label": "IAAPA official Booth Configurations",
+        "note": "Checked 22 December 2026: shell scheme and space-only differences; confirm current rules for individual booth dimensions."
+      },
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-display-guidelines",
+        "label": "IAAPA official Booth Layout/Display Guidelines",
+        "note": "Checked 22 December 2026: layout requirements; the wall-height wording differs from the configuration/form pages, so ask the organiser for the governing requirement."
+      },
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east/key-show-information",
+        "label": "IAAPA key show information",
+        "note": "Checked 22 December 2026: venue and halls 9, 10, 11 and ICC."
+      }
+    ]
   }
 }
