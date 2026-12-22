@@ -2571,6 +2571,10 @@
       {
         "path": "/services/exhibition-stand-fabrication-dubai",
         "label": "Local UAE fabrication for existing agency designs"
+      },
+      {
+        "path": "/lubricant-expo-middle-east-exhibition-stand-builder-dubai",
+        "label": "Lubricant Expo Middle East 2027 stand builder Dubai"
       }
     ],
     "sourcesHeading": "Official sources for 2027 venue and sector planning",
@@ -3526,6 +3530,10 @@
       {
         "path": "/automechanika-dubai-exhibition-stand-design",
         "label": "Automechanika Dubai stand design"
+      },
+      {
+        "path": "/lubricant-expo-middle-east-exhibition-stand-builder-dubai",
+        "label": "Lubricant Expo Middle East 2027 stand builder Dubai"
       }
     ],
     "sourcesHeading": "Organiser sources and planning limits",
@@ -7010,6 +7018,170 @@
         "url": "https://duphat.ae/contact-us/",
         "label": "DUPHAT official stand approval contact",
         "note": "Confirm your booking-specific approvals and contractor requirements directly with the organiser."
+      }
+    ]
+  },
+  "/lubricant-expo-middle-east-exhibition-stand-builder-dubai": {
+    "title": "Lubricant Expo Middle East 2027 Stand Builder Dubai | FANN",
+    "description": "Stand design and local fabrication for Lubricant Expo Middle East, 13–15 April 2027, DWTC Za’abeel 2 & 3. Compare space-only and shell scheme, demo requirements and quote scope. Send your brief.",
+    "heading": "Lubricant Expo Middle East 2027 exhibition stand builder in Dubai",
+    "city": "Dubai",
+    "breadcrumb": "Lubricant Expo Middle East stand builder Dubai",
+    "subheading": "Design, fabricate and install a lubricant, additives or industrial equipment exhibition stand for 13–15 April 2027 at DWTC.",
+    "intro": "FANN designs and builds exhibition stands in the UAE. Lubricant Expo Middle East 2027 is scheduled for 13–15 April at Dubai World Trade Centre, Za’abeel Halls 2 and 3. The organiser’s FAQ describes floor-space-only contracts unless otherwise stated, requires flooring and walls as a minimum, and explicitly refers to exhibitors using their own contractor. FANN is independent; confirm the current technical requirements and your booking terms before commissioning any build.",
+    "hero": "/images/10-gulfood-manufacturing-2026-10-sipa.webp",
+    "heroAlt": "FANN industrial exhibition stand for SIPA at Gulfood Manufacturing 2026, Dubai World Trade Centre",
+    "heroCaption": "SIPA at Gulfood Manufacturing 2026, DWTC, from FANN’s project archive. This illustrates UAE stand-building experience, not prior Lubricant Expo work.",
+    "action": "Send your Lubricant Expo stand brief",
+    "sections": [
+      {
+        "heading": "Space-only or shell scheme: know what your booking includes",
+        "text": "The event's public FAQ says flooring and walls must be supplied or ordered at a minimum unless your particular contract includes them. It names GES as the official general services contractor, with shell scheme, fittings and custom-build options. If you already have space only, compare a bespoke stand with the official shell scheme rather than paying for a duplicated fit-out.",
+        "items": [
+          "Send your booked size, number, hall, open sides and actual space contract; use the official floor plan only as a starting point.",
+          "Ask which fittings, flooring, power and furniture your package already includes.",
+          "Confirm external contractor procedures and access requirements from the current FFAIR exhibitor manual; exhibitors’ badges are not contractor access permits."
+        ]
+      },
+      {
+        "heading": "Design for the buyer’s reason to stop",
+        "text": "The exhibition covers finished lubricants, base oils, additives, condition-monitoring instruments, testing, filtration, machinery and packaging. Design around the products that have to be seen, handled or discussed.",
+        "items": [
+          "Lubricant and additive brands: organise product categories, sealed samples, supporting literature, a counter and discreet replenishment space.",
+          "Condition monitoring or analytical equipment: one legible live data display, presentation surface, power/data needs and an in-stand visitor waiting area.",
+          "Filling, blending or filtration equipment: secure a dimensioned equipment footprint, loading weights, clearance and static or live-demo requirements first."
+        ]
+      },
+      {
+        "heading": "Plan demonstrations and sample handling before fabrication",
+        "text": "Operational exhibits often need more than a screen. Tell your contractor whether a device is static, powered or uses fluids; a live setup can affect power, ventilation, spill prevention, equipment movement and approvals. FANN’s stand proposal must show which interfaces are included.",
+        "items": [
+          "Supply manufacturer weights, dimensions, lifting points and rated loads; ask the organiser about the applicable floor loading and freight procedure.",
+          "For fluids or chemicals, send relevant safety data and quantities to the organiser for permitted handling conditions; agree sealed display or an approved demonstration.",
+          "Check service locations, cable routes, guarding, supervision and emergency shutdown requirements with the responsible equipment provider and venue before sign-off."
+        ]
+      },
+      {
+        "heading": "Use the stand for technical meetings, not just product shelving",
+        "text": "A lubricant buyer may want a specification discussion, lab result or distributor negotiation. On a smaller plot, prioritise one clear display and a compact meeting counter; on larger space, separate demo traffic from meeting and storage areas.",
+        "items": [
+          "Decide meeting capacity, number of simultaneous demos and stock volume.",
+          "Keep door swings, pull-out chairs and the viewing queue within the confirmed plot.",
+          "Position graphic claims and product labels for review by your brand and technical team before printing."
+        ]
+      },
+      {
+        "heading": "Local production for overseas exhibitors and agency designs",
+        "text": "If your team already has a design, share the dimensioned drawings, client-approved finishes, logos, furniture schedule, AV requirements and equipment data. FANN can scope fabrication, logistics, install and dismantling locally, subject to show conditions.",
+        "items": [
+          "Identify who supplies the exhibits, shipping/crating, equipment positioning and specialist connections.",
+          "Separate venue services, utilities and approval charges from the stand-build quote.",
+          "Agree design release, fabrication, load-in, commissioning and handover dates from the current exhibitor manual. The public show dates are not a build-up or order deadline."
+        ]
+      }
+    ],
+    "proofHeading": "Industrial exhibition references from Dubai and Abu Dhabi",
+    "proofNote": "Existing FANN archive photographs only. No Lubricant Expo project, appointment, outcome or visitor result is implied.",
+    "proofLinkLabel": "View FANN project",
+    "proof": [
+      {
+        "path": "/portfolio/sipa-gulfood-manufacturing-2026",
+        "image": "/images/10-gulfood-manufacturing-2026-10-sipa.webp",
+        "name": "SIPA – Gulfood Manufacturing",
+        "location": "DWTC, Dubai, 2026",
+        "text": "FANN’s published industrial exhibition stand reference at Dubai World Trade Centre, useful for discussing local production and a technical product display. It is not a Lubricant Expo project."
+      },
+      {
+        "path": "/portfolio/heat-and-control-gulfood-manufacturing-2026",
+        "image": "/images/1-gulfood-manufacturing-2026-01-heat-and-control-front.webp",
+        "name": "Heat and Control – Gulfood Manufacturing",
+        "location": "DWTC, Dubai, 2026",
+        "text": "Another FANN industrial trade-show project documented in two photographs at DWTC. It is a venue and sector reference, not proof of a Lubricant Expo appointment or identical logistical needs."
+      },
+      {
+        "path": "/portfolio/mitsubishi-heavy-industries-adipec-2026",
+        "image": "/images/4-adipec-2026-mitsubishi-build-up-installation.webp",
+        "name": "Mitsubishi Heavy Industries – ADIPEC 2026",
+        "location": "ADNEC, Abu Dhabi, 2026",
+        "text": "FANN’s installation-stage ADIPEC 2026 photograph documents industrial exhibition work in Abu Dhabi. It is not final handover proof or a Lubricant Expo project."
+      }
+    ],
+    "proposalHeading": "Get the scope of your Lubricant Expo stand priced",
+    "proposalText": "The online stand brief asks for your name, phone and work email. Add the stand number, dimensions, open sides, current floor plan and product or machinery display needs. For an existing agency concept, attach your drawings and local scope. You can also send the brief directly by WhatsApp.",
+    "faqs": [
+      {
+        "question": "When and where is Lubricant Expo Middle East 2027?",
+        "answer": "The organiser confirms 13–15 April 2027 at Dubai World Trade Centre, Za’abeel Halls 2 and 3. Use your allocation and current exhibitor manual for access and technical deadlines."
+      },
+      {
+        "question": "Can I use my own exhibition stand contractor?",
+        "answer": "The official FAQ explicitly describes an own-contractor option and says such contractors do not need exhibitor badges. GES is the official general services contractor. Confirm the applicable contractor registration, build access and submissions through the current FFAIR manual and organiser."
+      },
+      {
+        "question": "Does my booked stand include walls and flooring?",
+        "answer": "Not necessarily. The organiser says its contracts are floor space only unless specified and requires walls and flooring as a minimum. Check your signed package for included shell scheme, carpet, fittings and services before requesting a quote."
+      },
+      {
+        "question": "What do I send for an industrial stand quotation?",
+        "answer": "Send booked dimensions, open sides, Hall and stand number, equipment dimensions and weights, static/live operation, electricity and service requirements, meeting needs, approved brand assets and the current manual."
+      },
+      {
+        "question": "Can we demonstrate machinery, sensors or fluid samples?",
+        "answer": "Ask the organiser and equipment provider about the specific item and planned operation. Share handling weights, utility details, safety data and any operational requirements before design; any live demonstration and handling arrangements remain subject to applicable approval."
+      },
+      {
+        "question": "Who provides the venue services?",
+        "answer": "The official FAQ identifies DWTC for services such as internet, cleaning and catering, with ordering information in the FFAIR exhibitor manual. GES is the official general services contractor. Your FANN quotation should state separately the build scope and third-party orders."
+      }
+    ],
+    "related": [
+      {
+        "path": "/dwtc-exhibition-stand-design-dubai",
+        "label": "DWTC stand design and venue planning"
+      },
+      {
+        "path": "/middle-east-energy-exhibition-stand-design-dubai",
+        "label": "Middle East Energy exhibition stand planning"
+      },
+      {
+        "path": "/arabplast-exhibition-stand-design-dubai",
+        "label": "ArabPlast industrial stand design"
+      },
+      {
+        "path": "/services/exhibition-stand-fabrication-dubai",
+        "label": "Local UAE stand fabrication for global agencies"
+      },
+      {
+        "path": "/insights/shell-scheme-vs-custom-vs-modular-stands",
+        "label": "Shell scheme, custom and modular stands"
+      }
+    ],
+    "sourcesHeading": "Official organiser information and current planning limits",
+    "sources": [
+      {
+        "url": "https://lubricantexpo.com/me/show-information/",
+        "label": "Official Lubricant Expo Middle East 2027 show information",
+        "note": "Checked 23 December 2026: 13–15 April, DWTC Za’abeel 2 & 3."
+      },
+      {
+        "url": "https://lubricantexpo.com/me/faqs/",
+        "label": "Official exhibitor FAQ",
+        "note": "Floor-space-only default, flooring and wall minimum, GES, FFAIR manual, own-contractor badges and venue services. Confirm current manual and contractor access separately."
+      },
+      {
+        "url": "https://lubricantexpo.com/me/floorplan/",
+        "label": "Current official floor plan",
+        "note": "Public 2027 floor plan; confirm actual allocation and obtain the technical version for set-out."
+      },
+      {
+        "url": "https://lubricantexpo.com/me/exhibition/",
+        "label": "Official exhibition profile",
+        "note": "Sector coverage and demonstrations; no specific exhibit permission inferred."
+      },
+      {
+        "url": "https://lubricantexpo.com/me/news/whos-attending-lubricant-expo-middle-east-2027/",
+        "label": "Organiser industry line-up update, 8 December 2026",
+        "note": "Published sector mix for the 2027 edition."
       }
     ]
   }

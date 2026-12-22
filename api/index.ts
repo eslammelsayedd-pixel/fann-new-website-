@@ -1513,6 +1513,7 @@ const SITEMAP_PATHS = [
     '/adipec-exhibition-stand-design-abu-dhabi',
     '/aeedc-exhibition-stand-design-dubai',
     '/duphat-vitashow-exhibition-stand-design-dubai',
+    '/lubricant-expo-middle-east-exhibition-stand-builder-dubai',
     '/airport-show-dubai-exhibition-stand-design',
     '/arab-health-exhibition-stand-design-dubai',
     '/ataya-exhibition-stand-design-abu-dhabi',
