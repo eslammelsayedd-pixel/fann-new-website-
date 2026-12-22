@@ -61,6 +61,7 @@ const App: React.FC = () => {
                         <Route path="/exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/medical-centre-fit-out-dubai" element={<BuyerIntentPage />} />
                         <Route path="/ar/exhibition-stands-dubai" element={<BuyerIntentPage />} />
+                        <Route path="/ar/exhibition-stands-abu-dhabi" element={<BuyerIntentPage />} />
                         <Route path="/gitex-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/big-5-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />
                         <Route path="/gulfood-exhibition-stand-design-dubai" element={<BuyerIntentPage />} />

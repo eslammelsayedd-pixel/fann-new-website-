@@ -9,6 +9,7 @@ vm.runInNewContext(output, context);
 const get = path => JSON.parse(JSON.stringify(context.exports.getSeoLanguage(path)));
 const pairs = [
   ['/services/custom-exhibition-stands-dubai', '/ar/exhibition-stands-dubai'],
+  ['/exhibition-stand-design-abu-dhabi', '/ar/exhibition-stands-abu-dhabi'],
   ...['exhibition-stand-brief-checklist', 'custom-exhibition-stand-process-dubai', 'shell-scheme-vs-custom-vs-modular-stands'].map(slug => ['/insights/' + slug, '/ar/insights/' + slug]),
 ];
 for (const [en, ar] of pairs) {
@@ -19,4 +20,4 @@ for (const [en, ar] of pairs) {
 }
 assert.deepEqual(get('/'), { lang: 'en', alternates: [] });
 assert.deepEqual(get('/contact'), { lang: 'en', alternates: [] });
-console.log('PASS: 4 language pairs, trailing slash and unpaired English metadata');
+console.log('PASS: 5 language pairs, trailing slash and unpaired English metadata');

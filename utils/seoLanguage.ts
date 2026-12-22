@@ -1,6 +1,7 @@
 // Keep hydrated metadata aligned with the language pairs in prerender.mjs.
 const pairs: Array<[string, string]> = [
   ['/services/custom-exhibition-stands-dubai', '/ar/exhibition-stands-dubai'],
+  ['/exhibition-stand-design-abu-dhabi', '/ar/exhibition-stands-abu-dhabi'],
   ['/insights/exhibition-stand-brief-checklist', '/ar/insights/exhibition-stand-brief-checklist'],
   ['/insights/custom-exhibition-stand-process-dubai', '/ar/insights/custom-exhibition-stand-process-dubai'],
   ['/insights/shell-scheme-vs-custom-vs-modular-stands', '/ar/insights/shell-scheme-vs-custom-vs-modular-stands'],
