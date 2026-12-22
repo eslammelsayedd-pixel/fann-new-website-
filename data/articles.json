@@ -136,6 +136,10 @@
     ],
     "related": [
       {
+        "path": "/resources/stand-quote-comparison.html",
+        "label": "Free interactive stand quote comparison tool"
+      },
+      {
         "path": "/exhibition-stand-quote",
         "label": "Send your stand brief"
       },
@@ -148,7 +152,7 @@
         "label": "UAE and Saudi exhibitions calendar"
       }
     ],
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-12-22"
   },
   {
     "slug": "shell-scheme-vs-custom-vs-modular-stands",

@@ -89,7 +89,11 @@ const ArticlePage: React.FC = () => {
                         <h2 className="text-xl font-serif font-bold text-white mb-4">Next steps</h2>
                         <div className="flex flex-col gap-3">
                             {article.related.map(r => (
-                                <Link key={r.path} to={r.path} className="inline-flex items-center gap-2 text-fann-gold hover:underline">{r.label} <ArrowRight size={15} aria-hidden="true" /></Link>
+                                r.path.endsWith('.html') ? (
+                                    <a key={r.path} href={r.path} className="inline-flex items-center gap-2 text-fann-gold hover:underline">{r.label} <ArrowRight size={15} aria-hidden="true" /></a>
+                                ) : (
+                                    <Link key={r.path} to={r.path} className="inline-flex items-center gap-2 text-fann-gold hover:underline">{r.label} <ArrowRight size={15} aria-hidden="true" /></Link>
+                                )
                             ))}
                         </div>
                     </nav>
