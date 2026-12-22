@@ -591,6 +591,10 @@
       {
         "path": "/portfolio",
         "label": "FANN project portfolio"
+      },
+      {
+        "path": "/middle-east-energy-exhibition-stand-design-dubai",
+        "label": "Middle East Energy 2027 (DEC) exhibitor planning and stand quote"
       }
     ],
     "sourcesHeading": "Venue planning sources",
