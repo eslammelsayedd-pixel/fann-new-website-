@@ -14,7 +14,8 @@ export const SHOW_GUIDES = Object.freeze({
   "/mro-middle-east-aime-exhibition-stand-builder-dubai": "MRO Middle East & AIME 2027",
   "/gulfood-exhibition-stand-design-dubai": "Gulfood 2027",
   "/arabplast-exhibition-stand-design-dubai": "ArabPlast 2027",
-  "/iaapa-expo-middle-east-exhibition-stand-builder-abu-dhabi": "IAAPA Expo Middle East 2027"
+  "/iaapa-expo-middle-east-exhibition-stand-builder-abu-dhabi": "IAAPA Expo Middle East 2027",
+  "/middle-east-energy-exhibition-stand-design-dubai": "Middle East Energy 2027"
 });
 export function quotePathForShowGuide(route, defaultPath = '/exhibition-stand-quote') {
   return defaultPath === '/exhibition-stand-quote' && Object.hasOwn(SHOW_GUIDES, route)
