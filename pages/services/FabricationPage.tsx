@@ -5,6 +5,7 @@ import SEO from '../../components/SEO';
 import ServicePageLayout from '../../components/ServicePageLayout';
 import FaqAccordion from '../../components/FaqAccordion';
 import { Link } from 'react-router-dom';
+import { fabricationBriefHref, fabricationBriefLabel, fabricationDesignLabel, fabricationSalesEmail } from '../../data/fabricationBrief.js';
 
 const pageTitle = "Exhibition Stand Fabrication Dubai";
 const heroImage = '/images/stands/1-trevos-light-middle-east.webp';
@@ -64,7 +65,8 @@ const FabricationPage: React.FC = () => {
         heroAltText="TREVOS completed stand at Light Middle East, Dubai, 2023. Project reference, not a workshop photograph."
         pageTitle="Exhibition Stand Fabrication for Dubai Shows"
         pageDescription="FANN fabricates exhibition stands for Dubai shows through its in-house joinery workshop, coordinated from its Dubai office. The production brief connects approved drawings, agreed materials and graphics to the actual venue access and installation window."
-        heroAction={{ label: "Share your fabrication brief", path: "/exhibition-stand-quote" }}
+        heroAction={{ label: fabricationBriefLabel, href: fabricationBriefHref }}
+        heroSecondaryAction={{ label: fabricationDesignLabel, path: "/exhibition-stand-quote" }}
         breadcrumbs={breadcrumbs}
       >
         <h2>From approved drawings to the exhibition floor</h2>
@@ -81,7 +83,7 @@ const FabricationPage: React.FC = () => {
           <li><Link to="/portfolio/mitsubishi-heavy-industries-adipec-2026">Mitsubishi Heavy Industries, ADIPEC 2026, ADNEC Abu Dhabi</Link></li>
         </ul>
         <p>These show actual completed or build-up work; they do not imply organiser endorsement or prove a particular agency relationship. <Link to="/our-workshop">See FANN’s production workshop.</Link></p>
-        <p><a href="mailto:sales@fann.ae?subject=UAE%20agency%20fabrication%20brief">Email your agency fabrication brief</a> or <Link to="/contact">contact FANN</Link>.</p>
+        <p><a href={fabricationBriefHref}>{fabricationBriefLabel}</a> to open a draft with the details needed for a quote. If no email app opens, copy <strong>{fabricationSalesEmail}</strong> into your webmail. Leave out confidential files until sharing terms are agreed.</p>
         <h2>One fabrication brief, three locations</h2>
         <p>The office, workshop and exhibition hall have different jobs. Use this production-release checklist to connect them without assuming that a finished stand photograph establishes the scope or technical requirements of your new build.</p>
         <div className="not-prose grid gap-4 my-8 sm:grid-cols-2">
@@ -107,7 +109,7 @@ const FabricationPage: React.FC = () => {
         <h2>What to confirm in the quote</h2>
         <p>Confirm graphics, transport, installation, venue submissions and any dismantling separately. Organiser charges, power, rigging, furniture, AV, storage and changes after design approval should be named as included, excluded or supplied by others. A fabrication quote is not a guarantee of venue approval or a fixed completion date before the dependencies are checked.</p>
         <div className="my-8 text-center">
-          <Link to="/exhibition-stand-quote" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 font-bold text-black">Share your fabrication brief</Link>
+          <a href={fabricationBriefHref} className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 font-bold text-black">{fabricationBriefLabel}</a>
         </div>
 
         <FaqAccordion faqs={faqs} />
