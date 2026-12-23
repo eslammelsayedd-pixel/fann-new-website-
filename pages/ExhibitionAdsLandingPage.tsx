@@ -49,7 +49,12 @@ const fieldClass = 'mt-1 w-full rounded-sm border !border-[#777] !bg-[#171717] p
 export default function ExhibitionAdsLandingPage() {
   const { search } = useLocation();
   const showGuide = readShowGuide(search);
-  const briefWhatsAppUrl = showGuide ? 'https://wa.me/971505667502?text=' + encodeURIComponent("Hi FANN, I'd like to discuss my " + showGuide.show + " stand. My stand size and brief are:") : whatsappUrl;
+  const ar = new URLSearchParams(search).get('lang') === 'ar';
+  const t = (en: string, arabic: string) => ar ? arabic : en;
+  const sideLabels = ['واجهة واحدة مفتوحة', 'زاوية (الأمام واليمين مفتوحان)', 'زاوية (الأمام واليسار مفتوحان)', 'ثلاث واجهات مفتوحة', 'أربع واجهات مفتوحة (جزيرة)'];
+  const sideLabel = (value: string) => ar ? sideLabels[openSideOptions.findIndex(option => option.value === value)] || value : value;
+  const arWhatsApp = 'https://wa.me/971505667502?text=' + encodeURIComponent(showGuide ? 'مرحباً FANN، أود مناقشة جناحي في معرض ' + showGuide.show + '، ومقاس الجناح وتفاصيله:' : 'مرحباً FANN، أود الحصول على ثلاثة تصاميم مجانية خلال 24 ساعة. اسم المعرض ومقاس الجناح وتفاصيله:');
+  const briefWhatsAppUrl = ar ? arWhatsApp : showGuide ? 'https://wa.me/971505667502?text=' + encodeURIComponent("Hi FANN, I'd like to discuss my " + showGuide.show + " stand. My stand size and brief are:") : whatsappUrl;
   const [form, setForm] = useState({ name: '', phone: '', email: '', showName: showGuide?.show || '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
   const [floorPlan, setFloorPlan] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -65,11 +70,11 @@ export default function ExhibitionAdsLandingPage() {
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (busy || sent) return;
-    if (!form.phone.trim()) { setError('Phone number is required.'); return; }
-    if (!form.email.trim()) { setError('Email is required.'); return; }
+    if (!form.phone.trim()) { setError(t('Phone number is required.', 'رقم الهاتف مطلوب.')); return; }
+    if (!form.email.trim()) { setError(t('Email is required.', 'البريد الإلكتروني مطلوب.')); return; }
     const phoneError = validateLeadPhone(form.phone, (form as any).phoneCountry || 'AE');
-    if (phoneError) { setError(phoneError); return; }
-    if (!isWorkEmail(form.email)) { setError(WORK_EMAIL_ERROR); return; }
+    if (phoneError) { setError(ar ? 'يرجى إدخال رقم هاتف صحيح وكامل حسب الدولة المختارة.' : phoneError); return; }
+    if (!isWorkEmail(form.email)) { setError(ar ? 'يرجى استخدام بريد العمل الإلكتروني لطلبات الشركات.' : WORK_EMAIL_ERROR); return; }
     setBusy(true); setError('');
     try {
       let floorPlanUrl = '';
@@ -110,55 +115,55 @@ export default function ExhibitionAdsLandingPage() {
       const message = typeof err?.message === 'string' ? err.message.trim() : '';
       // The form still uses its existing delivery route. Keep the visitor fallback
       // on the already-published phone channels rather than suggesting Sales email.
-      setError(message.replace(/ or email sales@fann\.ae\.?$/i, '.') || 'Your request could not be sent. Please call or WhatsApp us.');
+      setError(ar ? 'تعذر إرسال الطلب. يرجى المحاولة مجدداً أو التواصل معنا عبر الهاتف أو واتساب.' : message.replace(/ or email sales@fann\.ae\.?$/i, '.') || 'Your request could not be sent. Please call or WhatsApp us.');
     } finally { setBusy(false); }
   }
   const fields: { key: keyof typeof form; label: string; type?: string; hint?: string }[] = [
-    { key: 'name', label: 'Name', hint: 'Your name' },
-    { key: 'phone', label: 'Phone', type: 'tel', hint: '+971 50 123 4567' },
-    { key: 'email', label: 'Work email', type: 'email', hint: 'you@company.com' },
-    { key: 'showName', label: 'Show (optional)', hint: 'e.g. GITEX' },
-    { key: 'standSize', label: 'Size (optional)', hint: 'e.g. 18 sqm' },
+    { key: 'name', label: t('Name', 'الاسم'), hint: t('Your name', 'اسمك') },
+    { key: 'phone', label: t('Phone', 'رقم الهاتف'), type: 'tel', hint: '+971 50 123 4567' },
+    { key: 'email', label: t('Work email', 'البريد الإلكتروني للعمل'), type: 'email', hint: 'you@company.com' },
+    { key: 'showName', label: t('Show (optional)', 'اسم المعرض (اختياري)'), hint: t('e.g. GITEX', 'مثلاً: أديبك') },
+    { key: 'standSize', label: t('Size (optional)', 'مساحة الجناح (اختياري)'), hint: t('e.g. 18 sqm', 'مثلاً: 18 م²') },
   ];
   return <>
     <SEO title="3 free stand designs within 24 hours" description="Get 3 free stand designs within 24 hours. Choose the design you want, then receive a quote. FANN designs and builds exhibition stands in the UAE." />
     <div className="ads-landing-page">
-    <section className="bg-[#111111] px-5 pb-10 pt-[5.5rem] text-[#f5f2eb] md:pb-14 md:pt-28">
+    <section lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"} className="bg-[#111111] px-5 pb-10 pt-[5.5rem] text-[#f5f2eb] md:pb-14 md:pt-28">
       <div className="mx-auto grid max-w-6xl items-start gap-5 lg:grid-cols-[1fr_440px] lg:gap-12">
         <div className="lg:pt-3">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-[#c9a962]">Custom exhibition stands</p>
-          <h1 className="max-w-2xl font-serif text-[1.75rem] font-bold leading-[1.12] md:text-5xl lg:text-[3.5rem]">3 free stand designs within 24 hours</h1>
-          <p className="mt-3 max-w-xl text-sm md:text-base md:mt-6 md:text-lg leading-relaxed text-[#d4d1cb]">Send your event brief. Get 3 free stand designs within 24 hours. Choose the one you want, then receive a quote for that design.</p>
-          <p className="mt-2 text-xs md:text-sm text-[#e1c78d]">In-house design, fabrication and installation across the UAE. Scope and price agreed before production.</p><a href="#brief" className="mt-4 inline-flex min-h-[48px] items-center rounded-sm bg-[#c9a962] px-5 py-3 font-bold text-black">Get My 3 Free Designs</a>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-[#c9a962]">{t('Custom exhibition stands', 'أجنحة معارض مخصصة')}</p>
+          <h1 className="max-w-2xl font-serif text-[1.75rem] font-bold leading-[1.12] md:text-5xl lg:text-[3.5rem]">{t('3 free stand designs within 24 hours', '3 تصاميم مجانية لجناحك خلال 24 ساعة')}</h1>
+          <p className="mt-3 max-w-xl text-sm md:text-base md:mt-6 md:text-lg leading-relaxed text-[#d4d1cb]">{t('Send your event brief. Get 3 free stand designs within 24 hours. Choose the one you want, then receive a quote for that design.', 'أرسل تفاصيل مشاركتك في المعرض لتحصل على 3 تصاميم مجانية خلال 24 ساعة. اختر التصميم الذي يناسبك، ثم احصل على عرض سعر لهذا التصميم.')}</p>
+          <p className="mt-2 text-xs md:text-sm text-[#e1c78d]">{t('In-house design, fabrication and installation across the UAE. Scope and price agreed before production.', 'تصميم وتصنيع وتركيب داخل الإمارات. يتم الاتفاق على نطاق العمل والسعر قبل بدء التصنيع.')}</p><a href="#brief" className="mt-4 inline-flex min-h-[48px] items-center rounded-sm bg-[#c9a962] px-5 py-3 font-bold text-black">{t('Get My 3 Free Designs', 'احصل على تصاميمي الثلاثة المجانية')}</a>
           <div className="mt-3 flex flex-wrap gap-2 md:mt-5 md:gap-3">
-            <a href="tel:+971505667502" data-track="ads-call" className="rounded-sm border border-[#c9a962] px-3 py-2 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#e1c78d] hover:bg-[#c9a962] hover:text-black">Call +971 50 566 7502</a>
-            <a href={briefWhatsAppUrl} data-track="ads-whatsapp" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#25d366] px-3 py-2 text-sm font-bold text-[#071b0e] hover:bg-[#50e080]">WhatsApp instead</a>
+            <a href="tel:+971505667502" data-track="ads-call" className="rounded-sm border border-[#c9a962] px-3 py-2 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#e1c78d] hover:bg-[#c9a962] hover:text-black">{ar ? <>اتصل <bdi dir="ltr">+971 50 566 7502</bdi></> : 'Call +971 50 566 7502'}</a>
+            <a href={briefWhatsAppUrl} data-track="ads-whatsapp" target="_blank" rel="noopener noreferrer" className="rounded-sm bg-[#25d366] px-3 py-2 text-sm font-bold text-[#071b0e] hover:bg-[#50e080]">{t('WhatsApp instead', 'تواصل عبر واتساب')}</a>
           </div>
-          <Link to="/portfolio/trevos-light-middle-east" className="mt-3 hidden md:flex items-center gap-3 text-xs md:text-sm text-[#d4d1cb]"><img loading="lazy" decoding="async" src="/images/stands/1-trevos-light-middle-east.webp" alt="Completed FANN TREVOS stand at Light Middle East 2023" width="120" height="68" className="hidden md:block h-16 w-28 object-cover"/><span>Real FANN work: TREVOS, Light Middle East 2023</span></Link>
+          <Link to="/portfolio/trevos-light-middle-east" className="mt-3 hidden md:flex items-center gap-3 text-xs md:text-sm text-[#d4d1cb]"><img loading="lazy" decoding="async" src="/images/stands/1-trevos-light-middle-east.webp" alt="Completed FANN TREVOS stand at Light Middle East 2023" width="120" height="68" className="hidden md:block h-16 w-28 object-cover"/><span>{t('Real FANN work: TREVOS, Light Middle East 2023', 'من أعمال FANN الفعلية: TREVOS، معرض لايت ميدل إيست 2023')}</span></Link>
         </div>
         <div id="brief" className="scroll-mt-28 rounded-sm border border-[#c9a962]/40 bg-[#222] p-4 shadow-2xl md:p-7">
-          {sent ? <div role="status" className="py-10 text-center"><h2 ref={confirmationRef} tabIndex={-1} className="font-serif text-3xl text-[#e1c78d]">Your request has been sent</h2><p className="mt-4 text-[#d4d1cb]">Thank you. FANN will contact you about your brief and 3 free stand designs within 24 hours.</p></div> : <>
-            <h2 className="font-serif text-2xl text-[#f5f2eb]">Tell Us About Your Stand</h2>
-            {showGuide && <p className="mt-2 text-sm text-[#e1c78d]">Your show is already filled in: {showGuide.show}. You can edit it below.</p>}
-            <p className="mt-2 text-sm text-[#d4d1cb]">Name, phone and work email are required. Show, stand size, open sides and floor plan are optional. Get 3 free stand designs within 24 hours, then a quote for the design you choose.</p>
+          {sent ? <div role="status" className="py-10 text-center"><h2 ref={confirmationRef} tabIndex={-1} className="font-serif text-3xl text-[#e1c78d]">{t('Your request has been sent', 'تم إرسال طلبك')}</h2><p className="mt-4 text-[#d4d1cb]">{t('Thank you. FANN will contact you about your brief and 3 free stand designs within 24 hours.', 'شكراً لك. سيتواصل فريق FANN معك بشأن تفاصيل جناحك والتصاميم الثلاثة المجانية خلال 24 ساعة.')}</p></div> : <>
+            <h2 className="font-serif text-2xl text-[#f5f2eb]">{t('Tell Us About Your Stand', 'أخبرنا عن جناحك')}</h2>
+            {showGuide && <p className="mt-2 text-sm text-[#e1c78d]">{ar ? <>تم إدخال اسم المعرض مسبقاً: {showGuide.show}. يمكنك تعديله أدناه.</> : <>Your show is already filled in: {showGuide.show}. You can edit it below.</>}</p>}
+            <p className="mt-2 text-sm text-[#d4d1cb]">{t('Name, phone and work email are required. Show, stand size, open sides and floor plan are optional. Get 3 free stand designs within 24 hours, then a quote for the design you choose.', 'الاسم ورقم الهاتف والبريد الإلكتروني للعمل مطلوبة. اسم المعرض ومساحة الجناح والواجهات المفتوحة والمخطط اختيارية. احصل على 3 تصاميم مجانية خلال 24 ساعة، ثم عرض سعر للتصميم الذي تختاره.')}</p>
             <form onSubmit={send} className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-5 [&>div:has(#heard-about-fann)]:col-span-full">
               {fields.map(({key,label,type='text',hint}) => <React.Fragment key={key}>
                 <div className={['name', 'phone', 'email'].includes(key) ? 'col-span-full' : undefined}>
                   <label htmlFor={`quote-${key}`} className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{label}{['name','phone','email'].includes(key) ? ' *' : ''}</label>
                   {key === 'phone'
-                    ? <PhoneInput name="phone" id="quote-phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${fieldClass} sm:w-36 sm:shrink-0`} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onCountryChange={c => setForm(f => ({ ...f, phoneCountry: c }))} className={fieldClass} />
-                    : <input id={`quote-${key}`} className={fieldClass} name={key} type={type} placeholder={hint} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : undefined} required={['name','phone','email'].includes(key)} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />}
+                    ? <PhoneInput lang={ar ? "ar" : "en"} name="phone" id="quote-phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${fieldClass} sm:w-36 sm:shrink-0`} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onCountryChange={c => setForm(f => ({ ...f, phoneCountry: c }))} className={fieldClass} />
+                    : <input id={`quote-${key}`} dir={ar && key === 'email' ? 'ltr' : undefined} onInvalid={ar ? e => e.currentTarget.setCustomValidity(key === 'email' ? 'يرجى إدخال بريد إلكتروني صحيح للعمل.' : 'يرجى إدخال الاسم.') : undefined} onInput={ar ? e => e.currentTarget.setCustomValidity('') : undefined} className={fieldClass} name={key} type={type} placeholder={hint} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : undefined} required={['name','phone','email'].includes(key)} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />}
                 </div>
-                {key === 'email' && <HeardAboutField value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} />}
+                {key === 'email' && <HeardAboutField lang={ar ? "ar" : "en"} value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} />}
               </React.Fragment>)}
-              <details className="col-span-full mt-2 border-t border-white/15 pt-3"><summary className="cursor-pointer py-2 text-sm text-[#e1c78d]">Add open sides or floor plan (optional)</summary><div className="mt-3 space-y-4">              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">Open sides (optional)<select name="openSides" className={fieldClass} value={form.openSides} onChange={e => setForm({ ...form, openSides: e.target.value })}><option value="">Select</option>{openSideOptions.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}</select></label>
-              <div className="col-span-2"><div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{openSideOptions.map(option => <div key={option.value} className={`flex items-center gap-2 rounded border p-2 text-xs ${form.openSides === option.value ? 'border-[#c9a962] bg-[#171717]' : 'border-white/15'}`}><StandDiagram closed={option.closed}/><span>{option.value}</span></div>)}</div><p className="mt-2 text-xs text-[#aaa49b]">Not sure? Leave open sides blank. Solid white = closed wall. Dashed gold = open side. Front = bottom edge of each diagram.</p></div>
-              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">Floor plan (optional)<input className={fieldClass} name="floorPlan" aria-describedby="quote-floor-plan-help" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.'); return; } setError(''); setFloorPlan(file); }} /><span id="quote-floor-plan-help" className="mt-1 block text-xs text-[#aaa49b]">PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.</span></label>
+              <details className="col-span-full mt-2 border-t border-white/15 pt-3"><summary className="cursor-pointer py-2 text-sm text-[#e1c78d]">{t('Add open sides or floor plan (optional)', 'إضافة الواجهات المفتوحة أو المخطط (اختياري)')}</summary><div className="mt-3 space-y-4">              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('Open sides (optional)', 'الواجهات المفتوحة (اختياري)')}<select name="openSides" className={fieldClass} value={form.openSides} onChange={e => setForm({ ...form, openSides: e.target.value })}><option value="">{t("Select", "اختر")}</option>{openSideOptions.map(option => <option key={option.value} value={option.value}>{sideLabel(option.value)}</option>)}</select></label>
+              <div className="col-span-2"><div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{openSideOptions.map(option => <div key={option.value} className={`flex items-center gap-2 rounded border p-2 text-xs ${form.openSides === option.value ? 'border-[#c9a962] bg-[#171717]' : 'border-white/15'}`}><StandDiagram closed={option.closed}/><span>{sideLabel(option.value)}</span></div>)}</div><p className="mt-2 text-xs text-[#aaa49b]">{t('Not sure? Leave open sides blank. Solid white = closed wall. Dashed gold = open side. Front = bottom edge of each diagram.', 'إذا لم تكن متأكداً، اترك الواجهات المفتوحة فارغة. الخط الأبيض المتصل = جدار مغلق، والخط الذهبي المتقطع = واجهة مفتوحة. الأمام هو الحافة السفلية في كل مخطط.')}</p></div>
+              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('Floor plan (optional)', 'مخطط الجناح (اختياري)')}<input className={fieldClass} name="floorPlan" aria-describedby="quote-floor-plan-help" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError(t('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.', 'يرجى اختيار ملف PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت.')); return; } setError(''); setFloorPlan(file); }} /><span id="quote-floor-plan-help" className="mt-1 block text-xs text-[#aaa49b]">{t('PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.', 'PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت. يُحفظ الملف بشكل خاص؛ وتتلقى FANN رابط تنزيل صالحاً لمدة 30 يوماً.')}</span></label>
 </div></details>
-              <div className="col-span-full"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? 'Sending...' : 'Request My 3 Free Designs'}</button>
+              <div className="col-span-full"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? t('Sending...', 'جارٍ الإرسال...') : t('Request My 3 Free Designs', 'اطلب تصاميمي الثلاثة المجانية')}</button>
               {error && <p id="quote-form-error" role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
-              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">If you cannot use the form, <a href={showGuide ? briefWhatsAppUrl : "https://wa.me/971505667502"} className="font-semibold text-[#e1c78d] underline underline-offset-4">send your brief on WhatsApp</a> or <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">call +971 50 566 7502</a>.</p>
-              <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">Your details go to FANN for this request. <Link to="/privacy-policy" className="underline">Privacy policy</Link>.</p></div>
+              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">{t("If you cannot use the form,", "إذا تعذر استخدام النموذج،")} <a href={ar || showGuide ? briefWhatsAppUrl : "https://wa.me/971505667502"} className="font-semibold text-[#e1c78d] underline underline-offset-4">{t("send your brief on WhatsApp", "أرسل تفاصيل جناحك عبر واتساب")}</a> {t("or", "أو")} <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">{ar ? <>اتصل <bdi dir="ltr">+971 50 566 7502</bdi></> : "call +971 50 566 7502"}</a>.</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">{t("Your details go to FANN for this request.", "تُرسل بياناتك إلى FANN لهذا الطلب.")} <Link to="/privacy-policy" className="underline">{t("Privacy policy", "سياسة الخصوصية")}</Link>.</p></div>
             </form>
           </>}
         </div>

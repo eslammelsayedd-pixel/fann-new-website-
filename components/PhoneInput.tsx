@@ -62,11 +62,12 @@ interface PhoneInputProps {
   className?: string;      // tel input classes
   selectClassName?: string;
   wrapperClassName?: string;
+  lang?: 'en' | 'ar';
 }
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
   name = 'phone', id, countryName = 'phoneCountry', value, onChange, onCountryChange,
-  required = false, placeholder = '50 123 4567', className = '', selectClassName = '', wrapperClassName = '',
+  required = false, placeholder = '50 123 4567', className = '', selectClassName = '', wrapperClassName = '', lang = 'en',
 }) => {
   const [country, setCountry] = useState('AE');
   const [typed, setTyped] = useState('');
@@ -74,21 +75,23 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => { setTyped(e.target.value); onChange?.(e); };
   const current = value !== undefined ? value : typed;
   const check = describeLeadPhone(current, country);
-  const phonePlaceholder = country === 'AE' ? placeholder : country === 'OTHER' ? 'Enter + country code and number' : 'Enter national phone number';
+  const ar = lang === 'ar';
+  const names = new Intl.DisplayNames([lang], { type: 'region' });
+  const englishPhonePlaceholder = country === 'AE' ? placeholder : country === 'OTHER' ? 'Enter + country code and number' : 'Enter national phone number';
+  const phonePlaceholder = ar ? (country === 'AE' ? placeholder : country === 'OTHER' ? 'أدخل رمز الدولة (+) والرقم' : 'أدخل رقم الهاتف المحلي') : englishPhonePlaceholder;
   let hint = '';
   if (check.valid && check.actualCountry) {
-    const names = new Intl.DisplayNames(['en'], { type: 'region' });
     const actualName = names.of(check.actualCountry) || check.actualCountry;
-    if (country === 'OTHER') hint = `Will be saved as ${check.international} (${actualName}).`;
-    else if (check.actualCountry !== country) hint = `This looks like a ${actualName} number: ${check.international}.`;
+    if (country === 'OTHER') hint = ar ? `سيُحفظ الرقم بصيغة ${check.international} (${actualName}).` : `Will be saved as ${check.international} (${actualName}).`;
+    else if (check.actualCountry !== country) hint = ar ? `يبدو أن هذا الرقم من ${actualName}: ${check.international}.` : `This looks like a ${actualName} number: ${check.international}.`;
   }
   return (
     <div className={wrapperClassName}>
       <div className="flex gap-2">
-        <select value={country} onChange={e => selectCountry(e.target.value)} aria-label="Country code" className={selectClassName || className.replace(/pl-\d+/g, 'pl-2')} style={selectClassName ? undefined : { width: '7.5rem', flexShrink: 0 }}>
-          {PHONE_COUNTRIES.map(c => <option key={c.code} value={c.code}>{c.name} {c.dial}</option>)}
+        <select value={country} onChange={e => selectCountry(e.target.value)} aria-label={ar ? "رمز الدولة" : "Country code"} className={selectClassName || className.replace(/pl-\d+/g, 'pl-2')} style={selectClassName ? undefined : { width: '7.5rem', flexShrink: 0 }}>
+          {PHONE_COUNTRIES.map(c => <option key={c.code} value={c.code}>{ar ? (c.code === 'OTHER' ? 'أخرى (اكتب الرمز +)' : names.of(c.code) || c.name) : c.name} {c.dial}</option>)}
         </select>
-        <input type="tel" id={id ?? name} autoComplete="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={phonePlaceholder} className={className} style={{ minWidth: 0 }} />
+        <input type="tel" dir={ar ? 'ltr' : undefined} onInvalid={ar ? e => e.currentTarget.setCustomValidity('رقم الهاتف مطلوب.') : undefined} onInput={ar ? e => e.currentTarget.setCustomValidity('') : undefined} id={id ?? name} autoComplete="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={phonePlaceholder} className={className} style={{ minWidth: 0 }} />
         <input type="hidden" name={countryName} value={country} />
       </div>
       {hint && <p className="text-xs text-fann-gold mt-1">{hint}</p>}
