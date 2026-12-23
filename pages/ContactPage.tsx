@@ -8,6 +8,7 @@ import { validateLeadPhone, isWorkEmail, WORK_EMAIL_ERROR } from '../lib/leadVal
 import PhoneInput from '../components/PhoneInput';
 import HeardAboutField from '../components/HeardAboutField';
 import AttributionFields from '../components/AttributionFields';
+import { projects } from '../constants';
 import { Mail, Phone, MapPin, Loader2, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -32,7 +33,9 @@ const projectBriefs = {
 const fitOutBriefFragment = '#commercial-fit-out-brief';
 
 const ContactPage: React.FC = () => {
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
+  const portfolioRefs = new URLSearchParams(search).getAll('ref');
+  const portfolioReference = portfolioRefs.length === 1 && projects.some(project => project.slug === portfolioRefs[0]) ? portfolioRefs[0] : '';
   const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>(() =>
     hash === fitOutBriefFragment ? 'Commercial fit-out' : ''
   );
@@ -73,7 +76,7 @@ const ContactPage: React.FC = () => {
     if (!isWorkEmail(email)) { setError(WORK_EMAIL_ERROR); setIsSending(false); return; }
 
     try {
-        await submitLead({ formType: 'Contact form', name, email, phone: (formData.get('phone') as string) || '', phoneCountry: (formData.get('phoneCountry') as string) || 'AE', message, details: { ...(projectType ? { 'Project type': projectType } : {}), heardAbout: formData.get('heardAbout') || '', heardAboutOther: formData.get('heardAbout') === 'Other' ? formData.get('heardAboutOther') || '' : '' }, website: (formData.get('website') as string) || '' });
+        await submitLead({ formType: 'Contact form', name, email, phone: (formData.get('phone') as string) || '', phoneCountry: (formData.get('phoneCountry') as string) || 'AE', message, details: { ...(projectType ? { 'Project type': projectType } : {}), ...(portfolioReference ? { 'Portfolio reference': portfolioReference } : {}), heardAbout: formData.get('heardAbout') || '', heardAboutOther: formData.get('heardAbout') === 'Other' ? formData.get('heardAboutOther') || '' : '' }, website: (formData.get('website') as string) || '' });
         setIsSent(true);
     } catch (err: any) {
         setError(err.message);
