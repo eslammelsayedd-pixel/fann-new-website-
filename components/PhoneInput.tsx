@@ -19,6 +19,17 @@ export const PHONE_COUNTRIES: { code: string; name: string; dial: string }[] = [
   { code: 'IN', name: 'India', dial: '+91' },
   { code: 'PK', name: 'Pakistan', dial: '+92' },
   { code: 'PH', name: 'Philippines', dial: '+63' },
+  { code: 'CN', name: 'China', dial: '+86' },
+  { code: 'JP', name: 'Japan', dial: '+81' },
+  { code: 'KR', name: 'South Korea', dial: '+82' },
+  { code: 'HK', name: 'Hong Kong', dial: '+852' },
+  { code: 'TW', name: 'Taiwan', dial: '+886' },
+  { code: 'SG', name: 'Singapore', dial: '+65' },
+  { code: 'MY', name: 'Malaysia', dial: '+60' },
+  { code: 'ID', name: 'Indonesia', dial: '+62' },
+  { code: 'TH', name: 'Thailand', dial: '+66' },
+  { code: 'VN', name: 'Vietnam', dial: '+84' },
+  { code: 'BD', name: 'Bangladesh', dial: '+880' },
   { code: 'GB', name: 'United Kingdom', dial: '+44' },
   { code: 'IE', name: 'Ireland', dial: '+353' },
   { code: 'DE', name: 'Germany', dial: '+49' },
@@ -28,6 +39,11 @@ export const PHONE_COUNTRIES: { code: string; name: string; dial: string }[] = [
   { code: 'NL', name: 'Netherlands', dial: '+31' },
   { code: 'CH', name: 'Switzerland', dial: '+41' },
   { code: 'TR', name: 'Turkiye', dial: '+90' },
+  { code: 'PL', name: 'Poland', dial: '+48' },
+  { code: 'SE', name: 'Sweden', dial: '+46' },
+  { code: 'NO', name: 'Norway', dial: '+47' },
+  { code: 'ZA', name: 'South Africa', dial: '+27' },
+  { code: 'BR', name: 'Brazil', dial: '+55' },
   { code: 'US', name: 'United States', dial: '+1' },
   { code: 'CA', name: 'Canada', dial: '+1' },
   { code: 'AU', name: 'Australia', dial: '+61' },
@@ -58,6 +74,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => { setTyped(e.target.value); onChange?.(e); };
   const current = value !== undefined ? value : typed;
   const check = describeLeadPhone(current, country);
+  const phonePlaceholder = country === 'AE' ? placeholder : country === 'OTHER' ? 'Enter + country code and number' : 'Enter national phone number';
   let hint = '';
   if (check.valid && check.actualCountry) {
     const names = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -71,7 +88,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
         <select value={country} onChange={e => selectCountry(e.target.value)} aria-label="Country code" className={selectClassName || className.replace(/pl-\d+/g, 'pl-2')} style={selectClassName ? undefined : { width: '7.5rem', flexShrink: 0 }}>
           {PHONE_COUNTRIES.map(c => <option key={c.code} value={c.code}>{c.name} {c.dial}</option>)}
         </select>
-        <input type="tel" id={id ?? name} autoComplete="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={placeholder} className={className} style={{ minWidth: 0 }} />
+        <input type="tel" id={id ?? name} autoComplete="tel" name={name} value={value} onChange={handleChange} required={required} placeholder={phonePlaceholder} className={className} style={{ minWidth: 0 }} />
         <input type="hidden" name={countryName} value={country} />
       </div>
       {hint && <p className="text-xs text-fann-gold mt-1">{hint}</p>}

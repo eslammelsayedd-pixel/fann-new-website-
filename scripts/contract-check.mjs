@@ -29,6 +29,29 @@ const AI_KEYS_SET = Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_CLO
 if (!AI_KEYS_SET) process.env.GEMINI_API_KEY = 'contract-check-placeholder';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+
+// Conversion regression guard: selected local regions must match real numbering-plan metadata.
+// These are library-authored example numbers, used locally only (no form submission).
+const phoneInputSrc = readFileSync(join(root, 'components', 'PhoneInput.tsx'), 'utf8');
+const phoneRegions = [...phoneInputSrc.matchAll(/\{ code: '([A-Z]{2})', name: '[^']+', dial: '\+(\d+)' \}/g)];
+const { getCountryCallingCode: callingCode, parsePhoneNumberFromString: parsePhone, getExampleNumber } = require('libphonenumber-js/min');
+const examples = require('libphonenumber-js/mobile/examples');
+const newRegions = ["CN","JP","KR","HK","TW","SG","MY","ID","TH","VN","BD","PL","SE","NO","ZA","BR"];
+const phoneMap = new Map(phoneRegions.map(m=>[m[1],m[2]]));
+if (phoneMap.size !== phoneRegions.length) throw new Error('Duplicate selector region');
+for (const [region, dial] of phoneMap) {
+  if (callingCode(region) !== dial) throw new Error('Phone country dial mismatch: '+region);
+}
+for (const region of ['AE', ...newRegions]) {
+  const example = getExampleNumber(region, examples);
+  if (!example || !phoneMap.has(region)) throw new Error('Missing region fixture: '+region);
+  const fromLocal = parsePhone(example.formatNational(), region);
+  const fromInternational = parsePhone(example.number, 'AE');
+  if (!fromLocal?.isValid() || fromLocal.number !== example.number || !fromInternational?.isValid() || fromInternational.number !== example.number) throw new Error('Phone country local/international validation regression: '+region);
+}
+if (!phoneInputSrc.includes('placeholder={phonePlaceholder}') || !phoneInputSrc.includes("country === 'OTHER' ? 'Enter + country code and number'")) throw new Error('Country-aware placeholder regression');
+console.log('PASS phone selector: '+phoneMap.size+' region codes and '+(newRegions.length+1)+' local/international examples');
+
 // 1. Transpile api/index.ts to CJS (no type-check) and load the router.
 const ts = require('typescript');
 const src = readFileSync(join(root, 'api', 'index.ts'), 'utf8');
