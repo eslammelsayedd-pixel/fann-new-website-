@@ -87,52 +87,7 @@ const ContactPage: React.FC = () => {
       <SEO
         title="Contact FANN | Get a Quote for Your Project"
         description="Send FANN your exhibition stand, event production or commercial fit-out brief. See what to include so we can understand your UAE project."
-      >
-        <script type="application/ld+json">
-            {JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "name": "FANN",
-                "image": "https://fann.ae/favicon.svg",
-                "@id": "https://fann.ae/",
-                "url": "https://fann.ae/contact",
-                "telephone": "+971505667502",
-                "email": "sales@fann.ae",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Office No. 508, Dusseldorf Business Center, Al Barsha",
-                    "addressLocality": "Dubai",
-                    "addressCountry": "AE"
-                },
-                 "department": [
-                    {
-                        "@type": "ContactPoint",
-                        "contactType": "Warehouse",
-                        "areaServed": "AE",
-                        "address": {
-                            "@type": "PostalAddress",
-                            "streetAddress": "Warehouse No. 10, Um Dera",
-                            "addressLocality": "Umm Al Quwain",
-                            "addressCountry": "AE"
-                        }
-                    }
-                ],
-                "openingHoursSpecification": {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": [
-                        "Monday",
-                        "Tuesday",
-                        "Wednesday",
-                        "Thursday",
-                        "Friday",
-                        "Sunday"
-                    ],
-                    "opens": "09:00",
-                    "closes": "18:00"
-                }
-            })}
-        </script>
-      </SEO>
+      />
       <div className="min-h-screen bg-fann-charcoal pt-32 pb-20 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
