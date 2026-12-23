@@ -179,7 +179,13 @@ const ContactPage: React.FC = () => {
                                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">Project brief *</label>
                                <textarea id="contact-message" name="message" aria-describedby="contact-brief-help" rows={5} required className={enquiryFieldClass}></textarea>
                            </div>
-                            {error && <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-300">{error}</p>}
+                            {error && <div className="rounded-md border border-red-400/40 p-3 space-y-2">
+                                <p role="alert" className="text-sm font-medium text-red-300">{error}</p>
+                                <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                                    <a href="https://wa.me/971505667502" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">Contact us on WhatsApp</a>
+                                    <a href="tel:+971505667502" className="text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">Call FANN</a>
+                                </div>
+                            </div>}
                            <div>
                                <motion.button 
                                 whileHover={{ scale: 1.05, y: -2 }}
