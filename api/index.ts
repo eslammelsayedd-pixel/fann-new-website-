@@ -1499,6 +1499,7 @@ const SITEMAP_PATHS = [
   '/portfolio/icons-of-porsche-2025-dubai', '/portfolio/special-olympics-uae-unified-champion-schools-2025', '/portfolio/national-expression-adek-abu-dhabi', '/fit-out-dubai', '/restaurant-fit-out-dubai', '/clinic-fit-out-dubai', '/villa-renovation-dubai', '/exhibition-stands-abu-dhabi', '/exhibition-stand-design-abu-dhabi', '/exhibition-stand-design-dubai', '/medical-centre-fit-out-dubai', '/ar/exhibition-stands-dubai', '/ar/exhibition-stands-abu-dhabi', '/gitex-exhibition-stand-design-dubai', '/big-5-exhibition-stand-design-dubai',
     '/gulfood-exhibition-stand-design-dubai',
     '/gulf-print-pack-exhibition-stand-design-dubai',
+    '/breakbulk-middle-east-exhibition-stand-design-dubai',
     '/idex-exhibition-stand-design-abu-dhabi',
     '/foodex-saudi-exhibition-stand-design-jeddah',
     '/cityscape-global-exhibition-stand-design-riyadh',
