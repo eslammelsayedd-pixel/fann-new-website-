@@ -8,6 +8,7 @@ export const MESSAGES = {
   contact: "Hi FANN! I'd like to schedule a visit to your production facility this week. When are you available?",
   fitout: "Hi FANN! I'd like to discuss a fit-out or renovation project. Can you help me prepare a quote?",
   events: "Hi FANN! I'd like to discuss an event setup or production project. Can you help me prepare a quote?",
+  fabrication: "Hi FANN! We'd like a UAE fabrication quote for an existing exhibition stand design. Can we share our brief and drawings?",
   exit_intent: "Hi FANN! I'd like 3 free stand designs within 24 hours for my exhibition stand.",
   default: "Hi FANN! I'm interested in your exhibition stand services in Dubai."
 };
@@ -27,6 +28,9 @@ export const getPageContext = (pathname: string) => {
   }
   if (page === '/event-setup-dubai') {
     return { type: 'events', message: MESSAGES.events, source: 'events' };
+  }
+  if (page === '/services/exhibition-stand-fabrication-dubai') {
+    return { type: 'fabrication', message: MESSAGES.fabrication, source: 'fabrication' };
   }
   if (pathname.includes('portfolio')) {
     return { type: 'portfolio', message: MESSAGES.portfolio, source: 'portfolio' };
