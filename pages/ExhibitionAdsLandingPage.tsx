@@ -99,7 +99,7 @@ export default function ExhibitionAdsLandingPage() {
         formType: 'Google Ads exhibition landing - 3 designs within 48 hours',
         name: form.name.trim(), phone: form.phone.trim(), phoneCountry: (form as any).phoneCountry || 'AE', email: form.email.trim(),
         details: {
-          source: showGuide ? 'FANN show guide' : 'Google Ads exhibition landing',
+          source: showGuide ? 'FANN show guide' : 'FANN exhibition stand quote',
           ...(showGuide ? { showGuidePath: showGuide.route } : {}),
           heardAbout: form.heardAbout, heardAboutOther: form.heardAbout === 'Other' ? form.heardAboutOther : '',
           floorPlan: floorPlanUrl, floorPlanFilename: floorPlan?.name || '', floorPlanLinkExpires: floorPlanUrl ? '30 days' : '',
