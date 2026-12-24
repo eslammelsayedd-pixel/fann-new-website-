@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { isExhibitionConversionPath } from '../lib/exhibitionConversion';
 import { ChevronRight } from 'lucide-react';
 import { testimonials } from '../constants';
 
@@ -30,6 +31,8 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
   heroAction,
   heroSecondaryAction,
 }) => {
+  const exhibitionCTA = isExhibitionConversionPath(useLocation().pathname);
+  const quoteAction = exhibitionCTA && heroAction && 'path' in heroAction && heroAction.path.startsWith('/exhibition-stand-quote') ? heroAction.path : null;
   const heroActionClass = 'inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 text-base font-bold text-black hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
   return (
     <div className="bg-fann-charcoal text-white">
@@ -115,7 +118,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                     <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">Ready to Start Your Project?</h2>
                     <p className="max-w-2xl mx-auto text-gray-400 mb-8">Let's discuss how our expertise can elevate your brand. Contact us for a complimentary consultation and a detailed quote.</p>
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-                        <Link to="/book-consultation" className="inline-flex min-h-[48px] items-center justify-center bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Book a Consultation</Link>
+                        <Link to={quoteAction || "/book-consultation"} className="inline-flex min-h-[48px] items-center justify-center bg-fann-gold text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{quoteAction ? "Get 3 Free Stand Designs" : "Book a Consultation"}</Link>
                         <Link to="/portfolio" className="inline-flex min-h-[48px] items-center justify-center border-2 border-fann-gold text-fann-gold font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider w-full sm:w-auto hover:bg-fann-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">View Our Portfolio</Link>
                     </div>
                  </div>

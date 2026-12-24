@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AnimatedPage from '../components/AnimatedPage';
 import SEO from '../components/SEO';
 import { submitLead } from '../lib/submitLead';
@@ -93,6 +93,7 @@ const ContactPage: React.FC = () => {
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Contact Us</h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far.</p>
+            {hash !== fitOutBriefFragment && <Link to="/exhibition-stand-quote" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-fann-gold px-6 py-3 font-bold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Exhibiting? Get 3 Free Stand Designs</Link>}
           </div>
           
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">

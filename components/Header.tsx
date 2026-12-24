@@ -4,6 +4,7 @@ import { navLinks } from '../constants';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
+import { EXHIBITION_QUOTE_PATH, isExhibitionConversionPath } from '../lib/exhibitionConversion';
 
 const Header: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +13,10 @@ const Header: React.FC = () => {
     const menuButton = useRef<HTMLButtonElement>(null);
     const mobileMenu = useRef<HTMLDivElement>(null);
     const location = useLocation();
-    const isAdsLanding = location.pathname === '/exhibition-stand-quote';
+    const isAdsLanding = location.pathname === EXHIBITION_QUOTE_PATH;
+    const exhibitionCTA = isExhibitionConversionPath(location.pathname);
+    const primaryPath = isAdsLanding ? '#brief' : exhibitionCTA ? EXHIBITION_QUOTE_PATH : '/contact';
+    const primaryLabel = exhibitionCTA ? '3 Free Designs' : 'Start Project';
 
     useEffect(() => { setIsOpen(false); setOpenDropdown(null); }, [location.pathname]);
 
@@ -114,7 +118,7 @@ const Header: React.FC = () => {
                 <div className="hidden lg:flex items-center gap-4 xl:gap-6">
                     <ThemeToggle />
                     <a href="tel:+971505667502" dir="ltr" className="inline-flex min-h-[44px] items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold text-xs font-semibold text-fann-gold hover:text-white transition-colors whitespace-nowrap" aria-label="Call FANN at +971 50 566 7502">+971 50 566 7502</a>
-                    <Link to="/contact" className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start Project</Link>
+                    {isAdsLanding ? <a href="#brief" className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{primaryLabel}</a> : <Link to={primaryPath} className="btn-gold hover-trigger inline-flex min-h-[48px] items-center justify-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{primaryLabel}</Link>}
                 </div>
 
                 {/* MOBILE TOGGLE */}
@@ -176,9 +180,9 @@ const Header: React.FC = () => {
                             </div>
                         ))}
                         <div className="pt-8 mt-8 border-t border-white/10">
-                            <Link to="/contact" onClick={() => setIsOpen(false)} className="block w-full btn-gold text-center">
-                                Contact Us
-                            </Link>
+                            {isAdsLanding ? <a href="#brief" onClick={() => setIsOpen(false)} className="block w-full btn-gold text-center">Get 3 Free Stand Designs</a> : <Link to={primaryPath} onClick={() => setIsOpen(false)} className="block w-full btn-gold text-center">
+                                {exhibitionCTA ? 'Get 3 Free Stand Designs' : 'Contact Us'}
+                            </Link>}
                         </div>
                     </nav>
                 </motion.div>

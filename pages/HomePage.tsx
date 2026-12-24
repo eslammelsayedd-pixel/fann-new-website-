@@ -13,8 +13,8 @@ const heroSlides = [
     {
         id: 1,
         tagline: "Exhibitions",
-        headline: "Architecture for Brands",
-        description: "We design and build custom exhibition stands for GITEX, ADIPEC, Gulfood and other UAE trade shows, from 3D concept to on-site build.",
+        headline: "Exhibition Stands, Designed & Built in the UAE",
+        description: "Get 3 free stand designs within 24 hours. Compare your options, choose a design, then receive its quote.",
         video: "/images/projects/icons-of-porsche/walkthrough.mp4", // Real FANN project: Icons of Porsche stand walkthrough
         image: "/images/projects/icons-of-porsche/01.webp", // Real FANN project: Icons of Porsche
         link: "/services/custom-exhibition-stands-dubai"
@@ -164,30 +164,26 @@ const HeroSection: React.FC = () => {
                         <span className="inline-block py-1 px-3 border border-white/20 rounded-full text-[10px] uppercase tracking-[0.3em] text-fann-gold mb-6 backdrop-blur-sm">
                             {heroSlides[currentSlide].tagline}
                         </span>
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium text-white leading-[1.1] mb-8 tracking-tight">
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white leading-[1.1] mb-5 tracking-tight">
                             {heroSlides[currentSlide].headline}
                         </h1>
-                        <p className="max-w-2xl mx-auto text-lg text-gray-200 font-light leading-relaxed mb-12">
+                        <p className="max-w-2xl mx-auto text-base md:text-lg text-gray-200 font-light leading-relaxed mb-7">
                             {heroSlides[currentSlide].description}
                         </p>
-                        <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-                            <Link to={heroSlides[currentSlide].link}>
-                                <button className="btn-gold min-w-[180px]">
-                                    Learn More
-                                </button>
-                            </Link>
-                            <Link to="/fann-studio">
-                                <button className="btn-outline min-w-[180px]">
-                                    Launch Studio
-                                </button>
-                            </Link>
-                        </div>
                     </motion.div>
                 </AnimatePresence>
+                <div className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center">
+                    <Link to="/exhibition-stand-quote" className="btn-gold inline-flex min-h-12 min-w-[220px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        Get 3 Free Stand Designs
+                    </Link>
+                    <Link to={heroSlides[currentSlide].link} className="btn-outline inline-flex min-h-12 min-w-[180px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        Explore {heroSlides[currentSlide].tagline}
+                    </Link>
+                </div>
             </div>
 
             {/* Slider Navigation Dots */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
+            <div className="absolute bottom-20 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
                 {heroSlides.map((slide, index) => (
                     <button
                         key={slide.id}
@@ -442,15 +438,11 @@ const CtaSection: React.FC = () => (
                     Let's discuss your upcoming project. Our team of experts is ready to bring your vision to life with precision and style.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link to="/book-consultation">
-                        <button className="btn-gold text-sm py-4 px-10">
-                            Book Free Consultation
-                        </button>
+                    <Link to="/exhibition-stand-quote" className="btn-gold inline-flex min-h-12 items-center justify-center text-sm py-4 px-10">
+                        Get 3 Free Stand Designs
                     </Link>
-                    <Link to="/contact">
-                        <button className="btn-outline text-sm py-4 px-10">
-                            Contact Us
-                        </button>
+                    <Link to="/contact" className="btn-outline inline-flex min-h-12 items-center justify-center text-sm py-4 px-10">
+                        Event &amp; Fit-Out Enquiries
                     </Link>
                 </div>
             </ScrollReveal>

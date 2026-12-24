@@ -78,7 +78,7 @@ const CustomStandsPage: React.FC = () => {
       heroAltText="TREVOS exhibition stand at Light Middle East, Dubai (2023), from FANN's supplied project archive"
       pageTitle="Exhibition Stand Builder & Contractor in Dubai"
       pageDescription="FANN designs, fabricates and installs custom exhibition stands for Dubai shows. The layout and build scope are agreed around your stand allocation, venue requirements and opening date."
-      heroAction={{ label: "Share your show brief", path: "/exhibition-stand-quote" }}
+      heroAction={{ label: "Get 3 Free Stand Designs", path: "/exhibition-stand-quote" }}
       breadcrumbs={breadcrumbs}
     >
       <section aria-labelledby="dubai-stand-answer" className="not-prose my-10 rounded-xl border border-fann-gold/30 bg-fann-charcoal-light p-6 sm:p-8">

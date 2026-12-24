@@ -55,8 +55,9 @@ export default function ExhibitionAdsLandingPage() {
   const sideLabel = (value: string) => ar ? sideLabels[openSideOptions.findIndex(option => option.value === value)] || value : value;
   const arWhatsApp = 'https://wa.me/971505667502?text=' + encodeURIComponent(showGuide ? 'مرحباً FANN، أود مناقشة جناحي في معرض ' + showGuide.show + '، ومقاس الجناح وتفاصيله:' : 'مرحباً FANN، أود الحصول على ثلاثة تصاميم مجانية خلال 24 ساعة. اسم المعرض ومقاس الجناح وتفاصيله:');
   const briefWhatsAppUrl = ar ? arWhatsApp : showGuide ? 'https://wa.me/971505667502?text=' + encodeURIComponent("Hi FANN, I'd like to discuss my " + showGuide.show + " stand. My stand size and brief are:") : whatsappUrl;
-  const [form, setForm] = useState({ name: '', phone: '', email: '', showName: showGuide?.show || '', standSize: '', openSides: '', heardAbout: '', heardAboutOther: '' });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', showName: showGuide?.show || '', standSize: '', openSides: '', brief: '', heardAbout: '', heardAboutOther: '' });
   const [floorPlan, setFloorPlan] = useState<File | null>(null);
+  const floorPlanRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const confirmationRef = useRef<HTMLHeadingElement>(null);
@@ -76,6 +77,7 @@ export default function ExhibitionAdsLandingPage() {
     if (phoneError) { setError(ar ? 'يرجى إدخال رقم هاتف صحيح وكامل حسب الدولة المختارة.' : phoneError); return; }
     if (!isWorkEmail(form.email)) { setError(ar ? 'يرجى استخدام بريد العمل الإلكتروني لطلبات الشركات.' : WORK_EMAIL_ERROR); return; }
     setBusy(true); setError('');
+    let floorPlanUploadCompleted = !floorPlan;
     try {
       let floorPlanUrl = '';
       if (floorPlan) {
@@ -93,11 +95,12 @@ export default function ExhibitionAdsLandingPage() {
         if (!upload.ok) throw new Error('Floor plan upload failed. Your request has not been sent. Please retry.');
         const finish = await request({ action: 'finish', path: start.path });
         floorPlanUrl = finish.downloadUrl;
+        floorPlanUploadCompleted = true;
       }
       const leadPayload: LeadPayload = {
         // Keep the intake and analytics identifier stable; it is not the public promise.
         formType: 'Google Ads exhibition landing - 3 designs within 48 hours',
-        name: form.name.trim(), phone: form.phone.trim(), phoneCountry: (form as any).phoneCountry || 'AE', email: form.email.trim(),
+        name: form.name.trim(), phone: form.phone.trim(), phoneCountry: (form as any).phoneCountry || 'AE', email: form.email.trim(), message: form.brief.trim(),
         details: {
           source: showGuide ? 'FANN show guide' : 'FANN exhibition stand quote',
           ...(showGuide ? { showGuidePath: showGuide.route } : {}),
@@ -105,6 +108,7 @@ export default function ExhibitionAdsLandingPage() {
           floorPlan: floorPlanUrl, floorPlanFilename: floorPlan?.name || '', floorPlanLinkExpires: floorPlanUrl ? '30 days' : '',
           offer: '3D stand concepts from your show brief',
           showName: form.showName.trim(), standSize: form.standSize.trim(), openSides: form.openSides,
+          portfolioReference: new URLSearchParams(search).get('ref')?.slice(0, 160) || '',
           campaign: new URLSearchParams(window.location.search).get('utm_campaign') || '',
         },
       };
@@ -115,7 +119,7 @@ export default function ExhibitionAdsLandingPage() {
       const message = typeof err?.message === 'string' ? err.message.trim() : '';
       // The form still uses its existing delivery route. Keep the visitor fallback
       // on the already-published phone channels rather than suggesting Sales email.
-      setError(ar ? 'تعذر إرسال الطلب. يرجى المحاولة مجدداً أو التواصل معنا عبر الهاتف أو واتساب.' : message.replace(/ or email sales@fann\.ae\.?$/i, '.') || 'Your request could not be sent. Please call or WhatsApp us.');
+      setError(floorPlan && !floorPlanUploadCompleted ? t('Your optional floor plan could not be uploaded. Remove it and submit your request, or try the upload again. You can send the plan on WhatsApp separately.', 'تعذر رفع المخطط الاختياري. يمكنك إزالته وإرسال الطلب، أو إعادة محاولة الرفع. ويمكنك إرسال المخطط عبر واتساب لاحقاً.') : ar ? 'تعذر إرسال الطلب. يرجى المحاولة مجدداً أو التواصل معنا عبر الهاتف أو واتساب.' : message.replace(/ or email sales@fann\.ae\.?$/i, '.') || 'Your request could not be sent. Please call or WhatsApp us.');
     } finally { setBusy(false); }
   }
   const fields: { key: keyof typeof form; label: string; type?: string; hint?: string }[] = [
@@ -154,15 +158,19 @@ export default function ExhibitionAdsLandingPage() {
                     ? <PhoneInput lang={ar ? "ar" : "en"} name="phone" id="quote-phone" required wrapperClassName="[&>div]:flex-col sm:[&>div]:flex-row" selectClassName={`${fieldClass} sm:w-36 sm:shrink-0`} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} onCountryChange={c => setForm(f => ({ ...f, phoneCountry: c }))} className={fieldClass} />
                     : <input id={`quote-${key}`} dir={ar && key === 'email' ? 'ltr' : undefined} onInvalid={ar ? e => e.currentTarget.setCustomValidity(key === 'email' ? 'يرجى إدخال بريد إلكتروني صحيح للعمل.' : 'يرجى إدخال الاسم.') : undefined} onInput={ar ? e => e.currentTarget.setCustomValidity('') : undefined} className={fieldClass} name={key} type={type} placeholder={hint} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : undefined} required={['name','phone','email'].includes(key)} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />}
                 </div>
-                {key === 'email' && <HeardAboutField lang={ar ? "ar" : "en"} value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} />}
               </React.Fragment>)}
+              <label htmlFor="quote-brief" className="col-span-full block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('What do you need for your stand? (optional)', 'ما متطلبات جناحك؟ (اختياري)')}
+                <textarea id="quote-brief" name="brief" rows={3} maxLength={1500} className={fieldClass} placeholder={t('Brand, products, displays, meeting area, storage, deadline…', 'العلامة التجارية، المنتجات، العرض، الاجتماعات، التخزين، الموعد…')} value={form.brief} onChange={e => setForm(f => ({ ...f, brief: e.target.value }))} />
+              </label>
               <details className="col-span-full mt-2 border-t border-white/15 pt-3"><summary className="cursor-pointer py-2 text-sm text-[#e1c78d]">{t('Add open sides or floor plan (optional)', 'إضافة الواجهات المفتوحة أو المخطط (اختياري)')}</summary><div className="mt-3 space-y-4">              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('Open sides (optional)', 'الواجهات المفتوحة (اختياري)')}<select name="openSides" className={fieldClass} value={form.openSides} onChange={e => setForm({ ...form, openSides: e.target.value })}><option value="">{t("Select", "اختر")}</option>{openSideOptions.map(option => <option key={option.value} value={option.value}>{sideLabel(option.value)}</option>)}</select></label>
               <div className="col-span-2"><div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{openSideOptions.map(option => <div key={option.value} className={`flex items-center gap-2 rounded border p-2 text-xs ${form.openSides === option.value ? 'border-[#c9a962] bg-[#171717]' : 'border-white/15'}`}><StandDiagram closed={option.closed}/><span>{sideLabel(option.value)}</span></div>)}</div><p className="mt-2 text-xs text-[#aaa49b]">{t('Not sure? Leave open sides blank. Solid white = closed wall. Dashed gold = open side. Front = bottom edge of each diagram.', 'إذا لم تكن متأكداً، اترك الواجهات المفتوحة فارغة. الخط الأبيض المتصل = جدار مغلق، والخط الذهبي المتقطع = واجهة مفتوحة. الأمام هو الحافة السفلية في كل مخطط.')}</p></div>
-              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('Floor plan (optional)', 'مخطط الجناح (اختياري)')}<input className={fieldClass} name="floorPlan" aria-describedby="quote-floor-plan-help" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError(t('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.', 'يرجى اختيار ملف PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت.')); return; } setError(''); setFloorPlan(file); }} /><span id="quote-floor-plan-help" className="mt-1 block text-xs text-[#aaa49b]">{t('PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.', 'PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت. يُحفظ الملف بشكل خاص؛ وتتلقى FANN رابط تنزيل صالحاً لمدة 30 يوماً.')}</span></label>
+              <label className="block text-xs font-medium text-[#e4dfd7] md:text-sm">{t('Floor plan (optional)', 'مخطط الجناح (اختياري)')}<input className={fieldClass} ref={floorPlanRef} name="floorPlan" aria-describedby="quote-floor-plan-help" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" onChange={e => { const file = e.target.files?.[0] || null; if (file && (file.size > 5 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(file.name))) { setFloorPlan(null); e.target.value = ''; setError(t('Please choose a PDF, JPG, PNG, WebP or GIF up to 5 MB.', 'يرجى اختيار ملف PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت.')); return; } setError(''); setFloorPlan(file); }} /><span id="quote-floor-plan-help" className="mt-1 block text-xs text-[#aaa49b]">{t('PDF, JPG, PNG, WebP or GIF, up to 5 MB. Stored privately; FANN receives a download link valid for 30 days.', 'PDF أو JPG أو PNG أو WebP أو GIF بحجم لا يتجاوز 5 ميغابايت. يُحفظ الملف بشكل خاص؛ وتتلقى FANN رابط تنزيل صالحاً لمدة 30 يوماً.')}</span></label>
+{floorPlan && <button type="button" className="text-sm text-[#e1c78d] underline" onClick={() => { setFloorPlan(null); if (floorPlanRef.current) floorPlanRef.current.value = ''; setError(''); }}>{t('Remove optional floor plan', 'إزالة المخطط الاختياري')}</button>}
 </div></details>
+              <div className="col-span-full"><HeardAboutField lang={ar ? "ar" : "en"} value={form.heardAbout} onChange={(heardAbout, heardAboutOther) => setForm(f => ({ ...f, heardAbout, heardAboutOther }))} inputClass={fieldClass} /></div>
               <div className="col-span-full"><button disabled={busy} type="submit" className="mt-2 w-full rounded-sm bg-[#c9a962] px-5 py-4 font-bold text-black hover:bg-[#dfc488] disabled:opacity-60">{busy ? t('Sending...', 'جارٍ الإرسال...') : t('Request My 3 Free Designs', 'اطلب تصاميمي الثلاثة المجانية')}</button>
               {error && <p id="quote-form-error" role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
-              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">{t("If you cannot use the form,", "إذا تعذر استخدام النموذج،")} <a href={ar || showGuide ? briefWhatsAppUrl : "https://wa.me/971505667502"} className="font-semibold text-[#e1c78d] underline underline-offset-4">{t("send your brief on WhatsApp", "أرسل تفاصيل جناحك عبر واتساب")}</a> {t("or", "أو")} <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">{ar ? <>اتصل <bdi dir="ltr">+971 50 566 7502</bdi></> : "call +971 50 566 7502"}</a>.</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#d4d1cb]">{t("If you cannot use the form,", "إذا تعذر استخدام النموذج،")} <a href={briefWhatsAppUrl} className="font-semibold text-[#e1c78d] underline underline-offset-4">{t("send your brief on WhatsApp", "أرسل تفاصيل جناحك عبر واتساب")}</a> {t("or", "أو")} <a href="tel:+971505667502" className="font-semibold text-[#e1c78d] underline underline-offset-4">{ar ? <>اتصل <bdi dir="ltr">+971 50 566 7502</bdi></> : "call +971 50 566 7502"}</a>.</p>
               <p className="mt-3 text-xs leading-relaxed text-[#aaa49b]">{t("Your details go to FANN for this request.", "تُرسل بياناتك إلى FANN لهذا الطلب.")} <Link to="/privacy-policy" className="underline">{t("Privacy policy", "سياسة الخصوصية")}</Link>.</p></div>
             </form>
           </>}
