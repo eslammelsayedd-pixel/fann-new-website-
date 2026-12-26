@@ -12,7 +12,7 @@ const EventsCalendarPage: React.FC = () => {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const upcoming = useMemo(() => calendar.events.filter(event => event.endDate >= today), [today]);
   const visible = upcoming.filter(event => (country === 'All' || event.country === country) && (industry === 'All' || event.industry === industry));
-  const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'UAE & Saudi Arabia exhibitions calendar 2026-2027', url: 'https://fann.ae/events-calendar', dateModified: calendar.checkedOn, mainEntity: { '@type': 'ItemList', numberOfItems: upcoming.length, itemListElement: upcoming.map((event, index) => ({ '@type': 'ListItem', position: index + 1, name: event.name, url: event.source })) } };
+  const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'UAE & Saudi Arabia exhibitions calendar 2026-2027', url: 'https://fann.ae/events-calendar', dateModified: calendar.updatedOn, mainEntity: { '@type': 'ItemList', numberOfItems: upcoming.length, itemListElement: upcoming.map((event, index) => ({ '@type': 'ListItem', position: index + 1, name: event.name, url: event.source })) } };
   if (guide) return <main className="bg-fann-charcoal min-h-screen text-white pt-32 pb-48 md:pb-24">
     <SEO title={`${guide.name} Exhibition Stand Planning | FANN`} description={guide.intro} schema={{'@context':'https://schema.org','@type':'Article',headline:`${guide.name} exhibition stand planning`,dateModified:calendar.checkedOn,author:{'@type':'Organization',name:'FANN'},mainEntityOfPage:`https://fann.ae${guide.path}`}} />
     <article className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
@@ -31,7 +31,7 @@ const EventsCalendarPage: React.FC = () => {
   return <main className="bg-fann-charcoal min-h-screen text-white pt-32 pb-48 md:pb-24">
     <SEO title="UAE & Saudi Exhibitions Calendar 2026-2027 | Dates & Venues" description="Selected upcoming trade shows in Dubai, Abu Dhabi, Riyadh and Jeddah, with organiser date sources and an exhibition stand planning checklist." schema={schema} />
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-      <p className="text-fann-gold text-sm font-bold mb-4">Exhibitor planning | Dates checked {formatDate(calendar.checkedOn)}</p>
+      <p className="text-fann-gold text-sm font-bold mb-4">Exhibitor planning | Calendar updated {formatDate(calendar.updatedOn)}</p>
       <h1 className="text-4xl md:text-6xl font-serif font-bold leading-tight mb-6">UAE & Saudi Arabia exhibitions calendar</h1>
       <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mb-5">Planning an exhibition stand in Dubai, Abu Dhabi, Riyadh or Jeddah? Use this selected 2026-2027 trade-show calendar to match your show, venue and opening date to your stand brief.</p>
       <p className="text-gray-400 leading-relaxed max-w-3xl mb-8">Dates and venues below were checked against organiser or venue pages. This is not a complete regional calendar. Dates can change: confirm with the organiser before booking travel, exhibition space or production. FANN is not the organiser of these shows.</p>
@@ -47,6 +47,7 @@ const EventsCalendarPage: React.FC = () => {
           <p className="text-fann-gold font-bold mb-3"><time dateTime={event.startDate}>{formatDate(event.startDate)}</time> - <time dateTime={event.endDate}>{formatDate(event.endDate)}</time></p>
           <h3 className="text-2xl font-bold mb-3">{event.name}</h3>
           <p className="text-gray-300 leading-relaxed">{event.venue}</p><p className="text-gray-400 mt-2 mb-5">{event.country} | {event.industry}</p>
+          {event.checkedOn && <p className="text-gray-400 text-sm mb-3">Dates verified {formatDate(event.checkedOn)}</p>}
           {calendar.guides.filter(guide => guide.name === event.name + ' 2026').map(guide => <Link key={guide.path} to={guide.path} className="block min-h-[48px] text-fann-gold underline font-bold mb-2">Exhibitor stand planning guide</Link>)}
           {event.planningLink && <Link to={event.planningLink.path} className="flex min-h-[48px] w-fit items-center text-fann-gold underline font-bold mb-2">{event.planningLink.label}</Link>}
           <a href={event.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-fann-gold underline underline-offset-4">Official dates and venue <span className="sr-only">for {event.name} (opens a new tab)</span></a>

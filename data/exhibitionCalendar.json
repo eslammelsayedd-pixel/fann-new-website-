@@ -1,5 +1,6 @@
 {
   "checkedOn": "2026-12-13",
+  "updatedOn": "2026-12-26",
   "events": [
     {
       "name": "Beautyworld Dubai",
@@ -107,7 +108,41 @@
       "venue": "Dubai World Trade Centre",
       "country": "UAE",
       "industry": "Security, safety & fire",
+      "planningLink": { "path": "/intersec-exhibition-stand-design-dubai", "label": "Plan your Intersec exhibition stand" },
       "source": "https://intersec.ae.messefrankfurt.com/dubai/en/about.html"
+    },
+    {
+      "name": "Gulf Print & Pack",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-14",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Printing & packaging",
+      "checkedOn": "2026-12-26",
+      "planningLink": { "path": "/gulf-print-pack-exhibition-stand-design-dubai", "label": "Plan your Gulf Print & Pack exhibition stand" },
+      "source": "https://www.dwtc.com/en/events/gulf-print-pack-2027/"
+    },
+    {
+      "name": "Light + Intelligent Building Middle East",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-14",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Lighting & building technology",
+      "checkedOn": "2026-12-26",
+      "planningLink": { "path": "/light-middle-east-exhibition-stand-design-dubai", "label": "Plan your Light Middle East exhibition stand" },
+      "source": "https://www.dwtc.com/en/events/light-intelligent-building-middle-east-2027/"
+    },
+    {
+      "name": "AEEDC Dubai",
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-21",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Dental & healthcare",
+      "checkedOn": "2026-12-26",
+      "planningLink": { "path": "/aeedc-exhibition-stand-design-dubai", "label": "Plan your AEEDC Dubai exhibition stand" },
+      "source": "https://aeedc.com/faqs/"
     },
     {
       "name": "World Health Expo Dubai (formerly Arab Health)",
@@ -136,6 +171,7 @@
       "venue": "Dubai World Trade Centre & Dubai Exhibition Centre",
       "country": "UAE",
       "industry": "Food & beverage",
+      "planningLink": { "path": "/gulfood-exhibition-stand-design-dubai", "label": "Plan your Gulfood exhibition stand" },
       "source": "https://www.gulfood.com/"
     }
   ],
