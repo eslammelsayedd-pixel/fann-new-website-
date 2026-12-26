@@ -173,6 +173,18 @@
       "industry": "Food & beverage",
       "planningLink": { "path": "/gulfood-exhibition-stand-design-dubai", "label": "Plan your Gulfood exhibition stand" },
       "source": "https://www.gulfood.com/"
+    },
+    {
+      "name": "IAAPA Expo Middle East",
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-15",
+      "venue": "ADNEC Centre Abu Dhabi, Halls 9–11 & ICC",
+      "country": "UAE",
+      "industry": "Attractions & entertainment",
+      "checkedOn": "2026-12-26",
+      "planningLink": { "path": "/adnec-exhibition-stand-design-abu-dhabi", "label": "Plan your IAAPA exhibition stand at ADNEC" },
+      "planningDeadline": { "date": "2027-03-01", "label": "Booth layout form due", "source": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-form" },
+      "source": "https://iaapa.org/expos-and-events/expo-middle-east/key-show-information"
     }
   ],
   "guides": [

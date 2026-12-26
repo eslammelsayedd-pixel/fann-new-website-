@@ -48,6 +48,7 @@ const EventsCalendarPage: React.FC = () => {
           <h3 className="text-2xl font-bold mb-3">{event.name}</h3>
           <p className="text-gray-300 leading-relaxed">{event.venue}</p><p className="text-gray-400 mt-2 mb-5">{event.country} | {event.industry}</p>
           {event.checkedOn && <p className="text-gray-400 text-sm mb-3">Dates verified {formatDate(event.checkedOn)}</p>}
+          {event.planningDeadline && <p className="text-gray-300 text-sm mb-3"><a href={event.planningDeadline.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{event.planningDeadline.label}: <time dateTime={event.planningDeadline.date}>{formatDate(event.planningDeadline.date)}</time></a></p>}
           {calendar.guides.filter(guide => guide.name === event.name + ' 2026').map(guide => <Link key={guide.path} to={guide.path} className="block min-h-[48px] text-fann-gold underline font-bold mb-2">Exhibitor stand planning guide</Link>)}
           {event.planningLink && <Link to={event.planningLink.path} className="flex min-h-[48px] w-fit items-center text-fann-gold underline font-bold mb-2">{event.planningLink.label}</Link>}
           <a href={event.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-fann-gold underline underline-offset-4">Official dates and venue <span className="sr-only">for {event.name} (opens a new tab)</span></a>
