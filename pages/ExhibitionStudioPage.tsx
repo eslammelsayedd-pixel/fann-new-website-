@@ -108,7 +108,8 @@ const ExhibitionStudioPage: React.FC = () => {
         standWidth: 6,
         standLength: 3,
         standHeight: 4,
-        boothType: 'Island', 
+        boothType: 'Island',
+        openSides: ['front','right','back','left'] as string[],
         features: [] as string[],
         // Step 3 (Lead)
         firstName: '',
@@ -218,7 +219,7 @@ const ExhibitionStudioPage: React.FC = () => {
     };
 
     const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setFormData({ ...formData, [e.target.name]: parseInt(e.target.value, 10) });
+        setFormData({ ...formData, [e.target.name]: parseFloat(e.target.value) });
     };
 
     const handleFeatureChange = (feature: string) => {
@@ -244,6 +245,10 @@ const ExhibitionStudioPage: React.FC = () => {
             if (!formData.companyName) newErrors.companyName = true;
             if (!formData.websiteUrl) newErrors.websiteUrl = true;
             if (!formData.eventName) newErrors.eventName = true;
+        } else if (step === 2) {
+            const count = ({ Island: 4, Peninsula: 3, Corner: 2, Inline: 1 } as Record<string, number>)[formData.boothType];
+            if (![formData.standWidth,formData.standLength,formData.standHeight].every(n => Number.isFinite(n) && n>0)) newErrors.dimensions = "Enter positive width, length and height.";
+            if (formData.openSides.length !== count) newErrors.openSides = 'Select exactly '+count+' open sides.';
         } else if (step === 3) {
             if (!formData.firstName) newErrors.firstName = true;
             if (!formData.lastName) newErrors.lastName = true;
@@ -257,8 +262,8 @@ const ExhibitionStudioPage: React.FC = () => {
             }
         }
 
+        setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) {
-            setErrors(newErrors);
             isValid = false;
         }
 
@@ -297,7 +302,7 @@ const ExhibitionStudioPage: React.FC = () => {
                             ...formData,
                             boothSize: formData.standWidth * formData.standLength,
                             brandColors,
-                            industry: detectedIndustry
+                            industry: detectedIndustry, detectedIndustry
                         }
                     } 
                 });
@@ -472,7 +477,7 @@ const ExhibitionStudioPage: React.FC = () => {
                                         {/* Dimensions */}
                                         <div className="bg-white/5 p-6 border border-white/10 rounded-sm">
                                             <h3 className="text-fann-gold text-xs font-bold uppercase tracking-widest mb-6">Dimensions (Meters)</h3>
-                                            <div className="grid grid-cols-3 gap-8">
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                                 {['Width', 'Length', 'Height'].map(dim => (
                                                     <div key={dim}>
                                                         <div className="flex justify-between text-xs text-gray-400 mb-2 uppercase">
@@ -482,12 +487,13 @@ const ExhibitionStudioPage: React.FC = () => {
                                                             </span>
                                                         </div>
                                                         <input 
-                                                            type="range" 
+                                                            type="number"
+                                                            aria-label={dim + " in metres"}
                                                             name={`stand${dim}`}
-                                                            min="3" max={dim === 'Height' ? "10" : "50"} 
+                                                            min="0.1" step="0.1" max={dim === 'Height' ? "20" : "200"}
                                                             value={dim === 'Width' ? formData.standWidth : dim === 'Length' ? formData.standLength : formData.standHeight} 
                                                             onChange={handleSliderChange} 
-                                                            className="w-full h-1 bg-gray-700 appearance-none cursor-pointer accent-fann-gold" 
+                                                            className="w-full bg-black border border-white/20 rounded p-2 text-white"
                                                         />
                                                     </div>
                                                 ))}
@@ -503,7 +509,7 @@ const ExhibitionStudioPage: React.FC = () => {
                                                         <button
                                                             key={config.id}
                                                             type="button"
-                                                            onClick={() => setFormData({...formData, boothType: config.id})}
+                                                            onClick={() => setFormData({...formData, boothType: config.id, openSides: config.id === 'Island' ? ['front','right','back','left'] : []})}
                                                             className={`p-3 border flex items-center gap-3 text-sm transition-all ${formData.boothType === config.id ? 'border-fann-gold bg-fann-gold text-black font-bold' : 'border-white/10 text-gray-400 hover:border-white/30'}`}
                                                         >
                                                             {config.icon}
@@ -511,6 +517,16 @@ const ExhibitionStudioPage: React.FC = () => {
                                                         </button>
                                                     ))}
                                                 </div>
+                                                <p className="text-xs text-gray-300 mt-4">Plot orientation: front is the width edge nearest the main aisle. Select the actual aisle-facing open sides. Unselected sides are closed.</p>
+                                                <div className="grid grid-cols-2 gap-2 mt-2">
+                                                    {['front','right','back','left'].map(side => <button type="button" key={side}
+                                                        aria-pressed={formData.openSides.includes(side)}
+                                                        onClick={() => setFormData(prev => ({...prev, openSides: prev.openSides.includes(side) ? prev.openSides.filter(v => v !== side) : [...prev.openSides, side]}))}
+                                                        className={`capitalize border rounded p-2 text-sm ${formData.openSides.includes(side) ? 'border-fann-gold text-fann-gold' : 'border-white/20 text-gray-400'}`}>
+                                                        {side}: {formData.openSides.includes(side) ? 'Open' : 'Closed'}
+                                                    </button>)}
+                                                </div>
+                                                {errors.openSides && <p className="text-red-400 text-sm mt-2">{errors.openSides}</p>}
                                             </div>
                                             <div>
                                                 <h3 className="text-fann-gold text-xs font-bold uppercase tracking-widest mb-4">Key Features</h3>

@@ -29,7 +29,7 @@ function isWorkEmail(email: string): boolean {
 }
 const WORK_EMAIL_ERROR = 'Please use your work email for business enquiries.';
 // --- end inlined lead validation ---
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 
 // Initialize the Google GenAI SDK with server-side API Key
 const ai = new GoogleGenAI({
@@ -41,6 +41,74 @@ const ai = new GoogleGenAI({
   }
 });
 
+// Versioned model IDs: review against official Google docs before changing.
+const STUDIO_REASONING_MODEL = process.env.STUDIO_REASONING_MODEL || 'gemini-4-neon';
+const STUDIO_IMAGE_MODEL = process.env.STUDIO_IMAGE_MODEL || 'gemini-nano-banana-3';
+const STUDIO_RENDER_TIMEOUT_MS = 100000;
+const safeText = (v: unknown, max = 3000) => typeof v === 'string' ? v.slice(0, max) : '';
+const positive = (v: unknown) => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null;
+function studioFailure(res: VercelResponse, error: any, route: string) {
+  const status = Number(error?.status || error?.code || 0);
+  const quota = status === 429 || /RESOURCE_EXHAUSTED|spending cap/i.test(String(error?.message || ''));
+  console.error(route + ' error:', JSON.stringify({ status, message: safeText(error?.message, 500) }));
+  return res.status(quota ? 503 : 502).json({ error: quota
+    ? 'Design generation is temporarily unavailable. Your brief has been received. Please contact FANN for your concepts.'
+    : 'Design generation could not complete. Please retry your design or contact FANN.', code: quota ? 'AI_CAPACITY' : 'AI_GENERATION_FAILED' });
+}
+function geometryBrief(d: any) {
+  const w = positive(d.standWidth), l = positive(d.standLength), h = positive(d.standHeight);
+  const validSides = ['front','right','back','left'];
+  const open = Array.isArray(d.openSides) ? [...new Set(d.openSides.filter((x: any) => validSides.includes(x)))] : [];
+  const closed = validSides.filter(x => !open.includes(x));
+  return `LOCKED PLOT: ${w && l ? w + ' m frontage (front edge, horizontal) × ' + l + ' m depth (front to back), exactly ' + w*l + ' sqm' : 'area only: ' + (positive(d.boothSize) || 'not specified') + ' sqm; do NOT claim exact proportions'}. Maximum height: ${h ? h+' m' : 'not provided; ask for confirmation'}. Configuration: ${safeText(d.boothType,100) || 'not provided'}. ${open.length ? 'OPEN SIDES: '+open.join(', ')+'; CLOSED SIDES: '+closed.join(', ')+'.' : 'Named sides not provided; do not invent a confirmed orientation; follow the brief and identify assumptions.'} Do not rotate, mirror, extend, or change the footprint, height, or closed wall positions. Maintain all requirements across every output.`;
+}
+// Deterministic top view (not an AI drawing): used as a visual reference for the image model.
+async function lockedPlotReference(d: any) {
+  const width=positive(d.standWidth), depth=positive(d.standLength), height=positive(d.standHeight);
+  const sides=['front','right','back','left'];
+  const open=Array.isArray(d.openSides)?sides.filter(side=>d.openSides.includes(side)):[];
+  const count=({Island:4,Peninsula:3,Corner:2,Inline:1} as Record<string,number>)[d.boothType];
+  if (!width||!depth||!height||!count||open.length!==count) return null;
+  const scale=Math.min(850/width,600/depth), w=width*scale, h=depth*scale, x=(1000-w)/2,y=(820-h)/2;
+  const style=(side:string)=>open.includes(side)?'stroke="#008878" stroke-width="5" stroke-dasharray="14 9"':'stroke="#202938" stroke-width="12"';
+  const label=(side:string)=>side.toUpperCase()+' '+(open.includes(side)?'OPEN':'CLOSED');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="900" viewBox="0 0 1000 900"><rect width="1000" height="900" fill="#fff"/><g font-family="Arial,sans-serif" font-size="22" fill="#202938"><text x="500" y="38" text-anchor="middle" font-weight="bold">LOCKED PLOT REFERENCE - TOP VIEW</text><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e7f3f1"/><line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" ${style('back')}/><line x1="${x+w}" y1="${y}" x2="${x+w}" y2="${y+h}" ${style('right')}/><line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" ${style('front')}/><line x1="${x}" y1="${y}" x2="${x}" y2="${y+h}" ${style('left')}/><text x="500" y="${y-18}" text-anchor="middle">${label('back')}</text><text x="500" y="${y+h+35}" text-anchor="middle">${label('front')} / ${width} m frontage</text><text x="${x-18}" y="${y+h/2}" transform="rotate(-90 ${x-18} ${y+h/2})" text-anchor="middle">${label('left')}</text><text x="${x+w+18}" y="${y+h/2}" transform="rotate(90 ${x+w+18} ${y+h/2})" text-anchor="middle">${label('right')} / ${depth} m depth</text><text x="500" y="855" text-anchor="middle">Maximum height ${height} m | ${Math.round(width*depth*100)/100} sqm | solid dark = closed; dashed teal = open</text></g></svg>`;
+  const sharp=(await import('sharp')).default;
+  return (await sharp(Buffer.from(svg)).png().toBuffer()).toString('base64');
+}
+async function studioRender(prompt: string, logo?: string, mimeType?: string, plot?: string) {
+  const parts: any[] = [{ text: prompt }];
+  if (plot) parts.push({text:"The attached top view is a locked geometric reference, not inspiration. Match its proportions and named open/closed boundaries; do not render its labels."},{inlineData:{mimeType:"image/png",data:plot}});
+  if (typeof logo === 'string' && logo.length < 2_000_000 && /^image\/(png|jpeg|webp)$/.test(mimeType || '')) {
+    const data = logo.replace(/^data:image\/(?:png|jpeg|webp);base64,/, '');
+    if (/^[A-Za-z0-9+/=]+$/.test(data)) parts.push({ inlineData: { data, mimeType } });
+  }
+  const result = await ai.models.generateContent({
+    model: STUDIO_IMAGE_MODEL, contents: { parts },
+    config: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9', imageSize: '2K' }, thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH }, httpOptions: { timeout: STUDIO_RENDER_TIMEOUT_MS } }
+  });
+  const image = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data && p.inlineData.mimeType?.startsWith('image/'))?.inlineData;
+  if (!image?.data) throw new Error('No image returned');
+  // Bounded response size: four 2K images must fit within Vercel's 4.5 MB response limit.
+  const sharp = (await import('sharp')).default;
+  const buffer = await sharp(Buffer.from(image.data, 'base64')).resize({ width: 1920, height: 1080, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  if (buffer.length > 750000) throw new Error('Image exceeded response size budget');
+  return `data:image/jpeg;base64,${buffer.toString('base64')}`;
+}
+async function withStudioImages(result: any, keys: string[], makePrompt: (concept: any) => string, logo?: string, mimeType?: string, plot?: string) {
+  await Promise.allSettled(keys.map(async key => {
+    const c = result[key];
+    c.image = ''; c.isFallback = false; c.imageStatus = 'unavailable';
+    try {
+      c.image = await studioRender(makePrompt(c), logo, mimeType, plot);
+      c.imageStatus = 'generated';
+    } catch (e: any) {
+      console.warn('Studio render unavailable', { model: STUDIO_IMAGE_MODEL, status: e?.status, message: safeText(e?.message, 300) });
+    }
+  }));
+  result.models = { reasoning: STUDIO_REASONING_MODEL, image: STUDIO_IMAGE_MODEL };
+}
+
 // 1. Detect Industry
 async function detectIndustry(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
@@ -49,7 +117,7 @@ async function detectIndustry(req: VercelRequest, res: VercelResponse) {
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: STUDIO_REASONING_MODEL,
       contents: `Analyze this event/exhibition name: "${eventName}". Tell me what specific industry/sector it represents (e.g., Technology, Aviation, Real Estate, Medical, Automotive, Food & Beverage, Fashion, Construction, etc.). Return only the industry name.`,
       config: {
         responseMimeType: "application/json",
@@ -67,7 +135,7 @@ async function detectIndustry(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json(result);
   } catch (error: any) {
     console.error('detect-industry error:', error);
-    return res.status(200).json({ industry: 'Exhibitions & Events' });
+    return res.status(200).json({ industry: 'Exhibitions & Events', isFallback: true });
   }
 }
 
@@ -86,7 +154,7 @@ async function extractColors(req: VercelRequest, res: VercelResponse) {
     };
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: STUDIO_REASONING_MODEL,
       contents: [
         imagePart,
         "Analyze this logo/brand image. Extract 3 primary/brand colors as hex codes. Return them in a JSON array."
@@ -111,7 +179,7 @@ async function extractColors(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json(result);
   } catch (error: any) {
     console.error('extract-colors error:', error);
-    return res.status(200).json({ colors: ['#D4AF37', '#111111', '#FFFFFF'] });
+    return res.status(200).json({ colors: [], isFallback: true });
   }
 }
 
@@ -163,8 +231,10 @@ async function generateExhibitionDesign(req: VercelRequest, res: VercelResponse)
   const formData = req.body || {};
 
   try {
-    const prompt = `You are a senior exhibition architect with 15 years of buildable, award-winning stands delivered in GCC venues (DWTC, ADNEC, Riyadh Front). Produce four bespoke exhibition stand concepts for a company named "${formData.companyName || 'Our Client'}" operating in the "${formData.detectedIndustry || 'general'}" sector.
-Booth Size: ${formData.boothSize || 36} sqm.
+    const prompt = `You are a senior exhibition architect with 15 years of buildable, award-winning stands delivered in GCC venues (DWTC, ADNEC, Riyadh Front). Produce four bespoke exhibition stand concepts for a company named "${formData.companyName || formData.clientName || 'Our Client'}" operating in the "${formData.detectedIndustry || formData.industry || 'general'}" sector.
+${geometryBrief(formData)}
+Client brief: ${safeText(formData.brief)}
+Show: ${safeText(formData.eventName,200)}.
 Booth Configuration/Type: ${formData.boothType || 'Island'}.
 Design Style: ${formData.style || 'Modern Luxury'}.
 Key Features Requested: ${(formData.features || []).join(', ') || 'N/A'}.
@@ -181,9 +251,11 @@ Each concept must be engineered, not decorated. For every concept, reason throug
 Rules: each description must contain at least three concrete dimensions. No empty adjectives such as "stunning", "amazing", "sleek" or "cutting-edge" - show the mechanism, never the hype. The four concepts must be distinct strategies (for example hospitality-led versus demo-led versus brand-theatre versus meetings-led), all buildable by a professional contractor within a real budget. Return the details in JSON structure matching the required schema.`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: STUDIO_REASONING_MODEL,
       contents: prompt,
       config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
+        httpOptions: { timeout: 65000 },
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -240,62 +312,15 @@ Rules: each description must contain at least three concrete dimensions. No empt
     });
 
     const result = JSON.parse(response.text?.trim() || '{}');
+    const plot = await lockedPlotReference(formData);
+    if (plot) result.plotReference = 'data:image/png;base64,'+plot;
 
-    // Real FANN project photos as fallbacks (no stock media)
-    const fallbackImages = [
-      '/images/stands/1-trevos-light-middle-east.webp',
-      '/images/stands/2-bayara-gulfood.webp',
-      '/images/stands/3-awazel-big-5.webp',
-      '/images/stands/4-saudi-ceramics-big-5.webp'
-    ];
-
-    result.conceptA.image = fallbackImages[0];
-    result.conceptB.image = fallbackImages[1];
-    result.conceptC.image = fallbackImages[2];
-    result.conceptD.image = fallbackImages[3];
-    result.conceptA.isFallback = result.conceptB.isFallback = result.conceptC.isFallback = result.conceptD.isFallback = true;
-
-    // Try custom visual concept generation using gemini-3.1-flash-image
-    try {
-      const imgPromises = ['conceptA', 'conceptB', 'conceptC', 'conceptD'].map(async (key) => {
-        const concept = result[key];
-        const imageResponse = await ai.models.generateContent({
-          model: 'gemini-3.1-flash-image',
-          contents: {
-            parts: [
-              {
-                text: `Photorealistic architectural visualization of a ${formData.boothSize || 36} sqm ${formData.boothType || 'Island'} exhibition stand inside a busy GCC trade show hall (high dark ceiling with exposed rigging, polished concrete floor, softly blurred neighbouring stands). Concept: "${concept.conceptName}". Style: ${concept.style}. Key feature: ${concept.keyFeature}. Brand colours applied accurately: ${(formData.brandColors || []).join(', ')}. Camera: eye-level 1.6m, 24mm wide-angle lens, three-quarter perspective showing two open sides and the approach aisle. Include 5-8 business-attired visitors for human scale, some engaged at a 1.05m reception counter. Lighting: realistic venue ambient 4500K hall light mixed with warm 3000K stand accent lighting; physically plausible shadows. Materials render with true texture (wood grain, brushed metal, fabric weave). Geometry must be buildable: straight edges, correct perspective, no floating elements, no impossible cantilevers, no warped structures. One large clean brand mark only - no small text. Award-winning exhibition design photography, 8k.`,
-              },
-            ],
-          },
-          config: {
-            imageConfig: {
-              aspectRatio: "16:9"
-            }
-          }
-        });
-
-        for (const part of imageResponse.candidates?.[0]?.content?.parts || []) {
-          if (part.inlineData?.data) {
-            concept.image = `data:image/png;base64,${part.inlineData.data}`;
-            concept.isFallback = false;
-            break;
-          }
-        }
-      });
-
-      await Promise.race([
-        Promise.all(imgPromises),
-        new Promise(resolve => setTimeout(resolve, 14000)) // Time limit
-      ]);
-    } catch (imageErr: any) {
-      console.log("Exhibition image generation fell back to premium stock:", imageErr.message);
-    }
-
+    await withStudioImages(result, ['conceptA','conceptB','conceptC','conceptD'], c =>
+      `Photorealistic buildable exhibition architecture. ${geometryBrief(formData)} Client brief: ${safeText(formData.brief)}. Brand: ${safeText(formData.companyName,200)}; colors: ${(formData.brandColors || []).join(', ')}. Requirements: ${(formData.features || []).join(', ')}. Concept ${c.conceptName}: ${c.description}; materials ${(c.materials || []).join(', ')}. Show entire footprint, clearly readable open and closed sides, correct relative proportions and height; no unapproved rigging, no out-of-plot objects, no mirrored layout. Use a high three-quarter view selected to show the actual open sides; never expose a closed side as an aisle. Real GCC exhibition hall, straight geometry, accurate scale.`,
+      formData.logo, formData.logoMimeType, plot || undefined);
     return res.status(200).json(result);
   } catch (error: any) {
-    console.error('generate-exhibition-design error:', error);
-    return res.status(500).json({ error: 'Failed to generate exhibition design concepts' });
+    return studioFailure(res, error, 'generate-exhibition-design');
   }
 }
 
@@ -305,9 +330,11 @@ async function generateEventDesign(req: VercelRequest, res: VercelResponse) {
   const formData = req.body || {};
 
   try {
-    const prompt = `You are a senior event production designer with 200+ GCC corporate events staged (Dubai Opera, Atlantis The Palm, Ritz-Carlton Riyadh). Produce four premium event stage and hall design concepts for "${formData.companyName || 'Our Client'}" operating in "${formData.detectedIndustry || 'general'}".
+    const prompt = `You are a senior event production designer with 200+ GCC corporate events staged (Dubai Opera, Atlantis The Palm, Ritz-Carlton Riyadh). Produce four premium event stage and hall design concepts for "${formData.companyName || formData.clientName || 'Our Client'}" operating in "${formData.detectedIndustry || formData.industry || 'general'}".
 Event Type: ${formData.eventType || 'Corporate Summit'}.
-Attendee Capacity: ${formData.attendees || 500} guests.
+Attendee Capacity: ${positive(formData.guestCount) || positive(formData.attendees) || "not specified"} guests.
+Venue: ${safeText(formData.location,300)}. Date: ${safeText(formData.eventDate,80)}.
+Client brief: ${safeText(formData.brief)}. Never substitute a different guest count, seating format, room, orientation, or stage restriction.
 Style: ${formData.style || 'Modern Grandeur'}.
 Key Features: ${(formData.features || []).join(', ') || 'N/A'}.
 Brand Colors: ${(formData.brandColors || []).join(', ') || 'Gold, Deep Blue, White'}.
@@ -323,9 +350,11 @@ Each concept must be production-ready. Reason through and embed:
 Rules: detailedDescription must include at least three concrete dimensions and the seating math for the given capacity. Ban empty adjectives such as "spectacular", "breathtaking" or "magical" - describe the mechanism that creates the effect. The four concepts must be distinct strategies. Return the details in JSON structure matching the required schema.`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: STUDIO_REASONING_MODEL,
       contents: prompt,
       config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
+        httpOptions: { timeout: 65000 },
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -387,59 +416,11 @@ Rules: detailedDescription must include at least three concrete dimensions and t
 
     const result = JSON.parse(response.text?.trim() || '{}');
 
-    const fallbackImages = [
-      '/images/stands/5-apollo-tyres-automechanika.webp',
-      '/images/stands/6-geven-aircraft-interiors.webp',
-      '/images/stands/7-dubai-properties-cityscape.webp',
-      '/images/stands/8-india-pavilion-gulfood.webp'
-    ];
-
-    result.conceptA.image = fallbackImages[0];
-    result.conceptB.image = fallbackImages[1];
-    result.conceptC.image = fallbackImages[2];
-    result.conceptD.image = fallbackImages[3];
-    result.conceptA.isFallback = result.conceptB.isFallback = result.conceptC.isFallback = result.conceptD.isFallback = true;
-
-    try {
-      const imgPromises = ['conceptA', 'conceptB', 'conceptC', 'conceptD'].map(async (key) => {
-        const concept = result[key];
-        const imageResponse = await ai.models.generateContent({
-          model: 'gemini-3.1-flash-image',
-          contents: {
-            parts: [
-              {
-                text: `Photorealistic architectural photo of a GCC corporate event: "${concept.conceptName}" staged in a luxury hotel ballroom (high ceiling, chandeliers dimmed, dark ambient). Style: ${concept.style}. Lighting design: ${concept.lighting}. Key decor: ${(concept.decorElements || []).join(', ')}. Seating: ${formData.attendees || 500} guests in a correctly scaled banquet or theatre layout, realistic crowd density, people in business attire. Camera: rear-of-house elevated 2.5m, 24mm wide lens, showing full stage, LED wall with abstract brand-coloured content, and audience depth. Lighting renders with realistic haze, visible beams from truss positions, warm pin-spots on tables; physically plausible exposure and shadows. Straight geometry, correct perspective, no warped architecture, no floating objects, no illegible text. Professional event photography, 8k.`,
-              },
-            ],
-          },
-          config: {
-            imageConfig: {
-              aspectRatio: "16:9"
-            }
-          }
-        });
-
-        for (const part of imageResponse.candidates?.[0]?.content?.parts || []) {
-          if (part.inlineData?.data) {
-            concept.image = `data:image/png;base64,${part.inlineData.data}`;
-            concept.isFallback = false;
-            break;
-          }
-        }
-      });
-
-      await Promise.race([
-        Promise.all(imgPromises),
-        new Promise(resolve => setTimeout(resolve, 14000))
-      ]);
-    } catch (imageErr: any) {
-      console.log("Event image generation fell back to stock:", imageErr.message);
-    }
-
+    await withStudioImages(result, ['conceptA','conceptB','conceptC','conceptD'], c =>
+      `Photorealistic production-ready event concept ${c.conceptName}. Event type ${safeText(formData.eventType,100)}, venue ${safeText(formData.location,300)}, guest count exactly ${positive(formData.guestCount)||positive(formData.attendees)||'not specified'}, brief: ${safeText(formData.brief)}. Required features ${(formData.features||[]).join(', ')}. Full concept: ${c.detailedDescription}; decor ${(c.decorElements||[]).join(', ')}; lighting ${c.lighting}; AV ${(c.engagementTech||[]).join(', ')}. Respect room dimensions, seating format, stage side, egress and rigging restrictions. Do not invent capacity or venue dimensions. Full room and stage from useful elevated viewpoint, straight architecture, real materials.`);
     return res.status(200).json(result);
   } catch (error: any) {
-    console.error('generate-event-design error:', error);
-    return res.status(500).json({ error: 'Failed to generate event design concepts' });
+    return studioFailure(res, error, 'generate-event-design');
   }
 }
 
@@ -449,9 +430,10 @@ async function generateInteriorDesign(req: VercelRequest, res: VercelResponse) {
   const formData = req.body || {};
 
   try {
-    const prompt = `You are a senior interior architect delivering luxury commercial fit-outs in DIFC, Downtown Dubai and KAFD. Produce one deeply considered interior design concept for a company named "${formData.companyName || 'Our Client'}" operating in the "${formData.detectedIndustry || 'general'}" sector.
+    const prompt = `You are a senior interior architect delivering luxury commercial fit-outs in DIFC, Downtown Dubai and KAFD. Produce one deeply considered interior design concept for a company named "${formData.companyName || formData.clientName || 'Our Client'}" operating in the "${formData.detectedIndustry || formData.industry || 'general'}" sector.
 Space Type: ${formData.spaceType || 'Executive Office'}.
-Space Area: ${formData.size || '150'} sqm.
+Space Area: ${positive(formData.spaceArea) || positive(formData.size) || "not specified"} sqm.
+Project: ${safeText(formData.projectName,200)}. Location: ${safeText(formData.location,300)}. Client brief: ${safeText(formData.brief)}. Do not invent surveyed walls or openings; clearly identify assumptions.
 Design Style: ${formData.style || 'Modern Biophilic'}.
 Key Features: ${(formData.features || []).join(', ') || 'N/A'}.
 Brand Colors: ${(formData.brandColors || []).join(', ') || 'Charcoal, Wood, Gold'}.
@@ -467,9 +449,11 @@ The concept must be buildable and ergonomic. Reason through and embed:
 Rules: detailedDescription must cite at least three real dimensions and the zoning math. Ban empty adjectives such as "elegant", "luxurious" or "stunning" without the mechanism - say what creates the feeling. furnitureStyle entries must be specifiable (for example "tan leather executive task chairs, five-star base"), not vibes. Return the details in JSON structure matching the required schema.`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: STUDIO_REASONING_MODEL,
       contents: prompt,
       config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
+        httpOptions: { timeout: 65000 },
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -492,42 +476,16 @@ Rules: detailedDescription must cite at least three real dimensions and the zoni
     });
 
     const result = JSON.parse(response.text?.trim() || '{}');
-    result.image = '/images/stands/1-trevos-light-middle-east.webp';
-    result.isFallback = true;
-
+    const c = result.designConcept;
+    result.image = ''; result.isFallback = false; result.imageStatus = 'unavailable';
     try {
-      const concept = result.designConcept;
-      const imageResponse = await ai.models.generateContent({
-        model: 'gemini-3.1-flash-image',
-        contents: {
-          parts: [
-            {
-              text: `Photorealistic interior design photograph of "${concept.conceptName}" - a ${formData.size || '150'} sqm ${formData.spaceType || 'Executive Office'} in a premium GCC tower (floor-to-ceiling glazing, skyline softly out of focus beyond). Style: ${formData.style || 'Modern'}. Lighting: ${concept.lighting}. Furniture language: ${(concept.furnitureStyle || []).join(', ')}. Materials render with true physical texture (stone veining, wood grain, fabric weave, brushed metal). Ceiling discipline (critical): one restrained primary ceiling treatment only - for example flat gypsum board at 2.8-3.2m height with a single recessed cove, or a clean exposed concrete soffit; building services (linear slot diffusers, sprinklers, speakers) are minimal, few, and aligned in one ordered run following real reflected-ceiling-plan logic; no random openings, no decorative voids, no oversized dark channels, no scattered vents or redundant slots; every ceiling element must have an evident mechanical or lighting function. Camera: eye-level 1.5m, 20mm lens, one-point perspective down the main axis; include 2-3 professionals for scale. Lighting: natural daylight balanced with warm 3000K interior accents, soft realistic shadows, correct interior/exterior exposure balance. Architectural accuracy: level horizons, straight verticals, plausible ceiling heights (2.8-3.2m), no warped geometry, no floating furniture, no illegible text or logos. Award-winning commercial interior photography, 8k.`,
-            },
-          ],
-        },
-        config: {
-          imageConfig: {
-            aspectRatio: "16:9"
-          }
-        }
-      });
-
-      for (const part of imageResponse.candidates?.[0]?.content?.parts || []) {
-        if (part.inlineData?.data) {
-          result.image = `data:image/png;base64,${part.inlineData.data}`;
-          result.isFallback = false;
-          break;
-        }
-      }
-    } catch (imageErr: any) {
-      console.log("Interior image generation fell back to stock:", imageErr.message);
-    }
-
+      result.image = await studioRender(`Photorealistic fit-out of ${safeText(formData.projectName,200)}, ${positive(formData.spaceArea)||positive(formData.size)||'unspecified'} sqm ${safeText(formData.spaceType,200)}. Location: ${safeText(formData.location,300)}. Client brief: ${safeText(formData.brief)}. Style: ${safeText(formData.style,200)}. Required features: ${(formData.features||[]).join(', ')}. Concept ${c.conceptName}: ${c.detailedDescription}. Materials: ${(c.materials||[]).join(', ')}. Furniture: ${(c.furnitureStyle||[]).join(', ')}. Lighting: ${c.lighting}. Accurate human scale, restrained ceiling services, no invented surveyed dimensions, clear zoning and usable circulation, physically plausible materials.`);
+      result.imageStatus = 'generated';
+    } catch (e: any) { console.warn('Interior render unavailable', { status: e?.status, message: safeText(e?.message,300) }); }
+    result.models = { reasoning: STUDIO_REASONING_MODEL, image: STUDIO_IMAGE_MODEL };
     return res.status(200).json(result);
   } catch (error: any) {
-    console.error('generate-interior-design error:', error);
-    return res.status(500).json({ error: 'Failed to generate interior design concept' });
+    return studioFailure(res, error, 'generate-interior-design');
   }
 }
 

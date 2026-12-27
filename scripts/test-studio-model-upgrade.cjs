@@ -1,0 +1,34 @@
+const fs=require('fs'), Module=require('module'), ts=require('typescript'), assert=require('assert/strict'), sharp=require('sharp');
+(async()=>{
+ const src=fs.readFileSync('api/index.ts','utf8');
+ const output=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true}}).outputText;
+ const file='node_modules/.cache/studio-upgrade-mock.cjs';fs.writeFileSync(file,output);
+ const real=require('@google/genai'),calls=[]; let mode='ok';
+ const fixture=await sharp({create:{width:64,height:36,channels:3,background:'#aabbcc'}}).png().toBuffer();
+ const concept={conceptName:'Synthetic mock concept',style:'Test',description:'test geometry',materials:['wood'],keyFeature:'test',decorElements:['stage'],lighting:'test',engagementTech:['screen'],detailedDescription:'mock plan',furnitureStyle:['desk']};
+ const mock=async req=>{calls.push(req);if(mode==='quota')throw Object.assign(new Error('RESOURCE_EXHAUSTED monthly spending cap'),{status:429});
+ if(req.model==='gemini-nano-banana-3'){
+ if(mode==='imagefail')throw new Error('mock image failure');
+ return {candidates:[{content:{parts:[{inlineData:{mimeType:'image/png',data:fixture.toString('base64')}}]}}]};
+ }
+ const p=req.contents, result=p.includes('interior design concept')?{designConcept:{...concept}}:{industry:'test',...Object.fromEntries(['conceptA','conceptB','conceptC','conceptD'].map(k=>[k,{...concept}]))};
+ return {text:JSON.stringify(result)};
+ };
+ const orig=Module._load;Module._load=function(id,...args){return id==='@google/genai'?{...real,GoogleGenAI:class{constructor(){this.models={generateContent:mock}}}}:orig.call(this,id,...args)};
+ const handler=require('../'+file).default;Module._load=orig;
+ const run=async(route,body)=>{const r={statusCode:200,status(n){this.statusCode=n;return this},json(o){this.payload=o;return this},setHeader(){}};await handler({method:'POST',url:'/api/generate-'+route+'-design',body,headers:{'x-forwarded-for': 'qa-'+route+'-'+mode}},r);return r};
+ const cases=[
+ ['exhibition',{standWidth:8,standLength:4,standHeight:3,boothType:'Corner',openSides:['front','right'],brief:'QA reception FRONT-RIGHT'},['8 m frontage','4 m depth','3 m','OPEN SIDES: front, right','CLOSED SIDES: back, left','reception FRONT-RIGHT']],
+ ['event',{guestCount:80,location:'18m x 12m',brief:'Stage on RIGHT'},['80 guests','18m x 12m','Stage on RIGHT']],
+ ['interior',{spaceArea:72,spaceType:'Corporate Office',location:'12m x 6m'},['72 sqm','12m x 6m']]
+ ];
+ for(const [route,body,checks] of cases){calls.length=0;const r=await run(route,body);assert.equal(r.statusCode,200);assert.equal(calls[0].model,'gemini-4-neon');assert.equal(calls[0].config.thinkingConfig.thinkingLevel,'HIGH');
+ for(const c of checks)assert(calls[0].contents.includes(c),route+' planning missing '+c);
+ const renders=calls.slice(1);assert.equal(renders.length,route==='interior'?1:4);
+ for(const v of renders){assert.equal(v.model,'gemini-nano-banana-3');assert.equal(v.config.imageConfig.imageSize,'2K');for(const c of checks) {if(c==='80 guests'||c==='72 sqm')continue;assert(v.contents.parts[0].text.includes(c),route+' rendering missing '+c);}}
+ const result=route==='interior'?[r.payload]:['conceptA','conceptB','conceptC','conceptD'].map(k=>r.payload[k]);for(const c of result){assert(c.image.startsWith('data:image/jpeg;base64,'));assert.equal(c.imageStatus,'generated');assert.equal(c.isFallback,false);}
+ console.log('PASS',route,'planning, image model, brief and geometry propagation; mock images decoded');
+ }
+ mode='quota'; for(const [route,body] of cases){const r=await run(route,body);assert.equal(r.statusCode,503);assert.equal(r.payload.code,'AI_CAPACITY');} console.log('PASS quota errors reported correctly');
+ mode='imagefail';for(const [route,body] of cases){const r=await run(route,body);assert.equal(r.statusCode,200);const c=route==='interior'?r.payload:r.payload.conceptA;assert.equal(c.image,'');assert.equal(c.imageStatus,'unavailable');assert.equal(c.isFallback,false);} console.log('PASS no misleading portfolio fallback');
+})().catch(e=>{console.error(e);process.exit(1)});

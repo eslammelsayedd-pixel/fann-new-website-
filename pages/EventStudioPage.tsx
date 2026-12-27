@@ -93,7 +93,6 @@ const EventStudioPage: React.FC = () => {
     const [currentStep, setCurrentStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errors, setErrors] = useState<{[key: string]: boolean | string}>({});
-    const [detectedVibe, setDetectedVibe] = useState<string | null>(null);
 
     const [formData, setFormData] = useState({
         // Step 1
@@ -113,17 +112,6 @@ const EventStudioPage: React.FC = () => {
         countryCode: '+971',
         phone: '',
     });
-
-    // Simulating AI Analysis for "Vibe"
-    useEffect(() => {
-        if (formData.eventType && formData.eventName.length > 3) {
-            const timer = setTimeout(() => {
-                const vibes = ['Elegant', 'High-Tech', 'Corporate', 'Celebratory', 'Networking-Focused'];
-                setDetectedVibe(vibes[Math.floor(Math.random() * vibes.length)]);
-            }, 1500);
-            return () => clearTimeout(timer);
-        }
-    }, [formData.eventName, formData.eventType]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -164,6 +152,7 @@ const EventStudioPage: React.FC = () => {
             if (!formData.eventName) newErrors.eventName = true;
             if (!formData.eventDate) newErrors.eventDate = true;
             if (!formData.location) newErrors.location = true;
+            if (!Number.isInteger(formData.guestCount) || formData.guestCount < 1) newErrors.guestCount = true;
         } else if (step === 3) {
             if (!formData.firstName) newErrors.firstName = true;
             if (!formData.lastName) newErrors.lastName = true;
@@ -273,7 +262,6 @@ const EventStudioPage: React.FC = () => {
                                                 <div className="relative">
                                                     <label className="text-xs font-bold text-fann-gold uppercase tracking-widest flex justify-between">
                                                         Event Name
-                                                        {detectedVibe && <span className="text-green-400 flex items-center gap-1 lowercase normal-case animate-pulse"><Sparkles size={10}/> {detectedVibe} vibe detected</span>}
                                                     </label>
                                                     <input type="text" name="eventName" value={formData.eventName} onChange={handleInputChange} className={getInputClass('eventName')} placeholder="e.g. Annual Gala 2025" />
                                                 </div>
@@ -309,14 +297,14 @@ const EventStudioPage: React.FC = () => {
                                                         Guest Count <span className="text-white font-mono">{formData.guestCount}</span>
                                                     </label>
                                                     <input 
-                                                        type="range" 
-                                                        name="guestCount" 
-                                                        min="50" max="5000" step="50" 
+                                                        type="number" aria-label="Guest count"
+                                                        name="guestCount"
+                                                        min="1" max="100000" step="1"
                                                         value={formData.guestCount} 
                                                         onChange={handleSliderChange} 
-                                                        className="w-full h-1 bg-gray-700 appearance-none cursor-pointer accent-fann-gold" 
+                                                        className="w-full bg-black border border-white/20 rounded p-2 text-white"
                                                     />
-                                                    <div className="flex justify-between text-[10px] text-gray-500 mt-1 font-mono uppercase"><span>50</span><span>5000+</span></div>
+                                                    <p className="text-xs text-gray-400 mt-1">Enter the actual expected attendance.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -338,7 +326,7 @@ const EventStudioPage: React.FC = () => {
                                                 onChange={handleInputChange} 
                                                 rows={4}
                                                 className="w-full bg-white/5 border border-white/10 p-4 text-white text-base placeholder-gray-500 focus:border-fann-gold focus:outline-none rounded-sm resize-none"
-                                                placeholder="Describe the mood, colors, or specific theme you have in mind (e.g., 'Futuristic Oasis', 'Great Gatsby', 'Sustainable Luxury')..."
+                                                placeholder="Describe room width, depth, height, stage side, seating format, colours, AV, access, rigging restrictions and theme; omit unknowns."
                                             ></textarea>
                                         </div>
 

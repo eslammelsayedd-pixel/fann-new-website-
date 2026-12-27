@@ -43,6 +43,7 @@ const InteriorResultPage: React.FC = () => {
     const [design, setDesign] = useState<GeneratedDesign | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [generationAttempt, setGenerationAttempt] = useState(0);
 
     useEffect(() => {
         if (!formData) {
@@ -75,7 +76,7 @@ const InteriorResultPage: React.FC = () => {
         };
 
         generateDesign();
-    }, [formData, navigate]);
+    }, [formData, navigate, generationAttempt]);
 
     return (
         <AnimatedPage>
@@ -103,6 +104,9 @@ const InteriorResultPage: React.FC = () => {
                                  <ServerCrash className="w-16 h-16 text-red-400 mx-auto" />
                                 <h1 className="text-4xl font-serif mt-6 text-red-300">An Error Occurred</h1>
                                 <p className="text-red-300/80 mt-2 max-w-2xl mx-auto">{error}</p>
+                                <p className="text-sm mt-3">Your brief has been received. Retry without resubmitting your contact details.</p>
+                                <button type="button" onClick={()=>setGenerationAttempt(n=>n+1)} className="mt-5 p-3 rounded border border-fann-gold text-fann-gold">Retry design generation</button>
+                                <a className="block mt-4 underline" href="https://wa.me/971505667502">Contact FANN on WhatsApp</a>
                             </motion.div>
                         )}
                         
@@ -113,15 +117,15 @@ const InteriorResultPage: React.FC = () => {
                                     <p className="text-xl text-gray-300">Your FANN-Generated 3D Render for {formData.projectName}</p>
                                 </div>
                                 <div className="bg-black/50 p-2 rounded-lg shadow-2xl mb-12 border border-white/10 relative">
-                                    <img 
-                                        src={design.image.startsWith('data:') || design.image.startsWith('http') ? design.image : `data:image/jpeg;base64,${design.image}`} 
+                                    {design.image ? <img
+                                        src={design.image.startsWith('data:') || design.image.startsWith('http') || design.image.startsWith('/') ? design.image : `data:image/jpeg;base64,${design.image}`}
                                         alt={design.designConcept.conceptName} 
                                         className="w-full rounded-md bg-white/5 animate-pulse opacity-0 transition-opacity duration-500"
                                                     onLoad={(e) => e.currentTarget.classList.remove('opacity-0', 'animate-pulse')} 
                                         width="1136"
                                         height="639"
                                         loading="lazy"
-                                    />
+                                    /> : <div className="p-16 text-center text-gray-300">Live concept image unavailable. The text below is a concept only, not a verified rendering.</div>}
                                         {design.isFallback && (
                                             <div className="absolute top-2 left-2 bg-black/85 text-amber-400 text-xs font-bold px-3 py-2 border border-amber-500/40 max-w-xs">
                                                 Portfolio example shown - live concept image unavailable. The design text is generated for you; the photo is a real FANN project, not this design.

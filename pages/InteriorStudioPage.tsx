@@ -109,6 +109,7 @@ const InteriorStudioPage: React.FC = () => {
         email: '',
         phone: '',
         spaceArea: 150,
+        brief: '',
         spaceType: 'Corporate Office',
         location: '',
         style: 'Contemporary Luxury',
@@ -120,7 +121,7 @@ const InteriorStudioPage: React.FC = () => {
     };
 
     const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setFormData({ ...formData, [e.target.name]: parseInt(e.target.value, 10) });
+        setFormData({ ...formData, [e.target.name]: parseFloat(e.target.value) });
     };
 
     const handleOptionClick = (field: 'spaceType' | 'style', value: string) => {
@@ -141,6 +142,7 @@ const InteriorStudioPage: React.FC = () => {
         if (currentStep === 1) {
              if (!formData.projectName || !formData.clientName) return;
         }
+        if (currentStep === 2 && (!Number.isFinite(formData.spaceArea) || formData.spaceArea<=0)) { alert("Enter a positive floor area."); return; }
         setCurrentStep(prev => Math.min(prev + 1, steps.length));
     };
 
@@ -204,10 +206,14 @@ const InteriorStudioPage: React.FC = () => {
                                     {formData.spaceArea} sqm
                                 </span>
                             </div>
-                            <input type="range" name="spaceArea" min="50" max="3000" step="10" value={formData.spaceArea} onChange={handleSliderChange} className="w-full h-3 rounded-full appearance-none cursor-pointer bg-gray-800 accent-fann-gold" />
-                             <div className="flex justify-between text-xs text-gray-500 mt-2 font-bold uppercase"><span>50 sqm</span><span>3000 sqm</span></div>
+                            <input type="number" aria-label="Total area in square metres" name="spaceArea" min="1" max="100000" step="0.1" value={formData.spaceArea} onChange={handleSliderChange} className="w-full bg-black border border-white/20 rounded p-2 text-white" />
+                             <p className="text-xs text-gray-400 mt-2">Enter the actual area. Include room geometry and openings below.</p>
                         </div>
 
+                        <div>
+                            <label htmlFor="interior-brief" className="text-sm font-bold text-fann-gold ml-1 uppercase tracking-wider mb-3 block">Room geometry and project brief</label>
+                            <textarea id="interior-brief" name="brief" value={formData.brief} onChange={e=>setFormData(prev=>({...prev,brief:e.target.value}))} rows={5} maxLength={3000} className="w-full bg-black/30 border border-white/20 rounded p-3 text-white" placeholder="Room width/depth/ceiling height, fixed entrance, windows, columns, partitions, furniture count, colours, and style. Only enter verified dimensions." />
+                        </div>
                          <div>
                             <label className="text-sm font-bold text-fann-gold ml-1 uppercase tracking-wider mb-3 block">Space Type</label>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

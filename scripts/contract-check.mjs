@@ -161,21 +161,21 @@ const CONTRACTS = [
   },
   {
     route: 'generate-exhibition-design', ai: true, // consumed by pages/ExhibitionStudioPage.tsx -> DesignResultPage.tsx
-    body: { companyName: 'Contract Test Co', boothSize: 36 },
+    body: { companyName: 'FANN Internal QA', boothSize: 32, standWidth: 8, standLength: 4, standHeight: 3, boothType: 'Corner', openSides: ['front','right'], brief: '8m front x 4m depth, 3m max height; front and right open; back and left closed; reception front-right; storage back-left; no rigging' },
     expect: ['industry', 'conceptA.conceptName', 'conceptA.image', 'conceptD.image'],
-    patterns: { 'conceptA.image': validImage }, // double data-URL prefix bug must stay dead
+    patterns: Object.fromEntries(['conceptA','conceptB','conceptC','conceptD'].map(k=>[k+'.image',v=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')])),
   },
   {
     route: 'generate-event-design', ai: true, // consumed by pages/EventStudioPage.tsx -> EventResultPage.tsx
-    body: { companyName: 'Contract Test Co', eventType: 'Gala Dinner' },
+    body: { companyName: 'FANN Internal QA', eventType: 'Product Launch', guestCount: 80, location: '18m x 12m ballroom', brief: '80 theatre seats, stage on right short wall, no rigging' },
     expect: ['industry', 'conceptA.conceptName', 'conceptA.image', 'conceptD.image'],
-    patterns: { 'conceptA.image': validImage },
+    patterns: Object.fromEntries(['conceptA','conceptB','conceptC','conceptD'].map(k=>[k+'.image',v=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,')])),
   },
   {
     route: 'generate-interior-design', ai: true, // consumed by pages/InteriorResultPage.tsx
-    body: { companyName: 'Contract Test Co', spaceType: 'Corporate Office' },
+    body: { clientName: 'FANN Internal QA', projectName: 'Internal QA office', spaceType: 'Corporate Office', spaceArea: 72, location: '12m x 6m office', brief: 'Entrance left, windows right, six workstations and reception' },
     expect: ['designConcept.conceptName', 'image'],
-    patterns: { 'image': validImage },
+    patterns: { 'image': v=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,') },
   },
 ];
 
@@ -193,7 +193,7 @@ for (const c of CONTRACTS) {
   console.error = (...a) => { capturedLogs += a.map(String).join(' ') + '\n'; origError(...a); };
   console.warn = (...a) => { capturedLogs += a.map(String).join(' ') + '\n'; origWarn(...a); };
   try {
-    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after 90s')), 90000));
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after 170s')), 170000));
     await Promise.race([handler(mockReq(c.route, c.body), res), timeout]);
   } catch (e) {
     console.error = origError; console.warn = origWarn;

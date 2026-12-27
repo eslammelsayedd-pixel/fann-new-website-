@@ -17,6 +17,7 @@ interface Concept {
 
 interface GeneratedResult {
     industry: string;
+    plotReference?: string;
     conceptA: Concept;
     conceptB: Concept;
     conceptC: Concept;
@@ -48,6 +49,7 @@ const DesignResultPage: React.FC = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<'A' | 'B' | 'C' | 'D'>('A');
+    const [generationAttempt, setGenerationAttempt] = useState(0);
 
     useEffect(() => {
         if (!formData) {
@@ -73,14 +75,14 @@ const DesignResultPage: React.FC = () => {
                 const data: GeneratedResult = await response.json();
                 setResult(data);
             } catch (e: any) {
-                setError(e.message);
+                setError('Your concepts could not be generated right now.');
             } finally {
                 setIsLoading(false);
             }
         };
 
         generateDesign();
-    }, [formData, navigate]);
+    }, [formData, navigate, generationAttempt]);
 
     const getActiveConcept = () => {
         if (!result) return null;
@@ -127,10 +129,17 @@ const DesignResultPage: React.FC = () => {
                             <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center py-20 bg-red-900/20 border border-red-500 rounded-lg">
                                  <ServerCrash className="w-16 h-16 text-red-400 mx-auto" />
                                 <h1 className="text-4xl font-serif mt-6 text-red-300">Generation Failed</h1>
-                                <p className="text-red-300/80 mt-2 max-w-2xl mx-auto">{error}</p>
-                                <button onClick={() => navigate('/fann-studio/exhibition')} className="mt-8 bg-red-500/20 hover:bg-red-500/40 text-red-200 px-6 py-3 rounded-full transition-colors">
-                                    Try Again
-                                </button>
+                                <p className="text-red-300/80 mt-2 max-w-2xl mx-auto" role="alert">{error}</p>
+                                <p className="mt-4 px-4 text-sm text-gray-300 max-w-2xl mx-auto">Your brief has already been submitted. Retry the design generation without sending your details again, or contact our design team for help.</p>
+                                <div className="mt-8 px-4 flex flex-col sm:flex-row gap-3 items-center justify-center">
+                                    <button type="button" disabled={isLoading} onClick={() => { if (isLoading) return; setIsLoading(true); setError(null); setGenerationAttempt(attempt => attempt + 1); }} className="inline-flex gap-2 items-center justify-center bg-red-500/20 hover:bg-red-500/40 text-red-200 px-6 py-3 rounded-full transition-colors">
+                                        <RefreshCw size={16} /> Retry generation
+                                    </button>
+                                    <a href={`https://wa.me/971505667502?text=${encodeURIComponent('Hi FANN, I submitted an Exhibition Studio brief and need help with my design concepts.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center justify-center bg-fann-gold text-black px-6 py-3 rounded-full font-semibold">
+                                        <MessageSquare size={16} /> WhatsApp FANN
+                                    </a>
+                                    <a href="tel:+971505667502" className="underline text-white px-4 py-3">Call FANN</a>
+                                </div>
                             </motion.div>
                         )}
                         
@@ -143,6 +152,11 @@ const DesignResultPage: React.FC = () => {
                                     <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-2">Your 4 Concepts</h1>
                                 </div>
 
+                                {result.plotReference && <details className="mx-auto max-w-2xl border border-white/15 bg-black/30 rounded-md p-3 mb-7">
+                                    <summary className="cursor-pointer text-sm text-fann-gold font-semibold">Check the locked width, depth, maximum height and open sides</summary>
+                                    <img src={result.plotReference} alt="Exact input plot, open sides dashed, closed sides solid" className="w-full max-w-xl mx-auto mt-3 rounded-md" />
+                                    <p className="text-xs text-gray-300 mt-3">This is the exact input footprint, not a shop drawing. AI concept images are illustrative and require technical checking before fabrication.</p>
+                                </details>}
                                 {/* Tab Switcher */}
                                 <div className="flex flex-wrap justify-center gap-2 mb-12">
                                     {['A', 'B', 'C', 'D'].map((tab) => (
@@ -173,7 +187,7 @@ const DesignResultPage: React.FC = () => {
                                         >
                                             {activeConcept.image ? (
                                                 <img 
-                                                    src={activeConcept.image.startsWith('data:') || activeConcept.image.startsWith('http') ? activeConcept.image : `data:image/jpeg;base64,${activeConcept.image}`} 
+                                                    src={activeConcept.image.startsWith('data:') || activeConcept.image.startsWith('http') || activeConcept.image.startsWith('/') ? activeConcept.image : `data:image/jpeg;base64,${activeConcept.image}`}
                                                     alt={activeConcept.conceptName} 
                                                     className="w-full bg-white/5 animate-pulse opacity-0 transition-opacity duration-500"
                                                     onLoad={(e) => e.currentTarget.classList.remove('opacity-0', 'animate-pulse')} 

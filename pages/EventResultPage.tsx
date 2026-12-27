@@ -48,6 +48,7 @@ const EventResultPage: React.FC = () => {
     const [result, setResult] = useState<GeneratedResult | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [generationAttempt, setGenerationAttempt] = useState(0);
     const [activeTab, setActiveTab] = useState<'A' | 'B' | 'C' | 'D'>('A');
 
     useEffect(() => {
@@ -81,7 +82,7 @@ const EventResultPage: React.FC = () => {
         };
 
         generateDesign();
-    }, [formData, navigate]);
+    }, [formData, navigate, generationAttempt]);
 
     const getActiveConcept = () => {
         if (!result) return null;
@@ -129,6 +130,9 @@ const EventResultPage: React.FC = () => {
                                  <ServerCrash className="w-16 h-16 text-red-400 mx-auto" />
                                 <h1 className="text-4xl font-serif mt-6 text-red-300">Creation Failed</h1>
                                 <p className="text-red-300/80 mt-2 max-w-2xl mx-auto">{error}</p>
+                                <p className="text-sm mt-3">Your brief has been received. Retry without resubmitting your contact details.</p>
+                                <button type="button" onClick={()=>setGenerationAttempt(n=>n+1)} className="mt-5 p-3 rounded border border-fann-gold text-fann-gold">Retry design generation</button>
+                                <a className="block mt-4 underline" href="https://wa.me/971505667502">Contact FANN on WhatsApp</a>
                                 <button onClick={() => navigate('/fann-studio/event')} className="mt-8 bg-red-500/20 hover:bg-red-500/40 text-red-200 px-6 py-3 rounded-full transition-colors">
                                     Try Again
                                 </button>
@@ -174,7 +178,7 @@ const EventResultPage: React.FC = () => {
                                         >
                                             {activeConcept.image ? (
                                                 <img 
-                                                    src={`data:image/jpeg;base64,${activeConcept.image}`} 
+                                                    src={activeConcept.image.startsWith('data:') || activeConcept.image.startsWith('http') || activeConcept.image.startsWith('/') ? activeConcept.image : `data:image/jpeg;base64,${activeConcept.image}`}
                                                     alt={activeConcept.conceptName} 
                                                     className="w-full object-cover aspect-video bg-white/5 animate-pulse opacity-0 transition-opacity duration-500"
                                                     onLoad={(e) => e.currentTarget.classList.remove('opacity-0', 'animate-pulse')} 
