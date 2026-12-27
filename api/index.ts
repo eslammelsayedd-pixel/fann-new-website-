@@ -1481,7 +1481,7 @@ const SITEMAP_PATHS = [
   '/our-workshop',
   '/how-to-choose-exhibition-stand-builder-dubai',
   '/about', '/contact', '/privacy-policy',
-  '/events-calendar', '/exhibitions/gulfood-manufacturing-2026-stand-planning', '/exhibitions/adipec-2026-stand-planning', '/exhibitions/automechanika-dubai-2026-stand-planning', '/fann-studio', '/book-consultation', '/resources/cost-calculator',
+  '/events-calendar', '/exhibitions/gulfood-manufacturing-2026-stand-planning', '/exhibitions/adipec-2026-stand-planning', '/exhibitions/automechanika-dubai-2026-stand-planning', '/fann-studio', '/fann-studio/exhibition', '/fann-studio/event', '/fann-studio/interior', '/book-consultation', '/resources/cost-calculator',
   '/resources/exhibition-guide', '/roi-calculator',
   '/portfolio/icons-of-porsche-2025-dubai', '/portfolio/special-olympics-uae-unified-champion-schools-2025', '/portfolio/national-expression-adek-abu-dhabi', '/fit-out-dubai', '/restaurant-fit-out-dubai', '/clinic-fit-out-dubai', '/villa-renovation-dubai', '/exhibition-stands-abu-dhabi', '/exhibition-stand-design-abu-dhabi', '/exhibition-stand-design-dubai', '/medical-centre-fit-out-dubai', '/ar/exhibition-stands-dubai', '/ar/exhibition-stands-abu-dhabi', '/gitex-exhibition-stand-design-dubai', '/big-5-exhibition-stand-design-dubai',
     '/gulfood-exhibition-stand-design-dubai',

@@ -363,6 +363,19 @@ for (const [source, config] of Object.entries(READINESS_PAGES)) {
   const block='<section id="brief-readiness" aria-labelledby="brief-readiness-heading"><h2 id="brief-readiness-heading">'+esc(config.title)+'</h2><p>'+esc(READINESS_NOTE)+'</p><ul>'+config.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><a href="'+esc(action)+'">'+esc(READINESS_CTA)+'</a></section>';
   routes[source].body=routes[source].body.replace('</h1>','</h1>'+block);
 }
+// Give the existing public Studio entry routes a matching initial HTML document.
+const studioEntries = [
+  ['exhibition','Exhibition Studio | Design Your Stand | FANN','AI-powered exhibition stand designer. Prepare your company, show, width, length, height and actual aisle-facing open sides.','Exhibition Studio','Prepare your event and brand brief, exact stand width, length and height, plus the actual open sides of the allocated plot. Keep the front width edge nearest the main aisle.','/exhibition-stand-quote','Send an exhibition stand brief'],
+  ['event','Event Design Studio | FANN','Create concept visuals for your next corporate event. Prepare the event type, venue, guest count and layout brief.','Event Studio','Prepare the event type, confirmed guest count, venue, date, room dimensions and orientation, stage, seating and AV requirements.','/event-setup-dubai','Discuss an event production brief'],
+  ['interior','Interior Design Studio | FANN','Visualize your interior space with a guided design brief. Prepare the actual floor area, dimensions, openings and style.','Interior Designer','Prepare the actual floor area, room width, depth, ceiling height, entrance, windows, columns, partitions, furniture and desired finishes.','/fit-out-company-dubai','Discuss a commercial fit-out brief']
+];
+for (const [key,title,description,heading,brief,link,cta] of studioEntries) {
+  const route='/fann-studio/'+key;
+  routes[route]={title,description,robots:'index, follow',body:`<a href="/fann-studio">All three FANN studios</a><h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(brief)}</p><p>Enable JavaScript to use the guided concept form. AI concepts are for creative exploration only, not technical or production approvals. If the studio is unavailable, contact the FANN team directly.</p><a href="${esc(link)}">${esc(cta)}</a><a href="/contact">Contact FANN</a>`};
+  // Results belong to the visitor's current session, not to search or link previews.
+  routes[route+'/result']={title:'Your Studio Concepts | FANN',description:'Session-specific concept result. Return to the design brief to start or revise a request.',robots:'noindex, follow',body:`<h1>Your Studio Concepts</h1><p>Open your original studio session or return to the brief to start again. Concepts are for creative exploration only.</p><a href="${route}">Return to the brief</a><a href="/contact">Contact FANN</a>`};
+}
+
 // Workshop internal discovery links in static HTML match the shared footer.
 for (const item of Object.values(routes)) item.body += '<nav aria-label="Workshop"><a href="/our-workshop">Our workshop</a></nav>';
 for (const [route, r] of Object.entries(routes)) {

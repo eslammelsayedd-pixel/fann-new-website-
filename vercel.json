@@ -104,6 +104,30 @@
       "destination": "/api/index"
     },
     {
+      "source": "/fann-studio/exhibition",
+      "destination": "/fann-studio/exhibition/index.html"
+    },
+    {
+      "source": "/fann-studio/exhibition/result",
+      "destination": "/fann-studio/exhibition/result/index.html"
+    },
+    {
+      "source": "/fann-studio/event",
+      "destination": "/fann-studio/event/index.html"
+    },
+    {
+      "source": "/fann-studio/event/result",
+      "destination": "/fann-studio/event/result/index.html"
+    },
+    {
+      "source": "/fann-studio/interior",
+      "destination": "/fann-studio/interior/index.html"
+    },
+    {
+      "source": "/fann-studio/interior/result",
+      "destination": "/fann-studio/interior/result/index.html"
+    },
+    {
       "source": "/fann-studio/:path*",
       "destination": "/index.html"
     },

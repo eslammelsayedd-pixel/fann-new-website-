@@ -100,6 +100,7 @@ const DesignResultPage: React.FC = () => {
     return (
         <AnimatedPage>
             <SEO
+                noindex
                 title={isLoading ? "Generating Concepts..." : "Your Custom Concepts | FANN"}
                 description="View your bespoke AI-generated exhibition stand concepts."
             />

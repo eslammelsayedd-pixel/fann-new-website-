@@ -81,6 +81,7 @@ const InteriorResultPage: React.FC = () => {
     return (
         <AnimatedPage>
             <SEO
+                noindex
                 title={isLoading ? "Generating Your Interior Concept..." : design?.designConcept.conceptName || "Interior Concept"}
                 description="Your bespoke interior design concept from FANN Studio."
             />

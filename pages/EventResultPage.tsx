@@ -100,6 +100,7 @@ const EventResultPage: React.FC = () => {
     return (
         <AnimatedPage>
             <SEO
+                noindex
                 title={isLoading ? "Curating Experiences..." : "Your Event Concepts | FANN"}
                 description="View your bespoke AI-generated event concepts."
             />
