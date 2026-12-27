@@ -349,6 +349,15 @@ for (const [source, links] of Object.entries(contextualBuyerLinks)) {
  const block='<section aria-labelledby="contextual-planning-link"><h2 id="contextual-planning-link">Planning a similar project?</h2><p>Continue with '+links.map(link=>'<a href="'+esc(link.path)+'">'+esc(link.label)+'</a>').join(', or ')+'.</p></section>';
  if(routes[source].body.includes('</main>')) routes[source].body=routes[source].body.replace('</main>',block+'</main>'); else routes[source].body+=block;
 }
+// Same brief-readiness questions and destination available in initial HTML.
+const {READINESS_PAGES, READINESS_NOTE, READINESS_CTA, readinessPath} = await import('../data/briefReadiness.js');
+for (const [source, config] of Object.entries(READINESS_PAGES)) {
+  if(!routes[source]) throw new Error('Missing readiness source '+source);
+  const action=readinessPath(source);
+  if(!action) throw new Error('Missing readiness action '+source);
+  const block='<section id="brief-readiness" aria-labelledby="brief-readiness-heading"><h2 id="brief-readiness-heading">'+esc(config.title)+'</h2><p>'+esc(READINESS_NOTE)+'</p><ul>'+config.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><a href="'+esc(action)+'">'+esc(READINESS_CTA)+'</a></section>';
+  routes[source].body=routes[source].body.replace('</h1>','</h1>'+block);
+}
 // Workshop internal discovery links in static HTML match the shared footer.
 for (const item of Object.values(routes)) item.body += '<nav aria-label="Workshop"><a href="/our-workshop">Our workshop</a></nav>';
 for (const [route, r] of Object.entries(routes)) {

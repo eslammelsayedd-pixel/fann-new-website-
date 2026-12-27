@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-buyer-page-sources.mjs && node scripts/test-seo-language.mjs && node scripts/test-show-guide-quote.mjs && node scripts/test-studio-sales-routing.cjs && node scripts/contract-check.mjs && vite build && node scripts/prerender.mjs && node scripts/add-image-dimensions.mjs",
+    "build": "node scripts/check-buyer-page-sources.mjs && node scripts/test-seo-language.mjs && node scripts/test-show-guide-quote.mjs && node scripts/test-studio-sales-routing.cjs && node scripts/contract-check.mjs && node scripts/test-studio-model-upgrade.cjs && node scripts/test-brief-readiness.mjs && vite build && node scripts/prerender.mjs && node scripts/add-image-dimensions.mjs",
     "preview": "vite preview",
     "optimize-images": "node scripts/optimize-images.mjs",
-    "contract-check": "node scripts/contract-check.mjs"
+    "contract-check": "node scripts/contract-check.mjs",
+    "contract-check:live": "FANN_RUN_REAL_AI_CONTRACTS=true node scripts/contract-check.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.28.0",

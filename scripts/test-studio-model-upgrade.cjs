@@ -2,7 +2,7 @@ const fs=require('fs'), Module=require('module'), ts=require('typescript'), asse
 (async()=>{
  const src=fs.readFileSync('api/index.ts','utf8');
  const output=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true}}).outputText;
- const file='node_modules/.cache/studio-upgrade-mock.cjs';fs.writeFileSync(file,output);
+ const file='node_modules/.cache/studio-upgrade-mock.cjs';fs.mkdirSync('node_modules/.cache',{recursive:true});fs.writeFileSync(file,output);
  const real=require('@google/genai'),calls=[]; let mode='ok';
  const fixture=await sharp({create:{width:64,height:36,channels:3,background:'#aabbcc'}}).png().toBuffer();
  const concept={conceptName:'Synthetic mock concept',style:'Test',description:'Test geometry with 8m width by 4m depth and 3m height. This is a mock description of a complete concept with buildable reception, a closed storage room, circulation, and distinct zoning for the actual synthetic input. No engineering approval.',materials:['white oak','aluminium','gypsum board'],keyFeature:'test sculptural portal',decorElements:['stage','freestanding arch'],lighting:'test task light and track lighting by zone',engagementTech:['screen','audio'],detailedDescription:'Mock plan with 72 sqm, 12m by 6m. The proposed reception is aligned near the entry, workstations along windows, and meeting zone to the rear. The concept contains meaningful zoning and measured dimensions. This is not an approved design.',furnitureStyle:['desk','chair','table']};
@@ -11,12 +11,14 @@ const fs=require('fs'), Module=require('module'), ts=require('typescript'), asse
  if(mode==='imagefail')throw new Error('mock image failure');
  return {candidates:[{content:{parts:[{inlineData:{mimeType:'image/png',data:fixture.toString('base64')}}]}}]};
  }
+ if (req.model === 'gemini-3.8-flash') return {text:'Mock FANN chat response',candidates:[{groundingMetadata:{groundingChunks:[]}}]};
  const p=req.contents;if(mode==='badinterior'&&!p.includes('preceding attempt'))return {text:JSON.stringify({designConcept:{conceptName:'Broken',detailedDescription:'Wait—no extra text outside JSON!',materials:[],lighting:'',furnitureStyle:[]}})};const result=p.includes('interior design concept')?{designConcept:{...concept}}:{industry:'test',...Object.fromEntries(['conceptA','conceptB','conceptC','conceptD'].map(k=>[k,{...concept,conceptName:concept.conceptName+' '+k}]))};
  return {text:JSON.stringify(result)};
  };
  const orig=Module._load;Module._load=function(id,...args){return id==='@google/genai'?{...real,GoogleGenAI:class{constructor(){this.models={generateContent:mock}}}}:orig.call(this,id,...args)};
  const handler=require('../'+file).default;Module._load=orig;
  const run=async(route,body)=>{const r={statusCode:200,status(n){this.statusCode=n;return this},json(o){this.payload=o;return this},setHeader(){}};await handler({method:'POST',url:'/api/generate-'+route+'-design',body,headers:{'x-forwarded-for': 'qa-'+route+'-'+mode}},r);return r};
+ const chatRes={statusCode:200,status(n){this.statusCode=n;return this},json(o){this.payload=o;return this},setHeader(){}};await handler({method:'POST',url:'/api/chat',body:{history:[{role:'user',parts:[{text:'Test FANN chat'}]}]},headers:{}},chatRes);assert.equal(chatRes.statusCode,200);assert.equal(chatRes.payload.content,'Mock FANN chat response');console.log('PASS mock chat contract');
  const cases=[
  ['exhibition',{standWidth:8,standLength:4,standHeight:3,boothType:'Corner',openSides:['front','right'],brief:'QA reception FRONT-RIGHT'},['8 m frontage','4 m depth','3 m','OPEN SIDES: front, right','CLOSED SIDES: back, left','reception FRONT-RIGHT']],
  ['event',{guestCount:80,location:'18m x 12m',brief:'Stage on RIGHT'},['80 guests','18m x 12m','Stage on RIGHT']],

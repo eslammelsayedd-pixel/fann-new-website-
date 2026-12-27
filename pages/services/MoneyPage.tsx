@@ -1,3 +1,4 @@
+import BriefReadiness from '../../components/BriefReadiness';
 import ContextualBuyerLinks from '../../components/ContextualBuyerLinks';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -28,6 +29,7 @@ export default function MoneyPage(){
  const schema={'@context':'https://schema.org','@graph':[{'@type':path.includes('-vs-')?'WebPage':'Service',name:page.heading,description:page.description,url:'https://fann.ae'+path,provider:{'@type':'Organization',name:'FANN',url:'https://fann.ae'}},{'@type':'FAQPage',mainEntity:page.faqs.map((x:any)=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}]};
  return <AnimatedPage><SEO title={page.title} description={page.description} schema={schema} image={'https://fann.ae'+page.hero}/><ServicePageLayout heroImage={page.hero} heroAltText={page.heroAlt||page.heading} pageTitle={page.heading} pageDescription={page.subheading} heroAction={{label:page.action,path:'#project-enquiry'}} breadcrumbs={[{name:'Home',path:'/'},{name:'Services',path:'/services'},{name:page.heading,path}]}>
  {page.heroCaption&&<p className="text-sm">{page.heroCaption}</p>}
+ <BriefReadiness />
  {page.sections.map((x:any)=><section key={x.heading}><h2>{x.heading}</h2><p>{x.text}</p>{x.items&&<ul>{x.items.map((i:string)=><li key={i}>{i}</li>)}</ul>}</section>)}
  {!!page.proof.length&&<><h2>{page.proofHeading||'From our project portfolio'}</h2>{page.proofNote&&<p>{page.proofNote}</p>}<div className="not-prose grid md:grid-cols-2 gap-6 my-8">{page.proof.map((x:any)=><figure key={x.path} className="overflow-hidden rounded-lg border border-white/15"><Link to={x.path}><img src={x.image} alt={x.name+', '+x.location} loading="lazy" width="1200" height="800" className="aspect-[3/2] w-full object-cover"/><figcaption className="p-5"><h3 className="font-serif text-xl text-fann-gold">{x.name}</h3><p className="text-sm mt-2">{x.location}</p><p className="text-sm mt-3">{x.text}</p><span className="inline-block mt-4 underline text-fann-gold">View project photographs</span></figcaption></Link></figure>)}</div></>}
  <ContextualBuyerLinks />

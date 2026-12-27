@@ -1,3 +1,4 @@
+import { getReadinessIntent, clearReadinessIntent } from './briefReadiness.js';
 // Passive, session-scoped enquiry attribution. No analytics request or conversion is fired.
 // Click references are evidence for reconciliation, not proof of a completed call or qualified lead.
 const ATTRIBUTION_KEY = 'fann-enquiry-attribution-v1';
@@ -153,7 +154,8 @@ function leadDisplayLabel(formType: string): string {
 async function deliverSubmission(payload: LeadPayload, submissionId: string): Promise<LeadResult | undefined> {
   const attribution = captureLeadAttribution();
   captureLeadSource();
-  const details = { ...(payload.details || {}), ...(attribution ? { enquiry_attribution: attribution } : {}), lead_source_first_touch: describeTouch(readTouch(FIRST_TOUCH_COOKIE)), lead_source_last_touch: describeTouch(readTouch(LAST_TOUCH_COOKIE)) };
+  const readiness = getReadinessIntent(payload.formType);
+  const details = { ...(payload.details || {}), ...(readiness ? { brief_readiness: readiness } : {}), ...(attribution ? { enquiry_attribution: attribution } : {}), lead_source_first_touch: describeTouch(readTouch(FIRST_TOUCH_COOKIE)), lead_source_last_touch: describeTouch(readTouch(LAST_TOUCH_COOKIE)) };
   const body = {
     ...payload,
     analyticsSubmissionId: submissionId,
@@ -250,6 +252,7 @@ async function afterDelivery(body: any): Promise<LeadResult> {
     if (!data) console.warn('FANN receipt persistence unavailable', { submission_id: body.analyticsSubmissionId });
     if (!internalTest && data) (window as any).fannOpenAIConversion?.measurePersistedLead(data);
   } catch { console.warn('FANN receipt persistence unavailable', { submission_id: body.analyticsSubmissionId }); }
+  if(body.details?.brief_readiness) clearReadinessIntent();
   return { submissionId: body.analyticsSubmissionId, internalTest };
 }
 
