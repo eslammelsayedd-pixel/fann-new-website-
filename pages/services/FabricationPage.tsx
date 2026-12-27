@@ -56,8 +56,8 @@ const FabricationPage: React.FC = () => {
   return (
     <AnimatedPage>
       <SEO
-        title="Exhibition Stand Fabrication Dubai | UAE Agency Build Partner | FANN"
-        description="Local exhibition stand fabrication in Dubai and Abu Dhabi for exhibitors and international agencies. Send your design, venue and dates for a UAE build quote."
+        title="Exhibition Stand Fabrication Dubai & Abu Dhabi | White-Label Agency Partner | FANN"
+        description="UAE exhibition stand fabrication for international agencies. Request white-label or build-only delivery in Dubai and Abu Dhabi against your approved design and agreed scope."
         schema={schema}
       />
       <ServicePageLayout
@@ -72,16 +72,19 @@ const FabricationPage: React.FC = () => {
         <h2>From approved drawings to the exhibition floor</h2>
         <p>FANN supports exhibition stand fabrication for Dubai shows through its in-house joinery workshop. Our Dubai office coordinates the project. The production and installation scope is agreed around the stand allocation, approved design and venue access, rather than a standard promise for every build.</p>
         <p>Send your show, venue, dimensions, open sides, drawings, graphics requirements and deadline. If you need the concept developed as well, see our <Link to="/services/custom-exhibition-stands-dubai">custom exhibition stand design and build service</Link>.</p>
-        <h2>Local exhibition production for international agencies</h2>
-        <p>Already have a stand design for a UAE show? FANN can review your existing drawings and quote local fabrication and installation, without restarting the concept design. This is useful for overseas event and exhibition agencies bidding for Dubai or Abu Dhabi projects.</p>
-        <p>Your agency supplies the current drawings, finishes schedule and artwork requirements; we agree the local production scope, material alternatives, approval responsibilities, delivery and installation window before releasing work. If white-label delivery, client-contact boundaries or confidentiality are important, specify them in the brief so the commercial terms can be agreed in writing before exchanging sensitive files.</p>
+        <h2>White-label exhibition stand fabrication for international agencies</h2>
+        <p>If your overseas exhibition agency already has an approved stand or national pavilion design for DWTC, Dubai Exhibition Centre or ADNEC Abu Dhabi, FANN can review the drawings for build-only local fabrication and installation. White-label or co-delivery arrangements can be discussed before appointment; the exact production scope, client-contact boundaries and confidentiality terms must be agreed in writing.</p>
+        <p>Agree three things before sharing confidential files: the agency’s approved drawing revision and creative sign-off; the local workshop, logistics, assembly and installation work packages; and the assigned responsibility for engineering, venue approvals, rigging, power, site support and dismantling. If the project includes multiple exhibitors, storage or a double deck, agree the participant schedule, measured scope and qualified specialist responsibilities before pricing.</p>
         <p>To get a fabrication estimate, send the show and venue, stand dimensions, drawing revision or BOQ, key finishes, build-up and dismantling dates, and any items your team will supply. If you only have a render, include the floor plan and mark the dimensions still to be confirmed.</p>
         <p>See existing FANN project references at all three major venues:</p>
         <ul>
           <li><Link to="/portfolio/sipa-gulfood-manufacturing-2026">SIPA, Gulfood Manufacturing, DWTC Dubai</Link></li>
           <li><Link to="/portfolio/discover-fujairah-gitex-2026">Discover Fujairah, GITEX Global 2026, Dubai Exhibition Centre</Link></li>
           <li><Link to="/portfolio/mitsubishi-heavy-industries-adipec-2026">Mitsubishi Heavy Industries, ADIPEC 2026, ADNEC Abu Dhabi</Link></li>
+          <li><Link to="/portfolio/flow-line-controls-teco-tms-adipec-2026">Flow Line Controls / TECO / TMS, ADIPEC 2026, ADNEC Abu Dhabi</Link></li>
+          <li><Link to="/portfolio/serh-group-adipec-2026">SERH Group, ADIPEC 2026, ADNEC Abu Dhabi</Link></li>
         </ul>
+        <p>For a multi-exhibitor brief, read our <Link to="/country-pavilion-exhibition-stand-builder-uae">country pavilion scope guide</Link> and <Link to="/adnec-exhibition-stand-design-abu-dhabi">ADNEC venue planning guide</Link>.</p>
         <p>These show actual completed or build-up work; they do not imply organiser endorsement or prove a particular agency relationship. <Link to="/our-workshop">See FANN’s production workshop.</Link></p>
         <p><a href={fabricationBriefHref}>{fabricationBriefLabel}</a> to open a draft with the details needed for a quote. If no email app opens, copy <strong>{fabricationSalesEmail}</strong> into your webmail. Leave out confidential files until sharing terms are agreed.</p>
         <h2>One fabrication brief, three locations</h2>
