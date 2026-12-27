@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../components/ContextualBuyerLinks';
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -39,6 +40,7 @@ const FitOutReferencePage: React.FC = () => {
         {item.area && <p className="portfolio-muted mt-5">Area: {item.area} sq ft.</p>}
       </section>
       <section aria-labelledby="gallery-title" className="mt-12"><h2 id="gallery-title" className="text-2xl md:text-3xl font-serif mb-6">Project photography</h2><div className="grid md:grid-cols-2 gap-4">{item.images.map((image, index) => <a href={image} target="_blank" rel="noopener noreferrer" key={`${image}-${index}`} className="block bg-black/20 rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold" aria-label={`Open ${item.name} photo ${index + 1}`}><img src={image} alt={`${item.name}, ${item.emirate} - photo ${index + 1}`} loading="lazy" decoding="async" width="1200" height="900" className="w-full h-auto" /></a>)}</div></section>
+      <ContextualBuyerLinks />
       <div className="border-t border-white/15 mt-16 pt-10 flex flex-wrap gap-5 items-center">
         <Link to="/portfolio#fit-out-references" className="inline-flex items-center gap-2 text-fann-gold hover:underline">Explore more projects <ArrowRight size={17} /></Link>
         <Link to="/contact" className="inline-flex items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3 hover:opacity-90">Discuss a fit-out project</Link>

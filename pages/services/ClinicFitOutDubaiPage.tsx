@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../../components/ContextualBuyerLinks';
 import clinicScope from '../../data/clinicScopePage.json';
 import React from 'react';
 import AnimatedPage from '../../components/AnimatedPage';
@@ -130,6 +131,7 @@ const ClinicFitOutDubaiPage: React.FC = () => (
       <FaqAccordion faqs={faqs} />
 
       <p className="mt-8">Planning several clinical services? Read the <Link to="/medical-centre-fit-out-dubai">medical centre room-planning guide</Link>. We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> and <Link to="/restaurant-fit-out-dubai">restaurant fit-out</Link> across Dubai and Abu Dhabi. <Link to="mailto:business@fann.ae?subject=Dubai%20medical%20clinic%20fit-out%20brief">Tell us about your space</Link>.</p>
+      <ContextualBuyerLinks />
     </ServicePageLayout>
   </AnimatedPage>
 );

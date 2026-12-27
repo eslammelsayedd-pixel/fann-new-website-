@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../../components/ContextualBuyerLinks';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AnimatedPage from '../../components/AnimatedPage';
@@ -29,6 +30,7 @@ export default function MoneyPage(){
  {page.heroCaption&&<p className="text-sm">{page.heroCaption}</p>}
  {page.sections.map((x:any)=><section key={x.heading}><h2>{x.heading}</h2><p>{x.text}</p>{x.items&&<ul>{x.items.map((i:string)=><li key={i}>{i}</li>)}</ul>}</section>)}
  {!!page.proof.length&&<><h2>{page.proofHeading||'From our project portfolio'}</h2>{page.proofNote&&<p>{page.proofNote}</p>}<div className="not-prose grid md:grid-cols-2 gap-6 my-8">{page.proof.map((x:any)=><figure key={x.path} className="overflow-hidden rounded-lg border border-white/15"><Link to={x.path}><img src={x.image} alt={x.name+', '+x.location} loading="lazy" width="1200" height="800" className="aspect-[3/2] w-full object-cover"/><figcaption className="p-5"><h3 className="font-serif text-xl text-fann-gold">{x.name}</h3><p className="text-sm mt-2">{x.location}</p><p className="text-sm mt-3">{x.text}</p><span className="inline-block mt-4 underline text-fann-gold">View project photographs</span></figcaption></Link></figure>)}</div></>}
+ <ContextualBuyerLinks />
  <FaqAccordion faqs={page.faqs}/><Enquiry heading={page.heading} isEventBuild={path === "/event-setup-dubai"}/><h2>Continue planning</h2><ul>{page.related.map((x:any)=><li key={x.path}><Link to={x.path}>{x.label}</Link></li>)}</ul>
  </ServicePageLayout></AnimatedPage>;
 }

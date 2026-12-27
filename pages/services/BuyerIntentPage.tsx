@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../../components/ContextualBuyerLinks';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AnimatedPage from '../../components/AnimatedPage';
@@ -41,6 +42,7 @@ const BuyerIntentPage: React.FC = () => {
   <a href="mailto:business@fann.ae?subject=Dubai%20office%20fit-out%20brief" className="inline-flex min-h-[48px] items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3">Email your fit-out floor plan</a>
   <p className="text-sm mt-3">Opens your email app. Attach your files before sending. The website contact form does not accept file uploads.</p>
  </section>}
+ <ContextualBuyerLinks />
  <div id="frequently-asked-questions"><FaqAccordion faqs={page.faqs} heading={page.faqHeading}/></div>
  <h2 id="continue-planning">{page.relatedHeading || "Continue planning your exhibition stand"}</h2><ul>{page.related.map(link=><li key={link.path}><Link to={link.path}>{link.label}</Link></li>)}</ul>
  <h2 id="planning-sources">{page.sourcesHeading || "Venue planning source"}</h2>{page.sources.map(source=><p key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a><br/>{source.note}</p>)}

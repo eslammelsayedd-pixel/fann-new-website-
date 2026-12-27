@@ -341,6 +341,14 @@ for (const [route,page] of Object.entries(moneyPages26Nov)) {
  routes[route]={title:page.title,description:page.description,robots:'index, follow',image:page.hero,jsonld:JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':route.includes('-vs-')?'WebPage':'Service',name:page.heading,description:page.description,url:SITE+route,provider:{'@type':'Organization',name:'FANN',url:SITE}},{'@type':'FAQPage',mainEntity:page.faqs.map(x=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}]}),body:`<main><h1>${E(page.heading)}</h1><p>${E(page.subheading)}</p><a href="#project-enquiry">${E(page.action)}</a>${page.sections.map(x=>`<section><h2>${E(x.heading)}</h2><p>${E(x.text)}</p></section>`).join('')}<h2>From our project portfolio</h2>${page.proof.map(x=>`<figure><a href="${x.path}"><img src="${x.image}" alt="${E(x.name)}"><figcaption>${E(x.name)} | ${E(x.location)}</figcaption></a><p>${E(x.text)}</p></figure>`).join('')}<h2>Frequently asked questions</h2>${page.faqs.map(x=>`<h3>${E(x.question)}</h3><p>${E(x.answer)}</p>`).join('')}<section id="project-enquiry"><h2>Tell us about your project</h2><a href="/contact">Send your project enquiry</a></section><nav>${page.related.map(x=>`<a href="${x.path}">${E(x.label)}</a>`).join('')}</nav></main>`};
 }
 routes['/services'].body += '<section><h2>Compare your next project approach</h2>'+Object.entries(moneyPages26Nov).map(([path,p])=>`<p><a href="${path}">${escapeFaq(p.heading)}</a></p>`).join('')+'</section>';
+// Contextual buyer pathways: same manifest as the interactive React experience.
+const contextualBuyerLinks=JSON.parse(fs.readFileSync(path.resolve('data/contextualBuyerLinks.json'),'utf8'));
+for (const [source, links] of Object.entries(contextualBuyerLinks)) {
+ if (!routes[source]) throw new Error('Missing contextual source '+source);
+ for(const link of links) if (!routes[link.path] || link.path===source) throw new Error('Invalid contextual target '+link.path);
+ const block='<section aria-labelledby="contextual-planning-link"><h2 id="contextual-planning-link">Planning a similar project?</h2><p>Continue with '+links.map(link=>'<a href="'+esc(link.path)+'">'+esc(link.label)+'</a>').join(', or ')+'.</p></section>';
+ if(routes[source].body.includes('</main>')) routes[source].body=routes[source].body.replace('</main>',block+'</main>'); else routes[source].body+=block;
+}
 // Workshop internal discovery links in static HTML match the shared footer.
 for (const item of Object.values(routes)) item.body += '<nav aria-label="Workshop"><a href="/our-workshop">Our workshop</a></nav>';
 for (const [route, r] of Object.entries(routes)) {

@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../components/ContextualBuyerLinks';
 
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
@@ -255,6 +256,7 @@ const ProjectDetailPage: React.FC = () => {
           </div>
         )}
 
+        <ContextualBuyerLinks />
         {/* CTA */}
         <div className="bg-fann-gold rounded-lg p-12 text-center text-black my-20">
           <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">{handoff.heading}</h2>

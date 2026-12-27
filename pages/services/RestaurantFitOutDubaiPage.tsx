@@ -1,3 +1,4 @@
+import ContextualBuyerLinks from '../../components/ContextualBuyerLinks';
 import restaurantScope from '../../restaurantScopePage.json';
 import React from 'react';
 import AnimatedPage from '../../components/AnimatedPage';
@@ -116,6 +117,7 @@ const RestaurantFitOutDubaiPage: React.FC = () => (
       <FaqAccordion faqs={faqs} />
 
       <p className="mt-8">We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> for offices, clinics and retail across Dubai and Abu Dhabi. <Link to="/contact">Tell us about your space</Link>.</p>
+      <ContextualBuyerLinks />
     </ServicePageLayout>
   </AnimatedPage>
 );
