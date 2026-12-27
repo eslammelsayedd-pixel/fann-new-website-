@@ -134,6 +134,20 @@
       "source": "https://www.dwtc.com/en/events/light-intelligent-building-middle-east-2027/"
     },
     {
+      "name": "World Future Energy Summit",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-14",
+      "venue": "ADNEC Centre Abu Dhabi",
+      "country": "UAE",
+      "industry": "Energy & sustainability",
+      "checkedOn": "2026-12-27",
+      "planningLink": {
+        "path": "/wfes-future-energy-summit-stand-design-abu-dhabi",
+        "label": "Plan your World Future Energy Summit stand"
+      },
+      "source": "https://www.worldfutureenergysummit.com/en-gb/help.html"
+    },
+    {
       "name": "AEEDC Dubai",
       "startDate": "2027-01-19",
       "endDate": "2027-01-21",
@@ -153,6 +167,39 @@
       "industry": "Healthcare",
       "planningLink": { "path": "/whx-dubai-health-expo-stand-design", "label": "Plan your WHX Dubai exhibition stand" },
       "source": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/"
+    },
+    {
+      "name": "IDEX & NAVDEX",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-29",
+      "venue": "ADNEC Centre Abu Dhabi (confirm your allocation)",
+      "country": "UAE",
+      "industry": "Defence & maritime exhibitions",
+      "checkedOn": "2026-12-27",
+      "planningLink": {
+        "path": "/idex-exhibition-stand-design-abu-dhabi",
+        "label": "Plan your IDEX and NAVDEX exhibition stand"
+      },
+      "source": "https://www.idexuae.ae/en"
+    },
+    {
+      "name": "World of Coffee Dubai",
+      "startDate": "2027-01-26",
+      "endDate": "2027-01-28",
+      "venue": "Dubai World Trade Centre, Za’abeel Halls 1, 4, 5 & 6",
+      "country": "UAE",
+      "industry": "Coffee & hospitality",
+      "checkedOn": "2026-12-27",
+      "planningLink": {
+        "path": "/worldofcoffee-exhibition-stand-design-dubai",
+        "label": "Review World of Coffee stand planning and late-approval guidance"
+      },
+      "source": "https://dubai.worldofcoffee.org/",
+      "planningDeadline": {
+        "date": "2026-12-16",
+        "label": "Published self-build drawing deadline (passed; confirm late approval with organiser)",
+        "source": "https://dubai.worldofcoffee.org/faqs/"
+      }
     },
     {
       "name": "MRO Middle East & Aircraft Interiors Middle East (AIME)",
@@ -184,6 +231,25 @@
       "industry": "Food & beverage",
       "planningLink": { "path": "/gulfood-exhibition-stand-design-dubai", "label": "Plan your Gulfood exhibition stand" },
       "source": "https://www.gulfood.com/"
+    },
+    {
+      "name": "ArabPlast 2027",
+      "startDate": "2027-03-24",
+      "endDate": "2027-03-26",
+      "venue": "Dubai World Trade Centre, Halls 1–8 (confirm your allocation)",
+      "country": "UAE",
+      "industry": "Plastics, packaging & industrial machinery",
+      "checkedOn": "2026-12-27",
+      "planningLink": {
+        "path": "/arabplast-exhibition-stand-design-dubai#brief-readiness",
+        "label": "Prepare your ArabPlast stand brief before the January submission deadline"
+      },
+      "source": "https://www.arabplast.info/",
+      "planningDeadline": {
+        "date": "2027-01-12",
+        "label": "Organiser checklist deadline for applicable design, contractor and structural forms; confirm your requirements",
+        "source": "https://www.arabplast.info/ArabPlast_2027_Exhibitor_Manual.pdf#page=7"
+      }
     },
     {
       "name": "IAAPA Expo Middle East",

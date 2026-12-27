@@ -29,6 +29,14 @@ export const READINESS_PAGES = Object.freeze({
  '/intersec-exhibition-stand-design-dubai': {kind:'exhibition', title:'Is your Intersec stand brief ready?', items:exhibition},
  '/whx-dubai-health-expo-stand-design': {kind:'exhibition', title:'Is your WHX Dubai stand brief ready?', items:exhibition},
  '/idex-exhibition-stand-design-abu-dhabi': {kind:'exhibition', title:'Is your IDEX stand brief ready?', items:exhibition},
+ '/arabplast-exhibition-stand-design-dubai': {kind:'exhibition', title:'Is your ArabPlast machinery and stand brief ready?', items:[
+  'Hall, stand number, width, depth, open sides and booking type',
+  'Machine or product list, dimensions, weights and delivery clearances',
+  'Live demonstration needs: electrical load, compressed air, water or extraction as applicable',
+  'Venue floor loading, equipment access, rigging and service positions to confirm',
+  'Brand assets, samples, meeting space, reception and lockable storage requirements',
+  'Applicable organiser forms, design/approval dates, budget and build/dismantling responsibilities',
+ ]},
  '/fit-out-company-dubai': {kind:'fitout', title:'Is your commercial fit-out brief ready?', items:fitout},
  '/event-setup-dubai': {kind:'event', title:'Is your event build brief ready?', items:event},
 });
