@@ -55,6 +55,19 @@ function studioFailure(res: VercelResponse, error: any, route: string) {
     ? 'Design generation is temporarily unavailable. Your brief has been received. Please contact FANN for your concepts.'
     : 'Design generation could not complete. Please retry your design or contact FANN.', code: quota ? 'AI_CAPACITY' : 'AI_GENERATION_FAILED' });
 }
+// JSON shape alone is not useful design content. Reject empty, truncated or self-talk outputs.
+function usableConcept(c: any, kind: 'exhibition'|'event'|'interior') {
+  const longText=kind==='exhibition'?c?.description:c?.detailedDescription;
+  const list=(v: unknown)=>Array.isArray(v)&&v.length>=2&&v.every(x=>typeof x==='string'&&x.trim().length>2);
+  if(typeof c?.conceptName!=='string'||c.conceptName.trim().length<3||typeof longText!=='string'||longText.trim().length<180||/^(?:wait[—–:!]|sorry|i cannot|as an ai)/i.test(longText)||!/[0-9]/.test(longText))return false;
+  if(kind==='exhibition')return list(c.materials)&&typeof c.keyFeature==='string'&&c.keyFeature.trim().length>=4;
+  if(kind==='event')return list(c.decorElements)&&list(c.engagementTech)&&typeof c.lighting==='string'&&c.lighting.trim().length>=20;
+  return list(c.materials)&&c.materials.length>=3&&list(c.furnitureStyle)&&c.furnitureStyle.length>=3&&typeof c.lighting==='string'&&c.lighting.trim().length>=20;
+}
+function validateStudioConcepts(result:any, kind:'exhibition'|'event') {
+  const keys=['conceptA','conceptB','conceptC','conceptD'];
+  if(!keys.every(k=>usableConcept(result[k],kind))||new Set(keys.map(k=>result[k].conceptName.toLowerCase().trim())).size!==4)throw new Error('Incomplete or repetitive AI concept content');
+}
 function geometryBrief(d: any) {
   const w = positive(d.standWidth), l = positive(d.standLength), h = positive(d.standHeight);
   const validSides = ['front','right','back','left'];
@@ -238,9 +251,9 @@ Show: ${safeText(formData.eventName,200)}.
 Booth Configuration/Type: ${formData.boothType || 'Island'}.
 Design Style: ${formData.style || 'Modern Luxury'}.
 Key Features Requested: ${(formData.features || []).join(', ') || 'N/A'}.
-Brand Colors: ${(formData.brandColors || []).join(', ') || 'Gold, Charcoal, White'}.
+Brand Colors: ${(formData.brandColors || []).join(', ') || 'Use the colours stated in the client brief; if none, propose a restrained palette and label it as an assumption'}. The explicit client brief always overrides style defaults.
 
-Each concept must be engineered, not decorated. For every concept, reason through and embed in the description:
+Each concept must be thought through, not merely decorated. Never claim venue compliance, certified load capacity or engineering approval without a verified approved design and site survey. The four must have radically distinct silhouettes and feature elements, not four similar L-shaped fascias in different styles. For every concept, reason through and embed in the description:
 1. Zoning and flow: divide the footprint into attract / engage / convert zones; state the layout logic (reception position versus the primary approach aisle, demo area, meeting space, and roughly 10-15% storage/BOH). Peninsula and island stands must read as genuinely open on the required sides.
 2. Sightlines: what a visitor registers in the first 3 seconds from 15-20m down the main aisle - one dominant brand move, visible above neighbouring 2.4m shell-scheme walls.
 3. GCC venue constraints: respect typical DWTC rules - max build height around 4m (up to 6m for island stands with venue approval), no rigging assumed, flame-retardant B1 materials, double-decks only when the footprint is 50+ sqm, with stair pitch and 1.1m balustrades noted.
@@ -248,7 +261,7 @@ Each concept must be engineered, not decorated. For every concept, reason throug
 5. Materials realism: name buildable materials with finish and fixing (for example "fluted oak veneer panels on 18mm MDF carcass" or "powder-coated aluminium frame, matte RAL 9016") - no fantasy materials.
 6. Brand application: state exactly where and how the brand appears (3D halo-lit logo at height, brand colour on specified surfaces, LED content zone) using the given brand colours.
 
-Rules: each description must contain at least three concrete dimensions. No empty adjectives such as "stunning", "amazing", "sleek" or "cutting-edge" - show the mechanism, never the hype. The four concepts must be distinct strategies (for example hospitality-led versus demo-led versus brand-theatre versus meetings-led), all buildable by a professional contractor within a real budget. Return the details in JSON structure matching the required schema.`;
+Rules: each description must contain at least three concrete dimensions. No empty adjectives such as "stunning", "amazing", "sleek" or "cutting-edge" - show the mechanism, never the hype. The four concepts must be distinct strategies (for example hospitality-led versus demo-led versus brand-theatre versus meetings-led) with four distinct architectural design languages and focal structures, not a shared standard fascia layout. They must be plausible for a professional contractor; engineering and venue approval are still required. Return the details in JSON structure matching the required schema.`;
 
     const response = await ai.models.generateContent({
       model: STUDIO_REASONING_MODEL,
@@ -313,11 +326,12 @@ Rules: each description must contain at least three concrete dimensions. No empt
     });
 
     const result = JSON.parse(response.text?.trim() || '{}');
+    validateStudioConcepts(result,'exhibition');
     const plot = await lockedPlotReference(formData);
     if (plot) result.plotReference = 'data:image/png;base64,'+plot;
 
     await withStudioImages(result, ['conceptA','conceptB','conceptC','conceptD'], c =>
-      `Photorealistic buildable exhibition architecture. ${geometryBrief(formData)} Client brief: ${safeText(formData.brief)}. Brand: ${safeText(formData.companyName,200)}; colors: ${(formData.brandColors || []).join(', ')}. Requirements: ${(formData.features || []).join(', ')}. Concept ${c.conceptName}: ${c.description}; materials ${(c.materials || []).join(', ')}. Show entire footprint, clearly readable open and closed sides, correct relative proportions and height; no unapproved rigging, no out-of-plot objects, no mirrored layout. Use a high three-quarter view selected to show the actual open sides; never expose a closed side as an aisle. Real GCC exhibition hall, straight geometry, accurate scale.`,
+      `Photorealistic buildable exhibition architecture. ${geometryBrief(formData)} Client brief: ${safeText(formData.brief)}. Brand: ${safeText(formData.companyName,200)}; colors: ${(formData.brandColors || []).join(', ')}. Requirements: ${(formData.features || []).join(', ')}. Concept ${c.conceptName}: ${c.description}; architectural hero: ${c.keyFeature}. Render this unique hero and silhouette rather than reusing a generic L-shaped fascia; materials ${(c.materials || []).join(', ')}. Show entire footprint, clearly readable open and closed sides, correct relative proportions and height; no unapproved rigging, no out-of-plot objects, no mirrored layout. Use a high three-quarter view selected to show the actual open sides; never expose a closed side as an aisle. Real GCC exhibition hall, straight geometry, accurate scale.`,
       formData.logo, formData.logoMimeType, plot || undefined);
     return res.status(200).json(result);
   } catch (error: any) {
@@ -338,9 +352,9 @@ Venue: ${safeText(formData.location,300)}. Date: ${safeText(formData.eventDate,8
 Client brief: ${safeText(formData.brief)}. Never substitute a different guest count, seating format, room, orientation, or stage restriction.
 Style: ${formData.style || 'Modern Grandeur'}.
 Key Features: ${(formData.features || []).join(', ') || 'N/A'}.
-Brand Colors: ${(formData.brandColors || []).join(', ') || 'Gold, Deep Blue, White'}.
+Brand Colors: ${(formData.brandColors || []).join(', ') || 'Use exactly the palette stated in the client brief. No assumed blue, gold or other brand colour if a palette is specified.'}. Client brief takes precedence over all defaults.
 
-Each concept must be production-ready. Reason through and embed:
+Each concept is preliminary, not venue-approved or production certified. Use the explicit palette and room dimensions, keep all deck/AV/rigging requirements within them, do not claim code compliance or approval. Reason through and embed:
 1. Stage geometry versus capacity: stage width and depth scaled to room and guest count (for example a 12m x 6m stage for 400 banquet seats); sightline logic - every seat, including the worst seat at the back, sees stage and screen; state the seating format (banquet rounds of 8-10, theatre, or mixed).
 2. Lighting design as a real spec: fixture types, positions and intent (for example moving-head beams on the FOH truss for keynotes, 2700K table pin-spots, LED battens for wall wash, followspot for speakers) - write the lighting field like a lighting designer's rider.
 3. Venue and safety constraints: GCC ballroom realities - rigging points and loads, Dubai Civil Defence egress (1.2m clear aisles, marked exits), haze requires venue approval, fire-retardant drapes and scenic materials.
@@ -417,9 +431,10 @@ Rules: detailedDescription must include at least three concrete dimensions and t
     });
 
     const result = JSON.parse(response.text?.trim() || '{}');
+    validateStudioConcepts(result,'event');
 
     await withStudioImages(result, ['conceptA','conceptB','conceptC','conceptD'], c =>
-      `Photorealistic production-ready event concept ${c.conceptName}. Event type ${safeText(formData.eventType,100)}, venue ${safeText(formData.location,300)}, guest count exactly ${positive(formData.guestCount)||positive(formData.attendees)||'not specified'}, brief: ${safeText(formData.brief)}. Required features ${(formData.features||[]).join(', ')}. Full concept: ${c.detailedDescription}; decor ${(c.decorElements||[]).join(', ')}; lighting ${c.lighting}; AV ${(c.engagementTech||[]).join(', ')}. Respect room dimensions, seating format, stage side, egress and rigging restrictions. Do not invent capacity or venue dimensions. Full room and stage from useful elevated viewpoint, straight architecture, real materials.`);
+      `Photorealistic production-ready event concept ${c.conceptName}. Event type ${safeText(formData.eventType,100)}, venue ${safeText(formData.location,300)}, guest count exactly ${positive(formData.guestCount)||positive(formData.attendees)||'not specified'}, brief: ${safeText(formData.brief)}. Required features ${(formData.features||[]).join(', ')}. Strict client palette: ${(formData.brandColors || []).join(', ') || safeText(formData.brief)}. Do not use conflicting decor colours from assumptions. Full concept: ${c.detailedDescription}; decor ${(c.decorElements||[]).join(', ')}; lighting ${c.lighting}; AV ${(c.engagementTech||[]).join(', ')}. Respect room dimensions, seating format, stage side, egress and rigging restrictions. Do not invent capacity or venue dimensions. Full room and stage from useful elevated viewpoint, straight architecture, real materials.`);
     return res.status(200).json(result);
   } catch (error: any) {
     return studioFailure(res, error, 'generate-event-design');
@@ -438,9 +453,9 @@ Space Area: ${positive(formData.spaceArea) || positive(formData.size) || "not sp
 Project: ${safeText(formData.projectName,200)}. Location: ${safeText(formData.location,300)}. Client brief: ${safeText(formData.brief)}. Do not invent surveyed walls or openings; clearly identify assumptions.
 Design Style: ${formData.style || 'Modern Biophilic'}.
 Key Features: ${(formData.features || []).join(', ') || 'N/A'}.
-Brand Colors: ${(formData.brandColors || []).join(', ') || 'Charcoal, Wood, Gold'}.
+Brand Colors: ${(formData.brandColors || []).join(', ') || 'Use all and only colours stated in the brief, or label a proposed palette as an assumption'}. Explicit client constraints take precedence.
 
-The concept must be buildable and ergonomic. Reason through and embed:
+The concept is a preliminary fit-out study; never claim code compliance or surveyed geometry. Keep it buildable and ergonomic. Reason through and embed:
 1. Spatial planning for the given area: net usable zoning (reception, open work, focus rooms, collaboration, support) with area allocations that add up to the stated sqm; primary circulation 1.2-1.5m, workstation spacing to modern standards.
 2. Materials realism: every material named with finish and application (for example "book-matched Calacatta Viola reception desk with mitred edges", "wide-plank smoked oak flooring", "PET acoustic baffles, NRC 0.85, ceiling-suspended") - materials must be procurable in the UAE market.
 3. Lighting design: per-zone spec - 400-500 lux task lighting at desks, 3000K warm ambient in lounges, 4000K in circulation, dimmable scenes; daylight strategy and glare control.
@@ -448,9 +463,9 @@ The concept must be buildable and ergonomic. Reason through and embed:
 5. Brand integration: how the brand colours and identity appear architecturally (feature wall, wayfinding, FF&E accents) without turning the office into a logo showroom.
 6. GCC context: climate-appropriate material performance, majlis-inspired hospitality where it fits the brand, local code basics (egress, fire-rated cores).
 
-Rules: detailedDescription must cite at least three real dimensions and the zoning math. Ban empty adjectives such as "elegant", "luxurious" or "stunning" without the mechanism - say what creates the feeling. furnitureStyle entries must be specifiable (for example "tan leather executive task chairs, five-star base"), not vibes. Return the details in JSON structure matching the required schema.`;
+Rules: detailedDescription must be 150-230 meaningful words, cite at least three dimensions and the zoning math, and the materials and furniture arrays must each contain at least three specifiable items. Lighting must describe at least two zones. Use only the structured schema for the substantive answer; never output planning chatter, apologies or self-correction as a field. Ban empty adjectives such as "elegant", "luxurious" or "stunning" without the mechanism - say what creates the feeling. furnitureStyle entries must be specifiable (for example "tan leather executive task chairs, five-star base"), not vibes. Return the details in JSON structure matching the required schema.`;
 
-    const response = await ai.models.generateContent({
+    const request = {
       model: STUDIO_REASONING_MODEL,
       contents: prompt,
       config: {
@@ -476,9 +491,20 @@ Rules: detailedDescription must cite at least three real dimensions and the zoni
           required: ["designConcept"]
         }
       }
-    });
-
-    const result = JSON.parse(response.text?.trim() || '{}');
+    };
+    const response = await ai.models.generateContent(request);
+    let result: any;
+    try { result=JSON.parse(response.text?.trim() || '{}'); } catch { result={}; }
+    if (!usableConcept(result.designConcept,'interior')) {
+      console.warn('Interior concept failed semantic validation; retrying same model with bounded repair');
+      const repair = await ai.models.generateContent({
+        ...request,
+        contents: prompt + '\nYour preceding attempt was unusable. Output a complete, concise substantive concept with every schema field populated; do not discuss the task or the output format.',
+        config: { ...request.config, thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM }, httpOptions: { timeout: 45000 }, maxOutputTokens: 8000 }
+      });
+      result=JSON.parse(repair.text?.trim() || '{}');
+    }
+    if (!usableConcept(result.designConcept,'interior')) throw new Error('Incomplete interior concept content');
     const c = result.designConcept;
     result.image = ''; result.isFallback = false; result.imageStatus = 'unavailable';
     try {

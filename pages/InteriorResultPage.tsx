@@ -95,7 +95,7 @@ const InteriorResultPage: React.FC = () => {
                             <motion.div key="loader" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center py-20">
                                 <Loader2 className="w-16 h-16 text-fann-gold animate-spin mx-auto" />
                                 <h1 className="text-4xl font-serif mt-6">Generating Your Vision...</h1>
-                                <p className="text-gray-400 mt-2">This may take up to a minute. Our intelligent engine is crafting a unique concept for you.</p>
+                                <p className="text-gray-400 mt-2">A custom concept may take a few minutes. Please keep this page open.</p>
                             </motion.div>
                         )}
 
@@ -114,7 +114,7 @@ const InteriorResultPage: React.FC = () => {
                             <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                                 <div className="text-center mb-12">
                                     <h1 className="text-5xl font-serif font-bold text-fann-gold mb-2">{design.designConcept.conceptName}</h1>
-                                    <p className="text-xl text-gray-300">Your FANN-Generated 3D Render for {formData.projectName}</p>
+                                    <p className="text-xl text-gray-300">Your FANN-generated concept visual for {formData.projectName}</p>
                                 </div>
                                 <div className="bg-black/50 p-2 rounded-lg shadow-2xl mb-12 border border-white/10 relative">
                                     {design.image ? <img
