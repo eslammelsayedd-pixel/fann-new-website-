@@ -44,7 +44,7 @@ const ai = new GoogleGenAI({
 // Versioned model IDs: review against official Google docs before changing.
 const STUDIO_REASONING_MODEL = process.env.STUDIO_REASONING_MODEL || 'gemini-4-neon';
 const STUDIO_IMAGE_MODEL = process.env.STUDIO_IMAGE_MODEL || 'gemini-nano-banana-3';
-const STUDIO_RENDER_TIMEOUT_MS = 100000;
+const STUDIO_RENDER_TIMEOUT_MS = 120000;
 const safeText = (v: unknown, max = 3000) => typeof v === 'string' ? v.slice(0, max) : '';
 const positive = (v: unknown) => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null;
 function studioFailure(res: VercelResponse, error: any, route: string) {
@@ -255,7 +255,8 @@ Rules: each description must contain at least three concrete dimensions. No empt
       contents: prompt,
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
-        httpOptions: { timeout: 65000 },
+        httpOptions: { timeout: 125000 },
+        maxOutputTokens: 16000,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -347,14 +348,15 @@ Each concept must be production-ready. Reason through and embed:
 5. decorElements: name real, rentable or buildable elements with materials (for example "fluted champagne-gold metal arches" or "fresh white orchid runners on 2.4m banquet rounds") - no vague "elegant decor".
 6. engagementTech: only proven, deployable technology (LED wall with branded motion content, projection mapping with lumen spec, live polling, translation headsets) with the purpose each serves.
 
-Rules: detailedDescription must include at least three concrete dimensions and the seating math for the given capacity. Ban empty adjectives such as "spectacular", "breathtaking" or "magical" - describe the mechanism that creates the effect. The four concepts must be distinct strategies. Return the details in JSON structure matching the required schema.`;
+Rules: detailedDescription must include at least three concrete dimensions and the seating math for the given capacity. Ban empty adjectives such as "spectacular", "breathtaking" or "magical" - describe the mechanism that creates the effect. The four concepts must be distinct strategies. Keep each detailedDescription to 120-180 words and each technical list concise; do not repeat the same information. Return the details in JSON structure matching the required schema.`;
 
     const response = await ai.models.generateContent({
       model: STUDIO_REASONING_MODEL,
       contents: prompt,
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
-        httpOptions: { timeout: 65000 },
+        httpOptions: { timeout: 125000 },
+        maxOutputTokens: 16000,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -453,7 +455,8 @@ Rules: detailedDescription must cite at least three real dimensions and the zoni
       contents: prompt,
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
-        httpOptions: { timeout: 65000 },
+        httpOptions: { timeout: 125000 },
+        maxOutputTokens: 16000,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,

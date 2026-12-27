@@ -51,7 +51,7 @@
   ],
   "functions": {
     "api/index.ts": {
-      "maxDuration": 180
+      "maxDuration": 300
     }
   },
   "redirects": [

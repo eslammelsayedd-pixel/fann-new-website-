@@ -193,7 +193,7 @@ for (const c of CONTRACTS) {
   console.error = (...a) => { capturedLogs += a.map(String).join(' ') + '\n'; origError(...a); };
   console.warn = (...a) => { capturedLogs += a.map(String).join(' ') + '\n'; origWarn(...a); };
   try {
-    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after 170s')), 170000));
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after 270s')), 270000));
     await Promise.race([handler(mockReq(c.route, c.body), res), timeout]);
   } catch (e) {
     console.error = origError; console.warn = origWarn;
