@@ -164,10 +164,7 @@ async function deliverSubmission(payload: LeadPayload, submissionId: string): Pr
   if (payload.website) return; // honeypot: silently drop bots
   // Save before contacting either email route. Capture is not delivery or a conversion.
   try { await recordDeliveryReceipt(body, 'pending'); } catch { /* do not block an available email route */ }
-  // These two Studio routes belong to Business, not the Sales-only browser provider.
-  if (['Event Studio concept request', 'Interior Studio design request'].includes(payload.formType)) {
-    return await submitViaServer(body);
-  }
+  // All three Studio enquiries use the existing Sales provider; the server fallback also targets Sales.
   const web3Key = (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
   if (web3Key) {
     // Web3Forms must be called from the browser (server-side calls are blocked on the free plan).

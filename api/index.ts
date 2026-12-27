@@ -943,7 +943,7 @@ async function deliverLead(subject: string, text: string, replyTo?: string, reci
     await transport.sendMail({ from: `FANN Website <${process.env.SMTP_USER}>`, to: recipient, replyTo, subject, text });
     return;
   }
-  if (recipient !== LEAD_TO) throw new Error('Business form delivery requires the configured SMTP route; not sent to another inbox.');
+  if (recipient !== LEAD_TO) throw new Error('This form requires the configured SMTP route; not sent to another inbox.');
   const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
   if (web3Key) {
     const r = await fetch('https://api.web3forms.com/submit', {
@@ -1187,7 +1187,7 @@ async function handleLead(req: VercelRequest, res: VercelResponse, defaultType: 
 
   const formType = clean(b.formType || b.type || defaultType, 80);
   const formLabel = leadDisplayLabel(formType);
-  const recipient = ['Event Studio concept request', 'Interior Studio design request'].includes(formType) ? 'business@fann.ae' : LEAD_TO;
+  const recipient = ['Exhibition Studio design request', 'Event Studio concept request', 'Interior Studio design request'].includes(formType) ? 'sales@fann.ae' : LEAD_TO;
   const name = clean(b.name || [b.firstName, b.lastName].filter(Boolean).join(' '), 120);
   const email = clean(b.email, 160);
   const phone = clean(b.phone, 40);
