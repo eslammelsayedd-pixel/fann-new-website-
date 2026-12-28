@@ -4112,20 +4112,30 @@
   },
   "/gulf-print-pack-exhibition-stand-design-dubai": {
     "title": "Gulf Print & Pack Stand Design Dubai | Machinery Demos | FANN",
-    "description": "Plan a Gulf Print & Pack 2027 stand for live print and packaging machinery. Confirm your DWTC allocation, power and rigging needs, then request a scoped FANN proposal.",
+    "description": "Gulf Print & Pack 2027 stand fabrication at DWTC: check transferred stand approval, machinery access and remaining scope, then request a FANN proposal.",
     "heading": "Gulf Print & Pack exhibition stand design in Dubai",
     "city": "Dubai",
     "breadcrumb": "Gulf Print & Pack stand design",
     "subheading": "Plan the live machinery demonstration, visitor route and service brief before the stand goes into production.",
     "intro": "A print and packaging stand lives or fails on the running machine, not the render. FANN can develop an exhibition stand design and build proposal around your Gulf Print & Pack allocation, live equipment demonstrations, sample displays and meeting needs. Our Dubai office coordinates the brief and our workshop supports the agreed fabrication. We are an independent contractor, not the Gulf Print & Pack organiser or an appointed official contractor.",
-    "hero": "/images/stands/5-apollo-tyres-automechanika.webp",
-    "heroAlt": "Completed Apollo Tyres exhibition stand at Automechanika Dubai",
-    "heroCaption": "Completed FANN stand: Apollo Tyres, Automechanika Dubai. An equipment-display reference, not a Gulf Print & Pack project.",
+    "hero": "/images/10-gulfood-manufacturing-2026-10-sipa.webp",
+    "heroAlt": "SIPA packaging industry stand under construction at Gulfood Manufacturing 2026, DWTC Dubai",
+    "heroCaption": "SIPA, Gulfood Manufacturing 2026, DWTC Dubai: actual FANN archive photograph during build-up, not a Gulf Print & Pack appointment or completed handover.",
     "action": "Share your Gulf Print & Pack stand brief",
     "sections": [
       {
         "heading": "Gulf Print & Pack 2027: confirm the dates and your allocation",
-        "text": "The organiser lists the 15th edition for 12-14 January 2027 at Dubai World Trade Centre, checked on the official event site on 19 October 2026. Send the hall and stand number, dimensions and open sides from your exhibitor documents. Public show dates are not build-up, submission or dismantling deadlines; those come from your exhibitor manual."
+        "text": "The organiser lists the 15th edition for 12–14 January 2027 at Dubai World Trade Centre. The dates and rescheduling rules were rechecked on 28 December 2026. Send the hall and stand number, dimensions and open sides from your current booking. Show dates are not build-up, submission or dismantling deadlines; use the latest exhibitor documents."
+      },
+      {
+        "heading": "Already have a Permission to Build? Check the rescheduled dates",
+        "text": "The [organiser's exhibitor FAQ](https://www.gulfprintpack.com/faqs) says a previously issued DWTC Permission to Build carries over to the new dates if the approved design has not changed. It also advises exhibitors to check third-party contractor orders directly and coordinate machinery freight with their logistics provider. This is not approval for a changed layout, a new stand or a new contractor. If your design, machine position, service requirements or installer has changed, obtain written confirmation from the organiser and venue before committing work.\n\nIf your approved stand has an unresolved fabrication, graphics, counter or display package, share the approved drawing revision and identify the exact work still required. FANN can review that defined UAE scope and installation timing without assuming your existing appointment is open. For an entirely new design, confirm the actual approval route first.",
+        "items": [
+          "Current Permission to Build and drawing revision, with changes marked.",
+          "Current venue/service-order confirmations and nominated contractor responsibilities.",
+          "Machinery arrival date, weights and written freight/access schedule; confirm who handles any lifting, connection or live demonstration.",
+          "Remaining scope, budget and handover date."
+        ]
       },
       {
         "heading": "Start with the running machine",
@@ -4147,19 +4157,30 @@
     ],
     "proof": [
       {
-        "path": "/portfolio/apollo-tyres-automechanika",
-        "image": "/images/stands/5-apollo-tyres-automechanika.webp",
-        "name": "Apollo Tyres - Automechanika",
-        "location": "Dubai",
-        "text": "The photograph shows Apollo Tyres identity and tyre product displays from a past Automechanika Dubai edition. It does not establish a completed visitor-ready display, a 2026 appointment or a measured visitor result."
+        "path": "/portfolio/ishida-gulfood-manufacturing-2026",
+        "image": "/images/3-gulfood-manufacturing-2026-03-ishida.webp",
+        "name": "Ishida – Gulfood Manufacturing 2026",
+        "location": "Dubai World Trade Centre",
+        "text": "Visible machinery, branded tower and screen during build-up. Use the reference when discussing equipment placement, access and branding; the machinery weights or operating condition are not established by the photograph."
+      },
+      {
+        "path": "/portfolio/sipa-gulfood-manufacturing-2026",
+        "image": "/images/10-gulfood-manufacturing-2026-10-sipa.webp",
+        "name": "SIPA – Gulfood Manufacturing 2026",
+        "location": "Dubai World Trade Centre",
+        "text": "The archive photo shows branded overhead panels, display/reception positions and wrapped fixtures with installation still underway. Useful for discussing the production scope and handover sequencing, not evidence of approval or operating equipment."
       }
     ],
-    "proofHeading": "A completed equipment stand to inform your brief",
-    "proofNote": "Real FANN project photographs. Use them to discuss display, branding and enquiry space; display loads and material grades are not documented.",
+    "proofHeading": "Real packaging-sector stand references at DWTC",
+    "proofNote": "Two FANN archive build-up photographs from Gulfood Manufacturing 2026 at DWTC. They show relevant stand fabrication and display arrangements, not Gulf Print & Pack work, approved loads, operation of machinery or completed handover.",
     "faqs": [
       {
         "question": "When and where is Gulf Print & Pack 2027?",
         "answer": "The organiser lists 12-14 January 2027 at Dubai World Trade Centre. Confirm your actual hall, stand allocation and current exhibitor manual separately. Show dates are not build-up or dismantling windows."
+      },
+      {
+        "question": "Can I use my existing Permission to Build for the postponed Gulf Print & Pack show?",
+        "answer": "The organiser says existing DWTC Permission to Build carries over if the approved design remains unchanged. For changes or a replacement contractor, obtain written confirmation through the relevant venue and organiser route. Confirm orders, freight and actual build-up dates separately."
       },
       {
         "question": "What should I send for a Gulf Print & Pack stand proposal?",
@@ -4192,14 +4213,22 @@
       {
         "url": "https://www.gulfprintpack.com/",
         "label": "Gulf Print & Pack official event site",
-        "note": "Checked 19 October 2026: 15th edition, 12-14 January 2027, Dubai World Trade Centre. Obtain the current exhibitor manual through your booked exhibitor route for operational requirements."
+        "note": "Checked 28 December 2026: 15th edition, 12–14 January 2027, Dubai World Trade Centre. Obtain current exhibitor documents for operational requirements."
       },
       {
         "url": "https://www.dwtc.com/en/events",
         "label": "Dubai World Trade Centre events calendar",
         "note": "Venue event calendar for cross-checking show dates and halls."
+      },
+      {
+        "url": "https://www.gulfprintpack.com/faqs",
+        "label": "Gulf Print & Pack organiser FAQs – rescheduling and Permission to Build",
+        "note": "Unchanged approved designs only; third-party contractor orders and freight must be checked individually. Written confirmation needed for changes."
       }
-    ]
+    ],
+    "proofLinkLabel": "View project reference",
+    "proposalHeading": "Get a scoped stand or remaining-work proposal",
+    "proposalText": "Send your current allocation, drawings and remaining scope, including equipment and service requirements, the agreed approvals and actual installation deadline. We will assess feasibility against the remaining time before committing a build. If the work is already fully assigned, keep your existing arrangements."
   },
   "/idex-exhibition-stand-design-abu-dhabi": {
     "title": "IDEX Exhibition Stand Design Abu Dhabi | Defence Shows | FANN",
