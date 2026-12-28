@@ -5698,12 +5698,12 @@
   },
   "/wfes-future-energy-summit-stand-design-abu-dhabi": {
     "title": "WFES 2027 Stand Builder in Abu Dhabi | FANN",
-    "description": "Exhibiting at WFES 2027 (12-14 January, ADNEC Abu Dhabi)? FANN builds clean-energy stands in the UAE. 3 free stand designs within 24 hours.",
+    "description": "WFES 2027, ADNEC Abu Dhabi, 12–14 January. Check expired stand submission deadlines and send your approved drawings or shell-scheme brief to FANN.",
     "heading": "WFES 2027 stand design in Abu Dhabi",
     "city": "Abu Dhabi",
     "breadcrumb": "WFES 2027 stand design Abu Dhabi",
     "subheading": "Stands for solar, storage, hydrogen, water and clean-tech exhibitors, built by one UAE team.",
-    "intro": "Exhibiting at the World Future Energy Summit 2027, 12-14 January at ADNEC Centre Abu Dhabi? FANN designs and builds stands for solar, storage, hydrogen, water and clean-tech exhibitors from its own UAE workshop. Send your stand size and open sides for 3 free stand designs within 24 hours. Contact: sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WFES organiser or an appointed official contractor.",
+    "intro": "Need stand-build support for the World Future Energy Summit, 12–14 January 2027 at ADNEC Centre Abu Dhabi? The official space-only design submission deadlines have passed. Send your current approval status, booked hall and plot, approved drawings or shell-scheme package, and the work you still need. FANN can review feasible UAE fabrication, graphics and installation options, subject to remaining access, organiser permission and workshop capacity. For an eligible design brief, the existing offer is 3 free stand designs within 24 hours. Contact sales@fann.ae or +971 50 566 7502 (WhatsApp). FANN is an independent contractor, not the WFES organiser or an appointed official contractor.",
     "hero": "/images/stands/1-trevos-light-middle-east.webp",
     "heroAlt": "Completed TREVOS exhibition stand built by FANN at Light Middle East",
     "heroCaption": "Completed FANN stand: TREVOS at Light Middle East, Dubai. A UAE show reference, not a WFES project.",
@@ -5711,15 +5711,19 @@
     "sections": [
       {
         "heading": "WFES 2027 at a glance",
-        "text": "The World Future Energy Summit runs 12-14 January 2027 at ADNEC Centre Abu Dhabi, organised by RX and hosted by Masdar inside Abu Dhabi Sustainability Week. Confirm your hall, allocation, rigging and height rules in the current exhibitor manual - show dates are not build-up or dismantling windows."
+        "text": "WFES runs 12–14 January 2027 at ADNEC Centre Abu Dhabi, Halls 1–9, as part of Abu Dhabi Sustainability Week (10–14 January). The organiser’s manual schedules space-only build-up from 9–11 January, 08:00–20:00, with all construction and exhibit setup complete by 20:00 on 11 January. Shell-scheme access is listed from 12:00 on 11 January. Confirm your own access and current instructions."
+      },
+      {
+        "heading": "Already booked? Check approval and access before committing",
+        "text": "The official manual specifies 13 November 2026 for Form 7A and complex-structure Form 7B, and 19 November 2026 as the final space-only plan deadline. The manual also lists 30 November for badge registrations; late badge approval is not guaranteed. These dates have passed. For an already approved custom stand, send the current Permission to Build, drawings and contractor/access status. Do not assume a new design or contractor change can be accepted. Ask WFES Operations to confirm any remaining permission in writing before production."
       },
       {
         "heading": "What FANN builds for WFES exhibitors",
-        "text": "Heavy equipment plinths and power planning for working kit, live demo zones, lead-capture counters and bilingual English/Arabic graphics. For the fast January turnaround, modular and shell-scheme upgrade routes sit alongside fully custom builds. Design, fabrication in our own workshop, installation at ADNEC and dismantling are handled by one team."
+        "text": "Depending on your booked and approved scope, FANN can review modular or prefabricated components, graphics and permissible shell-scheme dressing as well as fabrication from already accepted custom drawings. The organiser’s shell package is constructed by its appointed contractor; display and fitting changes must remain within the package rules. Share equipment weights, power needs, planned demonstration and current approval status. Structures over 4 metres and certain other complex features require separate structural submissions; do not assume approval."
       },
       {
         "heading": "How it works",
-        "text": "Send your stand number and size, open sides, floor plan and demonstration needs, including equipment weights and power requirements. You receive 3 free stand designs within 24 hours. Pick a direction and FANN prepares technical drawings for organiser and venue approval, fabricates, installs and hands over before doors open."
+        "text": "Send your hall, stand number, size, open sides, allocation, approved plans or package, graphics and equipment schedule. FANN can review the remaining scope and provide concepts where feasible, followed by an itemised proposal. Build, installation and dismantling are subject to confirmed organiser/venue approvals, access, programme and agreed scope. No late permission or delivery date is guaranteed."
       }
     ],
     "faqs": [
@@ -5729,7 +5733,15 @@
       },
       {
         "question": "When and where is WFES 2027?",
-        "answer": "12-14 January 2027 at ADNEC Centre Abu Dhabi. Confirm halls, hours and build-up windows in your exhibitor manual."
+        "answer": "12–14 January 2027, Halls 1–9 at ADNEC Centre Abu Dhabi. The official schedule lists space-only access 9–11 January and a final setup cutoff of 20:00 on 11 January. Check your booking and current instructions."
+      },
+      {
+        "question": "Can I submit a new WFES custom stand design now?",
+        "answer": "The organiser’s published 13 November Form 7A/7B and 19 November final space-only plan deadlines are already past. Ask WFES Operations whether your specific approval or contractor change can still be accepted. FANN can review already approved drawings or permitted shell-scheme dressing; we cannot guarantee late approval."
+      },
+      {
+        "question": "What if I have a shell-scheme booth?",
+        "answer": "The organiser’s manual lists shell access from noon on 11 January and requires fittings and displays to stay within the wooden structure, no higher than 2.4 metres. Confirm the rules for your actual package and any additional fitting approval before ordering graphics or displays."
       },
       {
         "question": "Can FANN support live equipment demonstrations?",
@@ -5768,6 +5780,26 @@
         "url": "https://www.worldfutureenergysummit.com",
         "label": "World Future Energy Summit official event site",
         "note": "Organiser site for the current exhibitor information; obtain the exhibitor manual through your booked exhibitor route."
+      },
+      {
+        "url": "https://abudhabisustainabilityweek.com/en/adsw/adsw-2027/adsw-events/world-future-energy-summit",
+        "label": "ADSW official WFES programme",
+        "note": "Checked 28 December 2026: 12–14 January, ADNEC Halls 1–9."
+      },
+      {
+        "url": "https://www.worldfutureenergysummit.com/en-gb/exhibitor-manual/event-info.html",
+        "label": "WFES official 2027 exhibitor schedule and badge deadlines",
+        "note": "Checked 28 December 2026: space-only and shell access, setup cutoff, Form 7A/7B and badge deadlines; confirm latest show instructions."
+      },
+      {
+        "url": "https://www.worldfutureenergysummit.com/en-gb/exhibitor-manual/your-stand.html",
+        "label": "WFES official shell-scheme and space-only requirements",
+        "note": "Checked 28 December 2026: shell package rules and advance documentation; Permission to Build required for space-only."
+      },
+      {
+        "url": "https://www.worldfutureenergysummit.com/en-gb/exhibitor-manual/your-stand/Stand_Build_Regulations.html",
+        "label": "WFES official stand-build regulations",
+        "note": "Checked 28 December 2026: final space-only plan deadline 19 November 2026, complex structure review. No prices reproduced."
       }
     ]
   },
