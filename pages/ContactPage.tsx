@@ -25,6 +25,7 @@ const revealContactCard = {
 
 const projectBriefs = {
   'Exhibition stand': 'Include the exhibition name, city or venue, dates, stand size and hall or stand number if assigned.',
+  'Agency stand fabrication': 'Share the show, venue, opening date, stand dimensions and open sides, drawing revision or BOQ, finishes, local build scope and quote deadline. Do not include confidential files before sharing terms are agreed.',
   'Event production': 'Include the event date, venue or city, expected audience and the structures or setup you need.',
   'Commercial fit-out': 'Include the location, type and approximate size of the space, the work needed and your target handover date.',
 } as const;
@@ -32,17 +33,19 @@ const projectBriefs = {
 const fitOutBriefFragment = '#commercial-fit-out-brief';
 const generalBriefFragment = '#project-brief';
 const eventBriefFragment = '#event-production-brief';
+const agencyBriefFragment = '#agency-fabrication-brief';
 
 const ContactPage: React.FC = () => {
   const { hash } = useLocation();
   const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>(() =>
-    hash === fitOutBriefFragment ? 'Commercial fit-out' : hash === eventBriefFragment ? 'Event production' : ''
+    hash === fitOutBriefFragment ? 'Commercial fit-out' : hash === eventBriefFragment ? 'Event production' : hash === agencyBriefFragment ? 'Agency stand fabrication' : ''
   );
 
   useEffect(() => {
-    if (hash === fitOutBriefFragment || hash === generalBriefFragment || hash === eventBriefFragment) {
+    if (hash === fitOutBriefFragment || hash === generalBriefFragment || hash === eventBriefFragment || hash === agencyBriefFragment) {
       if (hash === fitOutBriefFragment) setProjectType('Commercial fit-out');
       if (hash === eventBriefFragment) setProjectType('Event production');
+      if (hash === agencyBriefFragment) setProjectType('Agency stand fabrication');
       const heading = document.getElementById('commercial-fit-out-brief');
       heading?.focus({ preventScroll: true });
       heading?.scrollIntoView({ block: 'start' });
@@ -162,6 +165,7 @@ const ContactPage: React.FC = () => {
                     <>
                         <span id="project-brief" className="block scroll-mt-28" aria-hidden="true" />
                         <span id="event-production-brief" className="block scroll-mt-28" aria-hidden="true" />
+                        <span id="agency-fabrication-brief" className="block scroll-mt-28" aria-hidden="true" />
                         <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-8 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
                         <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-5 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
