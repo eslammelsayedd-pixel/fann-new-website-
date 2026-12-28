@@ -297,7 +297,12 @@
       },
       {
         "heading": "The Elevator Show Dubai 2027: planning an independent stand",
-        "text": "The Elevator Show Dubai runs 23–25 March 2027 in Trade Centre Arena at Dubai World Trade Centre, according to the [organiser's exhibitor information](https://www.elevatorshowdubai.com/en/exhibitors/exhibitor-documents/). The [2027 stand application](https://www.elevatorshowdubai.com/fileadmin/user_upload/elevator-world-show-dubai/2027/pdf/aussteller/27TES_Application.pdf#page=1) gives exhibitors a choice of using their own stand construction or booking a complete booth. It lists a 12 m² minimum booking size and requires stands 3 m or taller to be applied for through the Order Portal. Confirm your own allocation and contractor-approval requirements; the stated height threshold is not a permitted maximum.\n\nFor elevator and escalator exhibits, identify each sample, machine or demonstration unit by dimensions, weight, mounting and utilities before fixing the layout. Allow for visitor circulation, operator access and suitable product protection. FANN can review the stand fabrication scope; engineering, heavy-item handling and service approvals depend on the confirmed venue and equipment requirements. [Send your stand brief](/exhibition-stand-quote) with the floor plan, open sides, equipment schedule and actual approval and installation windows. FANN is not an appointed official contractor for this show."
+        "text": "The Elevator Show Dubai runs 23–25 March 2027 in Trade Centre Arena at Dubai World Trade Centre, according to the [organiser's exhibitor information](https://www.elevatorshowdubai.com/en/exhibitors/exhibitor-documents/). The [2027 stand application](https://www.elevatorshowdubai.com/fileadmin/user_upload/elevator-world-show-dubai/2027/pdf/aussteller/27TES_Application.pdf#page=1) gives exhibitors a choice of using their own stand construction or booking a complete booth. It lists a 12 m² minimum booking size and requires stands 3 m or taller to be applied for through the Order Portal. Confirm your own allocation and contractor-approval requirements; the stated height threshold is not a permitted maximum.\n\nDWTC's [Trade Centre Arena technical sheet (2025, page 2)](https://media.dwtc.com/Trade-Centre-Arena-2025.pdf#page=2) lists a 14 m hall ceiling, six goods entrances and a published maximum floor load of 5,000 kg/m². These are venue reference figures, not permission for any particular stand height, concentrated load, lifting operation or rigging configuration. Confirm the actual booking, freight route, floor-loading limits and any point-load restrictions with the organiser and venue before design approval.\n\nFor elevator and escalator exhibits, identify each sample, machine or demonstration unit by dimensions, weight, mounting and utilities before fixing the layout. Allow for visitor circulation, operator access and suitable product protection. FANN can review the stand fabrication scope; engineering, heavy-item handling and service approvals depend on the confirmed venue and equipment requirements. [Send your stand brief](/exhibition-stand-quote) with the floor plan, open sides, equipment schedule and actual approval and installation windows. FANN is not an appointed official contractor for this show.",
+        "items": [
+          "Equipment schedule: operating and shipping dimensions and weight, base footprint, support points and manufacturer handling information.",
+          "Delivery: unloading responsibility, freight-door clearance, move-in appointment, equipment contractor and return logistics.",
+          "Power and demonstrations: voltage, phases, power demand, safe demonstration plan and responsibility for any protective barriers or specialist connections. Confirm each with the current show manual."
+        ]
       },
       {
         "heading": "Start from the allocation and the exhibitor manual",
@@ -350,8 +355,8 @@
       }
     ],
     "proofHeading": "Real FANN projects to inform your DWTC brief",
-    "proofNote": "Documented completed projects from the FANN archive. TREVOS and Geven were built for shows at Dubai World Trade Centre.",
-    "proofLinkLabel": "View completed project",
+    "proofNote": "FANN project photographs from Dubai World Trade Centre, including industrial and manufacturing exhibitors. The 2026 Kanoo Machinery and Heat and Control images show build-up conditions, not certified loading capacity or visitor-ready handover.",
+    "proofLinkLabel": "View project archive",
     "proof": [
       {
         "path": "/portfolio/trevos-light-middle-east",
@@ -368,11 +373,18 @@
         "text": "Engineering-sector stand at DWTC with real equipment displays and enclosed meeting rooms."
       },
       {
-        "path": "/portfolio/national-expression-adek-abu-dhabi",
-        "image": "/images/projects/national-expression-adek/01.webp",
-        "name": "National Expression - ADEK",
-        "location": "Abu Dhabi",
-        "text": "A national celebration project delivered by FANN in Abu Dhabi - the same design-and-build process applies at DWTC."
+        "path": "/portfolio/kanoo-machinery-gulfood-manufacturing-2026",
+        "image": "/images/7-gulfood-manufacturing-2026-07-kanoo-machinery.webp",
+        "name": "Kanoo Machinery – Gulfood Manufacturing 2026",
+        "location": "Dubai World Trade Centre",
+        "text": "The build-up photograph shows branded counters and several yellow material-handling machines within the exhibition area. It is useful for discussing equipment placement and aisles, not evidence of machine weight, transport method or floor approval."
+      },
+      {
+        "path": "/portfolio/heat-and-control-gulfood-manufacturing-2026",
+        "image": "/images/1-gulfood-manufacturing-2026-01-heat-and-control-front.webp",
+        "name": "Heat and Control – Gulfood Manufacturing 2026",
+        "location": "Dubai World Trade Centre",
+        "text": "A build-up photograph shows a tall branded frame with timber-look detailing, a screen and reception area, with installers and access equipment still on site. It illustrates industrial-brand presentation and build sequencing, not structural approval or completed handover."
       }
     ],
     "proposalHeading": "Turn your DWTC allocation into a scoped proposal",
@@ -468,6 +480,11 @@
         "url": "https://www.elevatorshowdubai.com/fileadmin/user_upload/elevator-world-show-dubai/2027/pdf/aussteller/27TES_Application.pdf#page=1",
         "label": "The Elevator Show Dubai 2027 stand application",
         "note": "Version dated 15 June 2026; own-construction option, minimum booking area and Order Portal application requirement for stands 3 m or taller. Confirm latest details with organiser."
+      },
+      {
+        "url": "https://media.dwtc.com/Trade-Centre-Arena-2025.pdf#page=2",
+        "label": "DWTC Trade Centre Arena technical sheet (2025)",
+        "note": "Checked 28 December 2026: technical venue reference including ceiling, goods entrances and published maximum floor load; verify actual stand and point-load permissions with the current show manual."
       },
       {
         "url": "https://www.dwtc.com/en/events/big-5-global-2026/",
