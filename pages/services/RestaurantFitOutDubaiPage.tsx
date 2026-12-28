@@ -45,7 +45,7 @@ const schema = {
       serviceType: 'Restaurant Fit-Out',
       name: 'Restaurant Fit-Out Contractor Dubai',
       description: 'Restaurant and cafe fit-out across Dubai and Abu Dhabi: banquette seating, bar counters, custom joinery, ceilings, flooring, MEP coordination and finishes, with an in-house joinery workshop.',
-      provider: { '@type': 'Organization', name: 'FANN', url: 'https://fann.ae', telephone: '+971505667502', email: 'sales@fann.ae' },
+      provider: { '@type': 'Organization', name: 'FANN', url: 'https://fann.ae', telephone: '+971505667502', email: 'business@fann.ae' },
       areaServed: [{ '@type': 'City', name: 'Dubai' }, { '@type': 'City', name: 'Abu Dhabi' }],
     },
     {
@@ -71,7 +71,7 @@ const RestaurantFitOutDubaiPage: React.FC = () => (
       heroAltText="Joinery being cut in the FANN workshop"
       pageTitle={pageTitle}
       pageDescription={restaurantScope.intro}
-      heroAction={{label: 'Discuss your restaurant scope', path: '/contact'}}
+      heroAction={{label: 'Send a written restaurant brief', path: '/contact#commercial-fit-out-brief'}}
       breadcrumbs={breadcrumbs}
     >
       {restaurantScope.sections.map(section => <section key={section.heading}><h2>{section.heading}</h2><p>{section.text}</p></section>)}
@@ -109,14 +109,14 @@ const RestaurantFitOutDubaiPage: React.FC = () => (
 
       <div className="not-prose my-10 p-8 border border-fann-gold/40 rounded-lg text-center">
         <p className="text-xl text-white font-serif mb-4">Opening a restaurant or refreshing an existing one? Tell us about it.</p>
-        <p className="text-gray-300 mb-4">Email drawings or your bill of quantities if you have them. The contact form is for written briefs and does not accept attachments.</p>
-        <p className="text-gray-300 mb-6"><a href="mailto:sales@fann.ae" className="text-fann-gold">sales@fann.ae</a> &middot; <a href="tel:+971505667502" className="text-fann-gold">+971 50 566 7502</a></p>
-        <Link to="/contact" className="bg-fann-gold !text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Send a written restaurant brief</Link>
+        <p className="text-gray-300 mb-4">Send your unit location, approximate area, opening date and whether it is a shell or an operating restaurant. Email your floor plan, kitchen equipment schedule or BOQ if available. The contact form is for written briefs and does not accept attachments.</p>
+        <p className="text-gray-300 mb-6"><a href="mailto:business@fann.ae?subject=Restaurant%20or%20cafe%20fit-out%20brief" className="text-fann-gold">business@fann.ae</a> &middot; <a href="tel:+971505667502" className="text-fann-gold">+971 50 566 7502</a></p>
+        <Link to="/contact#commercial-fit-out-brief" className="bg-fann-gold !text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Send a written restaurant brief</Link>
       </div>
 
       <FaqAccordion faqs={faqs} />
 
-      <p className="mt-8">We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> for offices, clinics and retail across Dubai and Abu Dhabi. <Link to="/contact">Tell us about your space</Link>.</p>
+      <p className="mt-8">We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> for offices, clinics and retail across Dubai and Abu Dhabi. <Link to="/contact#commercial-fit-out-brief">Tell us about your space</Link>.</p>
       <ContextualBuyerLinks />
     </ServicePageLayout>
   </AnimatedPage>

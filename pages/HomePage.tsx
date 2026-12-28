@@ -315,7 +315,7 @@ const ServicesSection: React.FC = () => (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                         { title: "Interior fit-out", to: "/fit-out-dubai", detail: "Commercial interiors, project proof and a fit-out briefing checklist." },
-                        { title: "Restaurant fit-out", to: "/restaurant-fit-out-dubai", detail: "Restaurant and hospitality interiors with documented Dubai project references." },
+                        { title: "Restaurant fit-out", to: "/restaurant-fit-out-dubai", detail: "Restaurant and hospitality fit-out scope, kitchen interfaces and opening plans." },
                         { title: "Clinic fit-out", to: "/clinic-fit-out-dubai", detail: "Healthcare interiors, reception spaces and clinic project references." },
                         { title: "Villa renovation", to: "/villa-renovation-dubai", detail: "Residential renovation scope, project references and handover planning." },
                     ].map(service => (
