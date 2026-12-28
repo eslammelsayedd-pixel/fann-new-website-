@@ -296,6 +296,10 @@
         "text": "Checked 20 December 2026. The MRO Middle East and Aircraft Interiors Middle East (AIME) organiser brought forward the stand-plan deadline for space-only stands at Dubai World Trade Centre to 18 December 2026. The [official exhibitor resource centre](https://mromiddleeast.aviationweek.com/exhibition/exhibitor-resource-center/) separately says plans submitted after 8 January 2027 incur an additional charge. That is a fee threshold, not a new deadline or permission to submit late.\n\nAsk the organiser or its stand-plan reviewer, BLG, whether it can still accept your submission and which review steps and charges apply. Have your stand plans, contractor details and insurance documents ready. Do not start building without the required DWTC Permission to Build.\n\nIf the organiser confirms a route for your stand, [send FANN your stand brief](/exhibition-stand-quote) with your hall and stand number, dimensions, open sides, drawings if available, and the timing the organiser gave you. FANN can assess the build scope separately; we do not confirm submission acceptance or stand approval."
       },
       {
+        "heading": "The Elevator Show Dubai 2027: planning an independent stand",
+        "text": "The Elevator Show Dubai runs 23–25 March 2027 in Trade Centre Arena at Dubai World Trade Centre, according to the [organiser's exhibitor information](https://www.elevatorshowdubai.com/en/exhibitors/exhibitor-documents/). The [2027 stand application](https://www.elevatorshowdubai.com/fileadmin/user_upload/elevator-world-show-dubai/2027/pdf/aussteller/27TES_Application.pdf#page=1) gives exhibitors a choice of using their own stand construction or booking a complete booth. It lists a 12 m² minimum booking size and requires stands 3 m or taller to be applied for through the Order Portal. Confirm your own allocation and contractor-approval requirements; the stated height threshold is not a permitted maximum.\n\nFor elevator and escalator exhibits, identify each sample, machine or demonstration unit by dimensions, weight, mounting and utilities before fixing the layout. Allow for visitor circulation, operator access and suitable product protection. FANN can review the stand fabrication scope; engineering, heavy-item handling and service approvals depend on the confirmed venue and equipment requirements. [Send your stand brief](/exhibition-stand-quote) with the floor plan, open sides, equipment schedule and actual approval and installation windows. FANN is not an appointed official contractor for this show."
+      },
+      {
         "heading": "Start from the allocation and the exhibitor manual",
         "text": "Every stand at Dubai World Trade Centre is governed by the show's exhibitor manual: build-up and dismantling windows, submission deadlines for drawings, height limits and service order cut-offs. Send us the hall and stand number, dimensions, open sides and the current manual. Public show dates are not build-up, submission or dismantling deadlines; those come from your manual.",
         "items": [
@@ -319,7 +323,7 @@
       }
     ],
     "eventsHeading": "Selected upcoming dates at Dubai World Trade Centre",
-    "eventsNote": "Selected public event dates checked on 12 December 2026. This is not a complete DWTC calendar. Show dates are not drawing, service-order, build-up or dismantling deadlines; use your booking and current exhibitor manual for those.",
+    "eventsNote": "Selected public dates; each event is checked against the organiser or venue sources listed below (January entries checked 12 December 2026, Elevator Show checked 28 December 2026). This is not a complete DWTC calendar. Show dates are not drawing, service-order, build-up or dismantling deadlines; use your booking and current exhibitor manual for those.",
     "eventsList": [
       {
         "dates": "12-14 Jan 2027",
@@ -338,6 +342,11 @@
         "name": "World Health Expo Dubai (WHX)",
         "path": "/arab-health-exhibition-stand-design-dubai",
         "note": "Uses both DWTC and DEC, Expo City. Confirm your booked venue and hall before planning the stand."
+      },
+      {
+        "dates": "23-25 Mar 2027",
+        "name": "The Elevator Show Dubai",
+        "note": "Trade Centre Arena, Dubai World Trade Centre. Stand application provides an own-construction option; qualifying stands require Order Portal application."
       }
     ],
     "proofHeading": "Real FANN projects to inform your DWTC brief",
@@ -376,6 +385,10 @@
       {
         "question": "What should I send for a DWTC stand proposal?",
         "answer": "Send the show name, hall and stand number, dimensions, open sides, planned products and activities, brand assets and required dates. Include the current exhibitor manual and any floor plan or drawings already available."
+      },
+      {
+        "question": "Can an exhibitor appoint its own stand builder at The Elevator Show Dubai 2027?",
+        "answer": "The organiser’s 2027 stand application offers an own-construction option and separate complete-booth packages. Confirm the allocation and appointment route with the organiser before production. Stands with an overall height of 3 m or more require an application through the Order Portal; use the current exhibitor documentation for all approvals."
       },
       {
         "question": "Can you build a double-deck stand at DWTC?",
@@ -445,6 +458,16 @@
         "url": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/",
         "label": "WHX Dubai official venue and dates FAQ",
         "note": "Organiser confirms 25-28 January 2027, across DWTC and DEC, Expo City."
+      },
+      {
+        "url": "https://www.elevatorshowdubai.com/en/exhibitors/exhibitor-documents/",
+        "label": "The Elevator Show Dubai official exhibitor information",
+        "note": "Checked 28 December 2026: dates 23–25 March 2027 and Trade Centre Arena, DWTC."
+      },
+      {
+        "url": "https://www.elevatorshowdubai.com/fileadmin/user_upload/elevator-world-show-dubai/2027/pdf/aussteller/27TES_Application.pdf#page=1",
+        "label": "The Elevator Show Dubai 2027 stand application",
+        "note": "Version dated 15 June 2026; own-construction option, minimum booking area and Order Portal application requirement for stands 3 m or taller. Confirm latest details with organiser."
       },
       {
         "url": "https://www.dwtc.com/en/events/big-5-global-2026/",
