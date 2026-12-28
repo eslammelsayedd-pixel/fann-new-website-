@@ -86,7 +86,7 @@ const FabricationPage: React.FC = () => {
         </ul>
         <p>For a multi-exhibitor brief, read our <Link to="/country-pavilion-exhibition-stand-builder-uae">country pavilion scope guide</Link> and <Link to="/adnec-exhibition-stand-design-abu-dhabi">ADNEC venue planning guide</Link>.</p>
         <p>These show actual completed or build-up work; they do not imply organiser endorsement or prove a particular agency relationship. <Link to="/our-workshop">See FANN’s production workshop.</Link></p>
-        <p><a href={fabricationBriefHref}>{fabricationBriefLabel}</a> to open a draft with the details needed for a quote. If no email app opens, copy <strong>{fabricationSalesEmail}</strong> into your webmail. Leave out confidential files until sharing terms are agreed.</p>
+        <p><a href={fabricationBriefHref}>{fabricationBriefLabel}</a> to open a draft with the details needed for a quote. Prefer not to use an email app? <Link to="/contact#agency-fabrication-brief">Send a written fabrication brief online</Link> and FANN Sales can review it. The form does not accept attachments. For drawings, use <strong>{fabricationSalesEmail}</strong> after sharing terms are agreed.</p>
         <h2>One fabrication brief, three locations</h2>
         <p>The office, workshop and exhibition hall have different jobs. Use this production-release checklist to connect them without assuming that a finished stand photograph establishes the scope or technical requirements of your new build.</p>
         <div className="not-prose grid gap-4 my-8 sm:grid-cols-2">
@@ -113,6 +113,7 @@ const FabricationPage: React.FC = () => {
         <p>Confirm graphics, transport, installation, venue submissions and any dismantling separately. Organiser charges, power, rigging, furniture, AV, storage and changes after design approval should be named as included, excluded or supplied by others. A fabrication quote is not a guarantee of venue approval or a fixed completion date before the dependencies are checked.</p>
         <div className="my-8 text-center">
           <a href={fabricationBriefHref} className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-fann-gold px-7 py-3 font-bold text-black">{fabricationBriefLabel}</a>
+          <Link to="/contact#agency-fabrication-brief" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-fann-gold px-7 py-3 font-bold text-fann-gold ml-0 mt-3 sm:ml-3 sm:mt-0">Send a written fabrication brief online</Link>
         </div>
 
         <FaqAccordion faqs={faqs} />
