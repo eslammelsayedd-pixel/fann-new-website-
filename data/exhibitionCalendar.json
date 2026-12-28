@@ -157,6 +157,20 @@
       "source": "https://www.worldfutureenergysummit.com/en-gb/help.html"
     },
     {
+      "name": "Entertainment & Leisure MENA (formerly DEAL Dubai)",
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-20",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Entertainment, attractions & venue technology",
+      "source": "https://www.enlmena.com/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/entertainment-leisure-mena-exhibition-stand-design-dubai",
+        "label": "Plan your Entertainment & Leisure MENA stand"
+      }
+    },
+    {
       "name": "AEEDC Dubai",
       "startDate": "2027-01-19",
       "endDate": "2027-01-21",
@@ -257,6 +271,20 @@
       "source": "https://www.gulfood.com/"
     },
     {
+      "name": "Paper & Tissue Show (co-located with Hygiene & Nonwoven and Packaging & Recycle)",
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-18",
+      "venue": "ADNEC Centre Abu Dhabi, Halls 2–4 (confirm your allocation)",
+      "country": "UAE",
+      "industry": "Paper, tissue, packaging & recycling",
+      "source": "https://paperoneshow.net/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "Plan your ADNEC stand and confirm the organiser’s contractor requirements"
+      }
+    },
+    {
       "name": "The Elevator Show Dubai 2027",
       "startDate": "2027-03-23",
       "endDate": "2027-03-25",
@@ -307,6 +335,34 @@
         "source": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-form"
       },
       "source": "https://iaapa.org/expos-and-events/expo-middle-east/key-show-information"
+    },
+    {
+      "name": "Arabian Travel Market",
+      "startDate": "2027-05-03",
+      "endDate": "2027-05-06",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Travel, hospitality & destination pavilions",
+      "source": "https://www.wtm.com/atm/en-gb/visit/venue-and-travel.html",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/arabian-travel-market-exhibition-stand-design-dubai",
+        "label": "Plan your Arabian Travel Market stand or pavilion"
+      }
+    },
+    {
+      "name": "Airport Show & Global Airport Leaders Forum",
+      "startDate": "2027-05-11",
+      "endDate": "2027-05-13",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Aviation infrastructure & airport technology",
+      "source": "https://www.dwtc.com/en/events/airport-show-global-airport-leaders-forum-2027/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/airport-show-dubai-exhibition-stand-design",
+        "label": "Plan your Airport Show exhibition stand"
+      }
     }
   ],
   "guides": [
