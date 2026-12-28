@@ -516,9 +516,9 @@
     "breadcrumb": "DEC Expo City stand design",
     "subheading": "From your confirmed allocation to an approved, installed stand - one scoped contract.",
     "intro": "FANN designs and builds custom exhibition stands for exhibitors at Dubai Exhibition Centre, Expo City Dubai. The brief starts from your confirmed allocation and exhibitor manual, moves through 3D design visuals, and continues into fabrication at our workshop, delivery, installation and dismantling. We are an independent Dubai contractor, not DEC, the show organiser or an appointed official contractor.",
-    "hero": "/images/stands/6-geven-aircraft-interiors.webp",
-    "heroAlt": "Completed exhibition stand built by FANN for a Dubai trade show exhibitor",
-    "heroCaption": "Completed FANN stand: Geven, aircraft interiors. A real project reference, not a DEC venue image.",
+    "hero": "/images/3-gitex-2026-discover-fujairah-build-up.webp",
+    "heroAlt": "Discover Fujairah stand during GITEX Global 2026 build-up at Dubai Exhibition Centre, showing curved illuminated branding and installation crew",
+    "heroCaption": "Discover Fujairah, GITEX Global 2026 at Dubai Exhibition Centre (DEC). FANN archive build-up photograph; not a claim of venue approval or completed handover.",
     "action": "Share your DEC stand brief",
     "sections": [
       {
@@ -532,11 +532,12 @@
       },
       {
         "heading": "Venue services and appointing your own contractor",
-        "text": "Utilities, rigging and venue services at DEC are ordered through the organiser's official manuals and order forms, with early-order deadlines. Exhibitors with space-only allocations commonly appoint their own stand contractor for a custom build; confirm the current rules, nomination forms and any venue approval steps for an independent contractor in your exhibitor manual. FANN works to whichever appointment route your show requires.",
+        "text": "Utilities, rigging and venue services at DEC are ordered through the organiser's official manuals and order forms, with early-order deadlines. Exhibitors with space-only allocations commonly appoint their own stand contractor for a custom build; confirm the current rules, nomination forms and any venue approval steps for an independent contractor in your exhibitor manual. FANN works to whichever appointment route your show requires. DEC's [official exhibitor services page](https://www.dubaiexhibitioncentre.com/en/exhibitor-services) identifies Contractor Plus as the registration and access portal for external stand contractors. Agree who manages contractor registration, digital crew and vehicle passes and delivery scheduling. Any access charges, venue utilities or approvals must be confirmed against the booking before committing a programme or price; portal registration is not the same as stand-design approval.",
         "items": [
           "Utilities and services: power, water, compressed air, internet and rigging via the official order forms, with early-bird deadlines.",
           "Rigging and overhead structures: only with venue approval and certified rigging points; plan loads and drawings early.",
-          "Double-deck stands: possible in principle, subject to venue approval, structural drawings and the manual's conditions."
+          "Double-deck stands: possible in principle, subject to venue approval, structural drawings and the manual's conditions.",
+          "Contractor Plus: confirm whether the contractor and vehicle pass arrangements, delivery slots and relevant payments are included in your scope or handled separately."
         ]
       },
       {
@@ -554,8 +555,8 @@
       {
         "dates": "25-28 Jan 2027",
         "name": "World Health Expo Dubai (WHX)",
-        "path": "/arab-health-exhibition-stand-design-dubai",
-        "note": "Uses both DEC and DWTC; check your booked hall."
+        "path": "/whx-dubai-health-expo-stand-design",
+        "note": "Two venues: Labs is at DWTC; check the venue and hall on your own booking."
       },
       {
         "dates": "15-19 Mar 2027",
@@ -565,9 +566,16 @@
       }
     ],
     "proofHeading": "Real FANN projects to inform your DEC brief",
-    "proofNote": "Documented completed projects from the FANN archive. The Geven stand was built for Aircraft Interiors Middle East; the same design-and-build process applies at DEC.",
-    "proofLinkLabel": "View completed project",
+    "proofNote": "The Discover Fujairah build-up is from DEC itself. Geven and TREVOS are additional Dubai exhibition references; their venue is not DEC.",
+    "proofLinkLabel": "View project reference",
     "proof": [
+      {
+        "path": "/portfolio/discover-fujairah-gitex-2026",
+        "image": "/images/3-gitex-2026-discover-fujairah-build-up.webp",
+        "name": "Discover Fujairah – GITEX Global 2026",
+        "location": "Dubai Exhibition Centre, Expo City Dubai",
+        "text": "Build-up photograph showing curved illuminated branding, media displays and installation crew at DEC. Use this reference to discuss signage, access sequencing and the installation scope; it does not establish structural or organiser approval."
+      },
       {
         "path": "/portfolio/geven-aircraft-interiors",
         "image": "/images/stands/6-geven-aircraft-interiors.webp",
@@ -581,13 +589,6 @@
         "name": "TREVOS - Light Middle East",
         "location": "Dubai",
         "text": "Custom lighting-sector stand: product displays, meeting space and storage planned around the allocation."
-      },
-      {
-        "path": "/portfolio/national-expression-adek-abu-dhabi",
-        "image": "/images/projects/national-expression-adek/01.webp",
-        "name": "National Expression - ADEK",
-        "location": "Abu Dhabi",
-        "text": "A national celebration project delivered by FANN in Abu Dhabi - the same design-and-build process applies at DEC."
       }
     ],
     "proposalHeading": "Turn your DEC allocation into a scoped proposal",
@@ -613,8 +614,12 @@
     "relatedHeading": "Continue planning your Dubai stand",
     "related": [
       {
-        "path": "/arab-health-exhibition-stand-design-dubai",
+        "path": "/whx-dubai-health-expo-stand-design",
         "label": "WHX Dubai 2027 stand planning guide"
+      },
+      {
+        "path": "/insights/whx-dubai-2027-two-venues-guide",
+        "label": "WHX 2027: DEC and DWTC venue and rulebook checklist"
       },
       {
         "path": "/exhibition-stand-design-dubai",
@@ -676,6 +681,11 @@
         "url": "https://gisec.ae/default.aspx",
         "label": "GISEC: official organiser site",
         "note": "Check the current organiser instructions for your booking."
+      },
+      {
+        "url": "https://www.dubaiexhibitioncentre.com/en/exhibitor-services",
+        "label": "DEC official exhibitor services and Contractor Plus",
+        "note": "External custom stand contractors must register for contractor and vehicle access. Confirm your project's pass route, scheduling and any applicable access charges."
       }
     ]
   }
