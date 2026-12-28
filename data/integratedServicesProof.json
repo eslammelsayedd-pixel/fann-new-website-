@@ -1,0 +1,40 @@
+{
+  "heading": "Exhibition stand design and build, event production and interior fit-out in the UAE",
+  "sectionTitle": "One design-and-build partner for three different project types",
+  "intro": "FANN coordinates exhibition stands, event setup and production, and commercial interior fit-out from its Dubai office and Umm Al Quwain workshop. Choose the service that matches your brief. Design, fabrication and installation are scoped to the project; specialist services, approvals and handover responsibilities are agreed separately where required.",
+  "cards": [
+    {
+      "title": "Exhibition stand design and build",
+      "detail": "At Aircraft Interiors Middle East in Dubai, the 2025 Geven stand photograph shows branded reception, product-display elements and a visible upper area. For a new stand, share your show, allocation, dimensions, open sides and products.",
+      "project": "Geven exhibition stand reference",
+      "projectHref": "/portfolio/geven-aircraft-interiors",
+      "service": "Explore custom exhibition stands",
+      "serviceHref": "/services/custom-exhibition-stands-dubai",
+      "cta": "Send your exhibition stand brief",
+      "ctaHref": "/exhibition-stand-quote"
+    },
+    {
+      "title": "Corporate event setup and production",
+      "detail": "The Icons of Porsche 2025 portfolio records outdoor event installations at Dubai Design District, including entrance and display structures. Share the venue, event date, audience needs and required build elements.",
+      "project": "Icons of Porsche event build reference",
+      "projectHref": "/portfolio/icons-of-porsche-2025-dubai",
+      "service": "Explore event setup",
+      "serviceHref": "/event-setup-dubai",
+      "cta": "Send your event production brief",
+      "ctaHref": "/contact#event-production-brief"
+    },
+    {
+      "title": "Commercial interior fit-out",
+      "detail": "The Adaline Restaurant portfolio documents a Dubai interior fit-out completed in 2024. Share your building and unit location, intended use, floor area, drawings and scope to confirm the right construction package.",
+      "project": "Adaline Restaurant fit-out reference",
+      "projectHref": "/portfolio/fit-out/24-adaline-restaurant",
+      "service": "Explore commercial fit-out",
+      "serviceHref": "/fit-out-dubai",
+      "cta": "Send your commercial fit-out brief",
+      "ctaHref": "/contact#commercial-fit-out-brief"
+    }
+  ],
+  "workshopLabel": "See our workshop and production photographs",
+  "workshopHref": "/our-workshop",
+  "note": "These are existing project references, not claims of new project approval, technical suitability or client endorsement."
+}

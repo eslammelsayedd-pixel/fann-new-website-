@@ -6,6 +6,7 @@ import AnimatedPage from '../components/AnimatedPage';
 import SEO from '../components/SEO';
 import buyerPages from '../data/buyerPages.json';
 import moneyPages from '../data/moneyPages26Nov.json';
+import integratedServices from '../data/integratedServicesProof.json';
 import { Layers, Calendar, PenTool, CheckCircle, ArrowRight } from 'lucide-react';
 
 interface ServiceSectionProps {
@@ -92,9 +93,9 @@ const servicesData = [
         title: "Exhibition Services",
         description: "From custom stands to versatile modular systems, our exhibition services are comprehensive. We offer turnkey solutions, managing everything from design and in-house fabrication to logistics and on-site installation, ensuring a powerful and stress-free presence at any trade show.",
         image: "/images/stands/2-bayara-gulfood.webp",
-        services: [ "Custom Stand Design & Build", "Modular & Reusable Systems", "Turnkey Project Management", "In-House Fabrication & Production", "Premium Interior Fit-Out" ],
+        services: [ "Custom Stand Design & Build", "Modular & Reusable Systems", "Turnkey Project Management", "In-House Fabrication & Production" ],
         imagePosition: "right" as "right",
-        link: "/portfolio?category=exhibition",
+        link: "/services/custom-exhibition-stands-dubai",
         relatedLink: { path: "/exhibition-stands-abu-dhabi", label: "Exhibition stands in Abu Dhabi" }
     },
     {
@@ -150,12 +151,27 @@ const ServicesPage: React.FC = () => {
       </SEO>
       <div className="bg-fann-charcoal pt-32 pb-20 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Our Core Capabilities</h1>
-          <p className="max-w-3xl text-lg text-gray-300 font-light leading-relaxed">FANN provides three services in the UAE: exhibition stand design and build, event setup and production, and interior fit-out and renovation for commercial spaces and villas. All three are produced in FANN's own workshop, so design, fabrication and installation are handled by one team. Stand clients receive 3 free designs within 24 hours of sending a brief; fit-out enquiries go to business@fann.ae.</p>
+          <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">{integratedServices.heading}</h1>
+          <p className="max-w-3xl text-lg text-gray-300 font-light leading-relaxed">{integratedServices.intro} Stand clients receive 3 free designs within 24 hours of sending a brief; fit-out enquiries go to business@fann.ae.</p>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
             As a full-service design and build firm, we deliver end-to-end solutions with precision, creativity, and a commitment to excellence.
           </p>
         </div>
+
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12" aria-labelledby="integrated-services-title">
+          <h2 id="integrated-services-title" className="text-3xl md:text-4xl font-serif text-fann-gold mb-4">{integratedServices.sectionTitle}</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {integratedServices.cards.map(card => <article key={card.title} className="flex flex-col border border-white/15 rounded-lg p-6">
+              <h3 className="text-xl font-semibold text-white mb-3">{card.title}</h3>
+              <p className="text-gray-300 leading-relaxed flex-1 mb-4">{card.detail}</p>
+              <Link to={card.projectHref} className="text-fann-gold underline underline-offset-4 mb-3">{card.project}</Link>
+              <Link to={card.serviceHref} className="text-gray-200 underline underline-offset-4 mb-5">{card.service}</Link>
+              <Link to={card.ctaHref} className="inline-flex min-h-12 items-center justify-center rounded-full border border-fann-gold px-4 py-3 font-bold text-fann-gold hover:bg-fann-gold hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-fann-gold">{card.cta}</Link>
+            </article>)}
+          </div>
+          <p className="mt-4 text-sm text-gray-400">{integratedServices.note}</p>
+          <Link to={integratedServices.workshopHref} className="inline-block mt-4 text-fann-gold underline underline-offset-4">{integratedServices.workshopLabel}</Link>
+        </section>
 
         {servicesData.map((service, index) => (
             <div key={index} className={index % 2 !== 0 ? 'bg-fann-charcoal-light border-y border-white/5' : ''}>
