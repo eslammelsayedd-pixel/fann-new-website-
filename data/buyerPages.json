@@ -1331,7 +1331,7 @@
       ]
     },
     "proposalHeading": "Turn your floor plan into a scoped fit-out proposal",
-    "proposalText": "Start with your name and one contact method. Add the floor plan, building name, current condition of the space, what it needs to do and your target date if known. Drawings and landlord documents can follow once we are talking.",
+    "proposalText": "Start with your name, work email, phone number and a short project brief. Include the building name, approximate area or floor plan details, condition, intended use and target date if known. Drawings and landlord documents can follow once we are talking.",
     "faqs": [
       {
         "question": "What does a fit out company in Dubai do?",
@@ -1339,7 +1339,7 @@
       },
       {
         "question": "What should I send to get a fit-out quote?",
-        "answer": "Send your name and phone or email, then the floor plan or approximate area, building name, current condition of the space and what it needs to do. Add landlord requirements, headcount and your target date when available. Drawings and building documents can follow."
+        "answer": "Send your name, work email, phone number and project brief, including the floor plan details or approximate area, building name, current condition and intended use. Add landlord requirements, headcount and target date when available. Drawings and building documents can follow."
       },
       {
         "question": "Do you handle approvals and landlord requirements?",
@@ -1378,6 +1378,10 @@
       {
         "path": "/portfolio",
         "label": "Project photo gallery"
+      },
+      {
+        "path": "/portfolio/fit-out/42-ab-prime-realty-office",
+        "label": "AB Prime Realty Office project"
       },
       {
         "path": "/restaurant-fit-out-dubai",
