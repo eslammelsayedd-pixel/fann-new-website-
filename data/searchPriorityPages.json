@@ -135,14 +135,14 @@
     "heroAlt": "Aspris Clinic City Walk reception photograph from the FANN portfolio",
     "heroCaption": "Aspris Clinic - City Walk: a healthcare project in the FANN portfolio. The photograph is a reception reference, not evidence of regulatory approval or the scope of every trade.",
     "action": "Discuss your medical centre brief",
-    "actionPath": "/contact",
+    "actionPath": "/contact#commercial-fit-out-brief",
     "breadcrumb": "Medical centre Dubai",
     "serviceType": "Medical centre fit-out",
     "city": "Dubai",
     "proofHeading": "Healthcare projects in the FANN portfolio",
     "proofLinkLabel": "View project gallery",
     "proposalHeading": "Request a scoped medical-centre fit-out proposal",
-    "proposalText": "Share the location, available drawings, planned services, room list and target opening date. Identify the operator, design consultant and any specialist equipment suppliers. Agree the responsibilities and exclusions before work is committed.",
+    "proposalText": "Share the location, available drawings, planned services, room list and target opening date. Identify the operator, design consultant and any specialist equipment suppliers. Agree the responsibilities and exclusions before work is committed. Start with a written brief; the contact form does not accept attachments. If you have drawings, a room schedule or BOQ, email them separately to business@fann.ae.",
     "relatedHeading": "Continue your healthcare fit-out planning",
     "sourcesHeading": "Healthcare planning sources",
     "sections": [
@@ -256,7 +256,7 @@
         "label": "FANN project portfolio"
       },
       {
-        "path": "/contact",
+        "path": "/contact#commercial-fit-out-brief",
         "label": "Send your healthcare fit-out enquiry"
       }
     ],
