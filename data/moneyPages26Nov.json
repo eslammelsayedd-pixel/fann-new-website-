@@ -455,12 +455,22 @@
     "intro": "Event setup in Dubai, from design and fabrication to installation and agreed on-site support and dismantling.",
     "hero": "/images/projects/icons-of-porsche/14.webp",
     "heroAlt": "Event setup in Dubai: stages, installations and branded environments",
-    "action": "Discuss your project",
+    "action": "Send your event or organiser brief",
     "actionPath": "/contact",
     "sections": [
       {
         "heading": "Build around the event experience",
         "text": "Identify what guests will see, do and move between. Start the plan with entrances, audience areas, branded installations, product demonstrations and back-of-house needs."
+      },
+      {
+        "heading": "Organiser packages: repeated booths, counters and displays",
+        "text": "If you are an event organiser or production agency sourcing multiple exhibitor booths, counters or branded displays, send a quantity schedule and the standard layout first. FANN can review repeated-unit fabrication and installation as one package; venue dates, permissions, specialist services and final pricing depend on the agreed scope.",
+        "items": [
+          "Quantity and finished size for each booth or counter type, number of repeated units and any custom units.",
+          "A floor plan with unit numbering, open sides and clear access routes; graphics and furniture requirements.",
+          "Build-up and strike windows, storage or reuse requirements, and who provides power, lighting and venue approval.",
+          "Request a price split for fabrication, graphics, furniture, delivery, installation and removal so package options can be compared."
+        ]
       },
       {
         "heading": "One plan for build and technical services",
@@ -484,6 +494,10 @@
       {
         "question": "What event setups can we discuss?",
         "answer": "Send your event brief for stages, display structures and branded installations. The proposal defines the build elements and specialist services for your event."
+      },
+      {
+        "question": "Can you review one fabrication package for multiple exhibitors?",
+        "answer": "Yes. Organisers can send the standard booth or display layouts, unit count, dimensions, finish schedule, graphics, furniture, venue requirements and build-up and dismantling dates. A common prototype and a priced quantity schedule can be reviewed before the full run; confirm final inclusions and programme in writing."
       },
       {
         "question": "What site information do you need?",
@@ -518,6 +532,10 @@
       {
         "path": "/portfolio",
         "label": "Explore FANN event and installation project references"
+      },
+      {
+        "path": "/services/modular-exhibition-systems-dubai",
+        "label": "Compare modular exhibition systems for repeated layouts"
       },
       {
         "path": "/contact#event-production-brief",
