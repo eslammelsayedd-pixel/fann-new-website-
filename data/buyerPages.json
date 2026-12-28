@@ -1169,7 +1169,7 @@
     "intro": "FANN is a design and build company for office and commercial interiors in Dubai, coordinated from our Barsha office with fabrication supported by our own workshop. A fit-out brief starts with your space: the floor plan, building rules, landlord or developer requirements and what the space needs to do. Scope is agreed in writing before any work starts. FANN is an independent contractor and does not claim pre-approval or appointment by any Dubai building, developer or authority.",
     "heroCaption": "The office photographs on this page come from the FANN project archive and show delivered work at archive resolution; they are not staged renders.",
     "action": "Send your fit-out brief",
-    "actionPath": "/contact",
+    "actionPath": "/contact#commercial-fit-out-brief",
     "sections": [
       {
         "heading": "What a fit-out company covers",
@@ -1394,7 +1394,9 @@
         "label": "Dubai Municipality",
         "note": "Fit-out approval requirements depend on your building and jurisdiction. Confirm the current process with your building management and the relevant authority."
       }
-    ]
+    ],
+    "relatedHeading": "Continue planning your commercial fit-out",
+    "sourcesHeading": "Building and authority planning source"
   },
   "/wetex-exhibition-stand-design-dubai": {
     "title": "WETEX Exhibition Stand Design Dubai | DWTC Stand Builder | FANN",
@@ -4755,13 +4757,53 @@
         "note": "Checked 19 October 2026: venue information for ADNEC Centre Abu Dhabi and group services."
       },
       {
-        "url": "https://www.adnec.ae/en/eventlisting/adipec-2026",
-        "label": "ADNEC Centre event listing",
-        "note": "ADNEC's own event listings confirm shows and dates at the venue."
+        "url": "https://www.adnec.ae/en/eventlisting",
+        "label": "ADNEC Centre official event listings",
+        "note": "Venue calendar, with event-specific dates checked 29 December 2026."
+      },
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/ataya-exhibition-2027",
+        "label": "Ataya Exhibition 2027",
+        "note": "ADNEC confirms 4–8 January."
+      },
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/world-future-energy-summit-2027",
+        "label": "World Future Energy Summit 2027",
+        "note": "ADNEC confirms 12–14 January."
+      },
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/international-defence-exhibition-and-conference-idex-2027",
+        "label": "IDEX 2027 venue listing",
+        "note": "ADNEC confirms 25–29 January."
+      },
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/naval-defence-exhibition-conference-navdex-2027",
+        "label": "NAVDEX 2027 venue listing",
+        "note": "ADNEC confirms 25–29 January."
+      },
+      {
+        "url": "https://paperoneshow.net/become-an-exhibitor",
+        "label": "Paper & Tissue Show official exhibitor information",
+        "note": "16–18 March at ADNEC, Halls 2–4; confirm your allocation."
+      },
+      {
+        "url": "https://www.adnec.ae/en/eventlisting/abu-dhabi-autonomous-week-2027",
+        "label": "Abu Dhabi Autonomous Week",
+        "note": "ADNEC confirms 17–20 March."
+      },
+      {
+        "url": "https://iaapa.org/expos-and-events/expo-middle-east/on-site-information",
+        "label": "IAAPA Expo Middle East official information",
+        "note": "Show floor 13–15 April; wider event begins 12 April."
+      },
+      {
+        "url": "https://www.miite.ae/en/why-visit/plan-your-visit",
+        "label": "Make it in the Emirates official visitor information",
+        "note": "3–6 May 2027, ADNEC Centre Abu Dhabi."
       }
     ],
     "eventsHeading": "Upcoming events at ADNEC Centre Abu Dhabi",
-    "eventsNote": "As listed on ADNEC Centre's official What's On page, checked 19 October 2026, soonest first. IDEX 2027 dates come from the official IDEX site, checked 19 October 2026. Where we have a planning page for the show, the event name links to it.",
+    "eventsNote": "Selected upcoming exhibitions at ADNEC Centre Abu Dhabi, verified against venue and organiser sources on 29 December 2026, soonest first. These dates are not confirmation of a stand allocation, available contractor access or a build deadline. Where FANN has an existing show planning page, the event name links to it. For other shows, share your allocation in the stand brief below.",
     "eventsList": [
       {
         "dates": "18-21 Oct 2026",
@@ -4850,10 +4892,49 @@
         "hall": "Marina Hall 2"
       },
       {
+        "dates": "4-8 Jan 2027",
+        "name": "Ataya Exhibition",
+        "path": "/ataya-exhibition-stand-design-abu-dhabi",
+        "note": "Confirm the organiser’s remaining access and display requirements before booking fabrication."
+      },
+      {
+        "dates": "12-14 Jan 2027",
+        "name": "World Future Energy Summit",
+        "path": "/wfes-future-energy-summit-stand-design-abu-dhabi",
+        "note": "For any late changes, confirm the current stand-plan approval and venue access window."
+      },
+      {
         "dates": "25-29 Jan 2027",
         "name": "IDEX 2027",
         "path": "/idex-exhibition-stand-design-abu-dhabi",
-        "note": "dates from the official IDEX site, checked 19 October 2026"
+        "note": "Confirm your hall and allocated dimensions with the organiser."
+      },
+      {
+        "dates": "25-29 Jan 2027",
+        "name": "NAVDEX 2027",
+        "path": "/navdex-exhibition-stand-design-abu-dhabi",
+        "note": "Confirm the exact exhibition allocation and contractor access conditions."
+      },
+      {
+        "dates": "16-18 Mar 2027",
+        "name": "Paper & Tissue Show",
+        "hall": "Halls 2–4 (confirm your allocation)",
+        "note": "For machinery displays, provide product footprints, equipment weights and power requirements; confirm the organiser’s contractor requirements."
+      },
+      {
+        "dates": "17-20 Mar 2027",
+        "name": "Abu Dhabi Autonomous Week",
+        "note": "Confirm your specific programme, allocated exhibition area and supplier arrangements before committing to a build."
+      },
+      {
+        "dates": "13-15 Apr 2027",
+        "name": "IAAPA Expo Middle East",
+        "note": "Exhibition show floor dates; wider event starts 12 April. Confirm the booth package, demo equipment and organiser assessment requirements."
+      },
+      {
+        "dates": "3-6 May 2027",
+        "name": "Make it in the Emirates",
+        "note": "Industrial exhibits: share the hall, footprint, demo equipment dimensions and required service connections."
       }
     ]
   },
