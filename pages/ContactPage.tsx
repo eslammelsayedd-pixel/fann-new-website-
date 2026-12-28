@@ -100,7 +100,7 @@ const ContactPage: React.FC = () => {
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Contact Us</h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far.</p>
-            {hash !== fitOutBriefFragment && hash !== generalBriefFragment && hash !== eventBriefFragment && (
+            {hash !== fitOutBriefFragment && hash !== generalBriefFragment && hash !== eventBriefFragment && hash !== agencyBriefFragment && (
               <div className="mt-6 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md sm:max-w-none mx-auto">
                 <Link to="/exhibition-stand-quote" className="inline-flex min-h-12 items-center justify-center rounded-full bg-fann-gold px-6 py-3 font-bold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Exhibiting? Get 3 Free Stand Designs</Link>
                 <Link to="/contact#project-brief" className="inline-flex min-h-12 items-center justify-center rounded-full border border-fann-gold px-6 py-3 font-bold text-fann-gold hover:bg-fann-gold hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Send your event or fit-out brief</Link>
@@ -189,6 +189,7 @@ const ContactPage: React.FC = () => {
                                    {Object.keys(projectBriefs).map((type) => <option key={type} value={type}>{type}</option>)}
                                </select>
                                <p id="contact-brief-help" className="text-gray-300" aria-live="polite">{projectType ? projectBriefs[projectType] : 'Tell us where the project is, what you need and when you need it.'}</p>
+                               <p className="text-gray-300">Have a drawing, floor plan or BOQ? This form accepts text only. {projectType === 'Agency stand fabrication' ? 'First agree sharing terms for confidential material.' : <>You can send non-confidential files separately to <a className="text-fann-gold underline underline-offset-4" href={projectType === 'Commercial fit-out' ? 'mailto:business@fann.ae?subject=Commercial%20fit-out%20brief' : 'mailto:sales@fann.ae?subject=Project%20brief'}>{projectType === 'Commercial fit-out' ? 'business@fann.ae' : 'sales@fann.ae'}</a>. Include your company and project name so we can match the files to your message.</>}</p>
                            </div>
                            <HeardAboutField inputClass={`mt-2 ${enquiryFieldClass}`} />
                            <div>
