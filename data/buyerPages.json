@@ -5711,7 +5711,7 @@
     "sections": [
       {
         "heading": "WFES 2027 at a glance",
-        "text": "WFES runs 12–14 January 2027 at ADNEC Centre Abu Dhabi, Halls 1–9, as part of Abu Dhabi Sustainability Week (10–14 January). The organiser’s manual schedules space-only build-up from 9–11 January, 08:00–20:00, with all construction and exhibit setup complete by 20:00 on 11 January. Shell-scheme access is listed from 12:00 on 11 January. Confirm your own access and current instructions."
+        "text": "WFES runs 12–14 January 2027 at ADNEC Centre Abu Dhabi, as part of Abu Dhabi Sustainability Week. The organiser’s manual schedules space-only build-up from 9–11 January, 08:00–20:00, with all construction and exhibit setup complete by 20:00 on 11 January. Shell-scheme access is listed from 12:00 on 11 January. Confirm your own access and current instructions."
       },
       {
         "heading": "Already booked? Check approval and access before committing",
@@ -5733,7 +5733,7 @@
       },
       {
         "question": "When and where is WFES 2027?",
-        "answer": "12–14 January 2027, Halls 1–9 at ADNEC Centre Abu Dhabi. The official schedule lists space-only access 9–11 January and a final setup cutoff of 20:00 on 11 January. Check your booking and current instructions."
+        "answer": "12–14 January 2027 at ADNEC Centre Abu Dhabi. The official schedule lists space-only access 9–11 January and a final setup cutoff of 20:00 on 11 January. Check your booking and current instructions."
       },
       {
         "question": "Can I submit a new WFES custom stand design now?",
@@ -5780,11 +5780,6 @@
         "url": "https://www.worldfutureenergysummit.com",
         "label": "World Future Energy Summit official event site",
         "note": "Organiser site for the current exhibitor information; obtain the exhibitor manual through your booked exhibitor route."
-      },
-      {
-        "url": "https://abudhabisustainabilityweek.com/en/adsw/adsw-2027/adsw-events/world-future-energy-summit",
-        "label": "ADSW official WFES programme",
-        "note": "Checked 28 December 2026: 12–14 January, ADNEC Halls 1–9."
       },
       {
         "url": "https://www.worldfutureenergysummit.com/en-gb/exhibitor-manual/event-info.html",
