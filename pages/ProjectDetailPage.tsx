@@ -262,7 +262,7 @@ const ProjectDetailPage: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">{handoff.heading}</h2>
           <p className="text-lg mb-8 max-w-2xl mx-auto">{handoff.text}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to={project.category === "exhibition" ? `/exhibition-stand-quote?ref=${encodeURIComponent(project.slug)}` : `/contact?ref=${project.slug}`} className="bg-black text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-all shadow-lg">
+            <Link to={project.category === "exhibition" ? `/exhibition-stand-quote?ref=${encodeURIComponent(project.slug)}` : `/contact?ref=${encodeURIComponent(project.slug)}${project.category === "event" ? "#event-production-brief" : project.category === "interior" ? "#commercial-fit-out-brief" : ""}`} className="bg-black text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-all shadow-lg">
               {handoff.label}
             </Link>
             <Link to="/portfolio" className="border-2 border-black px-8 py-4 rounded-full font-bold uppercase tracking-wider hover:bg-black/10 transition-all">

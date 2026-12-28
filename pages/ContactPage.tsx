@@ -31,16 +31,18 @@ const projectBriefs = {
 
 const fitOutBriefFragment = '#commercial-fit-out-brief';
 const generalBriefFragment = '#project-brief';
+const eventBriefFragment = '#event-production-brief';
 
 const ContactPage: React.FC = () => {
   const { hash } = useLocation();
   const [projectType, setProjectType] = useState<keyof typeof projectBriefs | ''>(() =>
-    hash === fitOutBriefFragment ? 'Commercial fit-out' : ''
+    hash === fitOutBriefFragment ? 'Commercial fit-out' : hash === eventBriefFragment ? 'Event production' : ''
   );
 
   useEffect(() => {
-    if (hash === fitOutBriefFragment || hash === generalBriefFragment) {
+    if (hash === fitOutBriefFragment || hash === generalBriefFragment || hash === eventBriefFragment) {
       if (hash === fitOutBriefFragment) setProjectType('Commercial fit-out');
+      if (hash === eventBriefFragment) setProjectType('Event production');
       const heading = document.getElementById('commercial-fit-out-brief');
       heading?.focus({ preventScroll: true });
       heading?.scrollIntoView({ block: 'start' });
@@ -95,7 +97,7 @@ const ContactPage: React.FC = () => {
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-fann-gold mb-4">Contact Us</h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">Send your exhibition stand, event production or commercial fit-out brief. If you are still planning, share what you know so far.</p>
-            {hash !== fitOutBriefFragment && hash !== generalBriefFragment && (
+            {hash !== fitOutBriefFragment && hash !== generalBriefFragment && hash !== eventBriefFragment && (
               <div className="mt-6 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md sm:max-w-none mx-auto">
                 <Link to="/exhibition-stand-quote" className="inline-flex min-h-12 items-center justify-center rounded-full bg-fann-gold px-6 py-3 font-bold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Exhibiting? Get 3 Free Stand Designs</Link>
                 <Link to="/contact#project-brief" className="inline-flex min-h-12 items-center justify-center rounded-full border border-fann-gold px-6 py-3 font-bold text-fann-gold hover:bg-fann-gold hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Send your event or fit-out brief</Link>
@@ -159,6 +161,7 @@ const ContactPage: React.FC = () => {
                 ) : (
                     <>
                         <span id="project-brief" className="block scroll-mt-28" aria-hidden="true" />
+                        <span id="event-production-brief" className="block scroll-mt-28" aria-hidden="true" />
                         <h2 id="commercial-fit-out-brief" tabIndex={-1} className="text-3xl font-serif text-white mb-8 scroll-mt-28" style={{ fontWeight: 600}}>Send a Message</h2>
                         <form onSubmit={handleSubmit} onInput={() => setError(null)} className="space-y-5 [&_button[type=submit]]:scroll-mb-24">
                            <AttributionFields />
