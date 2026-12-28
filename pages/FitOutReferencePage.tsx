@@ -43,7 +43,7 @@ const FitOutReferencePage: React.FC = () => {
       <ContextualBuyerLinks />
       <div className="border-t border-white/15 mt-16 pt-10 flex flex-wrap gap-5 items-center">
         <Link to="/portfolio#fit-out-references" className="inline-flex items-center gap-2 text-fann-gold hover:underline">Explore more projects <ArrowRight size={17} /></Link>
-        <Link to="/contact" className="inline-flex items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3 hover:opacity-90">Discuss a fit-out project</Link>
+        <Link to={`/contact?ref=${encodeURIComponent(item.slug)}#commercial-fit-out-brief`} className="inline-flex items-center rounded-full bg-fann-gold text-black font-bold px-6 py-3 hover:opacity-90">Discuss a fit-out project</Link>
       </div>
     </div>
   </main>;

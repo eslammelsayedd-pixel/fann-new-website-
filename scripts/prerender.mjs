@@ -118,7 +118,7 @@ for (const item of fitOutReferences) {
     description: item.description,
     robots: 'index, follow',
     jsonld: JSON.stringify(schema),
-    body: `<main><nav><a href="/portfolio">Back to portfolio</a></nav><p>Interior fit-out &amp; renovation · Project reference</p><h1>${text(item.name)}</h1><p>Location: ${text(item.emirate)}, UAE</p><p>Sector: ${text(item.sector)}</p><p>Year: ${text(item.year)}</p><h2>Project overview</h2><p>${text(item.description)}</p>${item.images.map((image, index) => `<img src="${text(image)}" alt="${text(item.name)} - photo ${index + 1}" loading="lazy">`).join('')}${item.area ? `<p>Area: ${text(item.area)} sq ft.</p>` : ''}<a href="/portfolio">Explore more projects</a><a href="/contact">Discuss a fit-out project</a></main>`,
+    body: `<main><nav><a href="/portfolio">Back to portfolio</a></nav><p>Interior fit-out &amp; renovation · Project reference</p><h1>${text(item.name)}</h1><p>Location: ${text(item.emirate)}, UAE</p><p>Sector: ${text(item.sector)}</p><p>Year: ${text(item.year)}</p><h2>Project overview</h2><p>${text(item.description)}</p>${item.images.map((image, index) => `<img src="${text(image)}" alt="${text(item.name)} - photo ${index + 1}" loading="lazy">`).join('')}${item.area ? `<p>Area: ${text(item.area)} sq ft.</p>` : ''}<a href="/portfolio">Explore more projects</a><a href="/contact?ref=${encodeURIComponent(item.slug)}#commercial-fit-out-brief">Discuss a fit-out project</a></main>`,
   };
 }
 // Keep the portfolio's crawler view in sync with real project names and photo covers.
