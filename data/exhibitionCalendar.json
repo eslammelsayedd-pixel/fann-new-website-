@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-13",
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-28",
   "events": [
     {
       "name": "Beautyworld Dubai",
@@ -108,7 +108,10 @@
       "venue": "Dubai World Trade Centre",
       "country": "UAE",
       "industry": "Security, safety & fire",
-      "planningLink": { "path": "/intersec-exhibition-stand-design-dubai", "label": "Plan your Intersec exhibition stand" },
+      "planningLink": {
+        "path": "/intersec-exhibition-stand-design-dubai",
+        "label": "Plan your Intersec exhibition stand"
+      },
       "source": "https://intersec.ae.messefrankfurt.com/dubai/en/about.html"
     },
     {
@@ -119,7 +122,10 @@
       "country": "UAE",
       "industry": "Printing & packaging",
       "checkedOn": "2026-12-26",
-      "planningLink": { "path": "/gulf-print-pack-exhibition-stand-design-dubai", "label": "Plan your Gulf Print & Pack exhibition stand" },
+      "planningLink": {
+        "path": "/gulf-print-pack-exhibition-stand-design-dubai",
+        "label": "Plan your Gulf Print & Pack exhibition stand"
+      },
       "source": "https://www.dwtc.com/en/events/gulf-print-pack-2027/"
     },
     {
@@ -130,7 +136,10 @@
       "country": "UAE",
       "industry": "Lighting & building technology",
       "checkedOn": "2026-12-26",
-      "planningLink": { "path": "/light-middle-east-exhibition-stand-design-dubai", "label": "Plan your Light Middle East exhibition stand" },
+      "planningLink": {
+        "path": "/light-middle-east-exhibition-stand-design-dubai",
+        "label": "Plan your Light Middle East exhibition stand"
+      },
       "source": "https://www.dwtc.com/en/events/light-intelligent-building-middle-east-2027/"
     },
     {
@@ -155,7 +164,10 @@
       "country": "UAE",
       "industry": "Dental & healthcare",
       "checkedOn": "2026-12-26",
-      "planningLink": { "path": "/aeedc-exhibition-stand-design-dubai", "label": "Plan your AEEDC Dubai exhibition stand" },
+      "planningLink": {
+        "path": "/aeedc-exhibition-stand-design-dubai",
+        "label": "Plan your AEEDC Dubai exhibition stand"
+      },
       "source": "https://aeedc.com/faqs/"
     },
     {
@@ -165,7 +177,10 @@
       "venue": "Dubai Exhibition Centre, Expo City Dubai & Dubai World Trade Centre",
       "country": "UAE",
       "industry": "Healthcare",
-      "planningLink": { "path": "/whx-dubai-health-expo-stand-design", "label": "Plan your WHX Dubai exhibition stand" },
+      "planningLink": {
+        "path": "/whx-dubai-health-expo-stand-design",
+        "label": "Plan your WHX Dubai exhibition stand"
+      },
       "source": "https://www.worldhealthexpo.com/events/healthcare/dubai/overview/general-event-faqs/"
     },
     {
@@ -208,7 +223,10 @@
       "venue": "Dubai World Trade Centre",
       "country": "UAE",
       "industry": "Aviation",
-      "planningLink": { "path": "/dwtc-exhibition-stand-design-dubai#missed-the-mro-middle-east-or-aime-2027-stand-plan-deadline", "label": "Missed the MRO/AIME stand plan deadline?" },
+      "planningLink": {
+        "path": "/dwtc-exhibition-stand-design-dubai#missed-the-mro-middle-east-or-aime-2027-stand-plan-deadline",
+        "label": "Missed the MRO/AIME stand plan deadline?"
+      },
       "source": "https://mromiddleeast.aviationweek.com/info/venue-timings/"
     },
     {
@@ -219,7 +237,10 @@
       "country": "UAE",
       "industry": "Project cargo & logistics",
       "checkedOn": "2026-12-27",
-      "planningLink": { "path": "/breakbulk-middle-east-exhibition-stand-design-dubai", "label": "Plan your Breakbulk Middle East exhibition stand" },
+      "planningLink": {
+        "path": "/breakbulk-middle-east-exhibition-stand-design-dubai",
+        "label": "Plan your Breakbulk Middle East exhibition stand"
+      },
       "source": "https://middleeast.breakbulk.com/floorplan"
     },
     {
@@ -229,8 +250,25 @@
       "venue": "Dubai World Trade Centre & Dubai Exhibition Centre",
       "country": "UAE",
       "industry": "Food & beverage",
-      "planningLink": { "path": "/gulfood-exhibition-stand-design-dubai", "label": "Plan your Gulfood exhibition stand" },
+      "planningLink": {
+        "path": "/gulfood-exhibition-stand-design-dubai",
+        "label": "Plan your Gulfood exhibition stand"
+      },
       "source": "https://www.gulfood.com/"
+    },
+    {
+      "name": "The Elevator Show Dubai 2027",
+      "startDate": "2027-03-23",
+      "endDate": "2027-03-25",
+      "venue": "Dubai World Trade Centre, Trade Centre Arena",
+      "country": "UAE",
+      "industry": "Elevators, escalators & building technology",
+      "checkedOn": "2026-12-28",
+      "source": "https://www.elevatorshowdubai.com/en/exhibitors/exhibitor-documents/",
+      "planningLink": {
+        "path": "/dwtc-exhibition-stand-design-dubai",
+        "label": "Plan your Elevator Show stand: own construction and height approval requirements"
+      }
     },
     {
       "name": "ArabPlast 2027",
@@ -259,8 +297,15 @@
       "country": "UAE",
       "industry": "Attractions & entertainment",
       "checkedOn": "2026-12-26",
-      "planningLink": { "path": "/adnec-exhibition-stand-design-abu-dhabi", "label": "Plan your IAAPA exhibition stand at ADNEC" },
-      "planningDeadline": { "date": "2027-03-01", "label": "Booth layout form due", "source": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-form" },
+      "planningLink": {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "Plan your IAAPA exhibition stand at ADNEC"
+      },
+      "planningDeadline": {
+        "date": "2027-03-01",
+        "label": "Booth layout form due",
+        "source": "https://iaapa.org/expos-and-events/expo-middle-east/booth-layout-form"
+      },
       "source": "https://iaapa.org/expos-and-events/expo-middle-east/key-show-information"
     }
   ],
