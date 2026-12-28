@@ -1,11 +1,12 @@
+import { projects } from './constants';
 
 export const WHATSAPP_PHONE = '971505667502';
 
 export const MESSAGES = {
-  homepage: "Hi FANN! I need an exhibition stand for an upcoming exhibition. Can you send me a quote?",
-  portfolio: "Hi FANN! I saw your portfolio. Can you quote me for a similar stand or event build?",
-  services: "Hi FANN! I have questions about modular vs custom exhibition stands. Which is better for my budget?",
-  contact: "Hi FANN! I'd like to schedule a visit to your production facility this week. When are you available?",
+  homepage: "Hi FANN! I have an exhibition, event or fit-out project in the UAE. Can we discuss the brief?",
+  portfolio: "Hi FANN! I saw your portfolio. Can we discuss a similar exhibition, event or fit-out project?",
+  services: "Hi FANN! I'd like to discuss which of your exhibition, event or fit-out services fits my project.",
+  contact: "Hi FANN! I'd like to discuss a project brief with your team.",
   fitout: "Hi FANN! I'd like to discuss a fit-out or renovation project. Can you help me prepare a quote?",
   events: "Hi FANN! I'd like to discuss an event setup or production project. Can you help me prepare a quote?",
   fabrication: "Hi FANN! We'd like a UAE fabrication quote for an existing exhibition stand design. Can we share our brief and drawings?",
@@ -18,12 +19,29 @@ export const UTM_CONFIG = {
   campaign_prefix: 'whatsapp_',
 };
 
-export const getPageContext = (pathname: string) => {
+export const getPageContext = (pathname: string, hash = '') => {
   if (pathname === '/' || pathname === '') {
     return { type: 'homepage', message: MESSAGES.homepage, source: 'homepage' };
   }
   const page = pathname.replace(/\/$/, '');
-  if (['/fit-out-dubai','/fit-out-company-dubai','/interior-fit-out-dubai','/commercial-fit-out-dubai','/restaurant-fit-out-dubai','/clinic-fit-out-dubai','/medical-centre-fit-out-dubai','/villa-renovation-dubai','/services/interior-fitout-exhibition-spaces-dubai'].includes(page)) {
+  if (page.startsWith('/portfolio/fit-out/') || (page === '/contact' && hash === '#commercial-fit-out-brief')) {
+    return { type: 'fitout', message: MESSAGES.fitout, source: 'fitout' };
+  }
+  if (page === '/contact' && hash === '#event-production-brief') {
+    return { type: 'events', message: MESSAGES.events, source: 'events' };
+  }
+  if (page === '/contact' && hash === '#agency-fabrication-brief') {
+    return { type: 'fabrication', message: MESSAGES.fabrication, source: 'fabrication' };
+  }
+  if (page.startsWith('/portfolio/')) {
+    const slug = page.slice('/portfolio/'.length);
+    const project = projects.find(p => p.slug === slug || String(p.id) === slug);
+    if (project?.category === 'event') return { type: 'events', message: MESSAGES.events, source: 'events' };
+    if (project?.category === 'interior') return { type: 'fitout', message: MESSAGES.fitout, source: 'fitout' };
+    // Keep the existing exhibition portfolio attribution, without suggesting event or fit-out services for a stand reference.
+    if (project?.category === 'exhibition') return { type: 'portfolio', message: MESSAGES.default, source: 'portfolio' };
+  }
+  if (['/fit-out-dubai','/fit-out-company-dubai','/interior-fit-out-dubai','/commercial-fit-out-dubai','/restaurant-fit-out-dubai','/clinic-fit-out-dubai','/medical-centre-fit-out-dubai','/villa-renovation-dubai','/services/interior-fitout-exhibition-spaces-dubai','/services/commercial-interior-fit-out-dubai'].includes(page)) {
     return { type: 'fitout', message: MESSAGES.fitout, source: 'fitout' };
   }
   if (page === '/event-setup-dubai') {
@@ -34,6 +52,9 @@ export const getPageContext = (pathname: string) => {
   }
   if (pathname.includes('portfolio')) {
     return { type: 'portfolio', message: MESSAGES.portfolio, source: 'portfolio' };
+  }
+  if (['/services/custom-exhibition-stands-dubai','/services/modular-exhibition-systems-dubai','/services/turnkey-exhibition-services-uae'].includes(page)) {
+    return { type: 'services', message: MESSAGES.default, source: 'services' };
   }
   if (pathname.includes('services')) {
     return { type: 'services', message: MESSAGES.services, source: 'services' };

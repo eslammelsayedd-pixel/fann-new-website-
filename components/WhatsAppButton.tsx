@@ -30,7 +30,7 @@ const WhatsAppButton: React.FC = () => {
   const handleClick = () => {
     const timeOnPage = (Date.now() - startTime) / 1000;
     const scrollDepth = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-    const { type, source } = getPageContext(location.pathname);
+    const { type, source } = getPageContext(location.pathname, location.hash);
 
     pushWhatsAppEvent({
       label: location.pathname,
@@ -42,7 +42,7 @@ const WhatsAppButton: React.FC = () => {
   };
 
   const getWhatsAppUrl = () => {
-    const { message, source } = getPageContext(location.pathname);
+    const { message, source } = getPageContext(location.pathname, location.hash);
     const date = new Date();
     const month = date.toLocaleString('default', { month: 'short' }).toLowerCase();
     
