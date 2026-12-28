@@ -47,7 +47,7 @@ const EventSetupDubaiPage: React.FC = () => (
       heroAltText="LED stage walls and lighting at Icons of Porsche 2025 in Dubai Design District, from FANN's documented event project"
       pageTitle="Event Setup and Build in Dubai"
       pageDescription="FANN designs and builds event setups in Dubai, including stages, display structures and branded installations. The proposed build is scoped around your venue, visitor activities, technical interfaces and actual installation window."
-      heroAction={{label:'Discuss your event build',path:'/contact'}}
+      heroAction={{label:'Discuss your event build',path:'/contact#event-production-brief'}}
       breadcrumbs={breadcrumbs}
     >
       <section><h2>Start with the audience route and the site</h2><p>Mark entrances, audience areas, product displays, demonstrations, circulation and any back-of-house needs on the event plan. For each proposed build element, record what visitors and staff will do there. Use that brief to discuss the layout and finishes without assuming every site needs the same structures or production package.</p></section>
@@ -64,7 +64,7 @@ const EventSetupDubaiPage: React.FC = () => (
       <h2>Prepare an event-build scope</h2>
       <ol><li>Send the venue, event plan, intended activities and actual access windows.</li><li>Identify the build elements and the suppliers responsible for technical services.</li><li>Agree drawings, materials, artwork and submission responsibilities.</li><li>Confirm installation, checks, handover and any after-event work in the proposal.</li></ol>
       <div className="not-prose my-10 text-center">
-        <Link to="/contact" className="inline-block rounded-full bg-fann-gold px-8 py-4 font-bold uppercase tracking-wide text-black">Send your event brief</Link>
+        <Link to="/contact#event-production-brief" className="inline-block rounded-full bg-fann-gold px-8 py-4 font-bold uppercase tracking-wide text-black">Send your event brief</Link>
       </div>
       <FaqAccordion faqs={faqs} />
       <h2>Related build planning</h2><ul><li><Link to="/services/exhibition-stand-fabrication-dubai">Fabrication and production release</Link></li><li><Link to="/services/turnkey-exhibition-services-uae">Coordinated exhibition project scope</Link></li><li><Link to="/services/interior-fitout-exhibition-spaces-dubai">Exhibition-space finishing</Link></li></ul>
