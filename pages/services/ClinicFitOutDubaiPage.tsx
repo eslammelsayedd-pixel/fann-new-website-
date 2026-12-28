@@ -86,7 +86,7 @@ const ClinicFitOutDubaiPage: React.FC = () => (
       heroAltText="Joinery being cut in the FANN workshop"
       pageTitle={pageTitle}
       pageDescription={clinicScope.subheading}
-      heroAction={{label: 'Email your clinic brief', path: 'mailto:business@fann.ae?subject=Dubai%20medical%20clinic%20fit-out%20brief'}}
+      heroAction={{label: 'Send your clinic brief', path: '/contact#commercial-fit-out-brief'}}
       breadcrumbs={breadcrumbs}
     >
       <p className="lead">{clinicScope.intro}</p>
@@ -125,12 +125,13 @@ const ClinicFitOutDubaiPage: React.FC = () => (
       <div className="not-prose my-10 p-8 border border-fann-gold/40 rounded-lg text-center">
         <p className="text-xl text-white font-serif mb-4">Opening a clinic or refreshing an existing one? Tell us about it.</p>
         <p className="text-gray-300 mb-6"><a href="mailto:business@fann.ae" className="text-fann-gold">business@fann.ae</a> &middot; <a href="tel:+971505667502" className="text-fann-gold">+971 50 566 7502</a></p>
-        <Link to="mailto:business@fann.ae?subject=Dubai%20medical%20clinic%20fit-out%20brief" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Email your drawings</Link>
+        <Link to="/contact#commercial-fit-out-brief" className="bg-fann-gold text-black font-bold py-3 px-8 rounded-full uppercase tracking-wider inline-block">Send your clinic brief</Link>
+        <p className="mt-4 text-sm text-gray-300">Start with your location, facility type, room list, approximate area and target opening date. The web form does not accept attachments; <a href="mailto:business@fann.ae?subject=Dubai%20medical%20clinic%20fit-out%20brief" className="text-fann-gold underline">email drawings or a BOQ separately</a>.</p>
       </div>
 
       <FaqAccordion faqs={faqs} />
 
-      <p className="mt-8">Planning several clinical services? Read the <Link to="/medical-centre-fit-out-dubai">medical centre room-planning guide</Link>. We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> and <Link to="/restaurant-fit-out-dubai">restaurant fit-out</Link> across Dubai and Abu Dhabi. <Link to="mailto:business@fann.ae?subject=Dubai%20medical%20clinic%20fit-out%20brief">Tell us about your space</Link>.</p>
+      <p className="mt-8">Planning several clinical services? Read the <Link to="/medical-centre-fit-out-dubai">medical centre room-planning guide</Link>. We also deliver <Link to="/fit-out-dubai">commercial fit-out</Link> and <Link to="/restaurant-fit-out-dubai">restaurant fit-out</Link> across Dubai and Abu Dhabi. <Link to="/contact#commercial-fit-out-brief">Tell us about your space</Link>.</p>
       <ContextualBuyerLinks />
     </ServicePageLayout>
   </AnimatedPage>
