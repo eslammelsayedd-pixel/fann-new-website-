@@ -3,6 +3,7 @@ import AnimatedPage from '../components/AnimatedPage';
 import { motion } from 'framer-motion';
 import SEO, { FannCredentials } from '../components/SEO';
 import { Link } from 'react-router-dom';
+import aboutIdentity from '../data/aboutIdentity.json';
 
 const aboutPageSchema = {
     "@context": "https://schema.org",
@@ -41,8 +42,8 @@ const AboutPage: React.FC = () => {
   return (
     <AnimatedPage>
         <SEO
-            title="About FANN | Exhibition & Fit-Out Contractor in Dubai"
-            description="FANN is a Dubai design and build company for exhibition stands, events and interior fit-out, with an office in Al Barsha and its own workshop. 200+ projects since 2021."
+            title={aboutIdentity.title}
+            description={aboutIdentity.description}
             schema={aboutPageSchema}
         />
       <div className="min-h-screen bg-fann-charcoal pt-32 pb-20 text-white">
@@ -56,7 +57,7 @@ const AboutPage: React.FC = () => {
             <Link to="/our-workshop" className="inline-block text-fann-gold underline underline-offset-4 mb-6">See our workshop</Link>
             <motion.h1 variants={itemVariants} className="text-5xl font-serif font-bold text-fann-gold mb-4">About FANN</motion.h1>
             <motion.p variants={itemVariants} className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Founded in Dubai in 2021, FANN was born from a passion for transforming visions into tangible, unforgettable realities. As a full-service design and build company, we believe that a well-executed project—from initial concept to final construction—has the power to inspire, connect, and drive success.
+              {aboutIdentity.intro}
             </motion.p>
           </div>
            <motion.div variants={itemVariants} className="mt-12 mb-16">
@@ -72,7 +73,18 @@ const AboutPage: React.FC = () => {
                 />
             </picture>
           </motion.div>
-<FannCredentials/>
+<section aria-labelledby="fann-location-heading" className="max-w-4xl mx-auto mb-14 border border-white/15 p-6 sm:p-10 rounded-lg">
+            <h2 id="fann-location-heading" className="font-serif text-3xl text-fann-gold mb-6">{aboutIdentity.heading}</h2>
+            <div className="grid sm:grid-cols-2 gap-6 text-gray-300">
+              <div><h3 className="font-semibold text-white mb-2">Dubai office</h3><p>{aboutIdentity.office}</p></div>
+              <div><h3 className="font-semibold text-white mb-2">Umm Al Quwain workshop</h3><p>{aboutIdentity.workshop}</p></div>
+            </div>
+            <p className="mt-6 leading-relaxed text-gray-300">{aboutIdentity.note}</p>
+            <nav aria-label="Verify FANN services and contact" className="mt-6 grid sm:grid-cols-2 gap-4">
+              {aboutIdentity.links.map(link => <Link key={link.href} to={link.href} className="inline-flex min-h-11 items-center text-fann-gold underline underline-offset-4">{link.label}</Link>)}
+            </nav>
+          </section>
+          <FannCredentials/>
           <motion.div variants={itemVariants} className="max-w-3xl mx-auto text-lg text-gray-300 space-y-6 text-left leading-loose">
             <p>
               Our philosophy is built on a dual commitment: relentless innovation and uncompromising excellence. We merge cutting-edge technology and global design trends with a deep understanding of the regional culture and market. This unique synthesis allows us to deliver experiences that are not only visually stunning but also strategically sound and culturally resonant.

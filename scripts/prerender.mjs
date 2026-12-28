@@ -11,6 +11,7 @@ import { ORGANIZATION_SCHEMA_ID, setStandPageOrganizationEmail } from '../utils/
 import standPlanning from '../data/customStandPlanning.json' with { type: 'json' };
 import turnkeyPage from '../data/turnkeyPage.json' with { type: 'json' };
 import integratedServices from '../data/integratedServicesProof.json' with { type: 'json' };
+import aboutIdentity from '../data/aboutIdentity.json' with { type: 'json' };
 import { fabricationBriefHref, fabricationBriefLabel, fabricationDesignLabel, fabricationSalesEmail } from '../data/fabricationBrief.js';
 const SITE = 'https://fann.ae';
 const dist = path.resolve('dist');
@@ -370,6 +371,17 @@ for (const [source, config] of Object.entries(READINESS_PAGES)) {
   if(!action) throw new Error('Missing readiness action '+source);
   const block='<section id="brief-readiness" aria-labelledby="brief-readiness-heading"><h2 id="brief-readiness-heading">'+esc(config.title)+'</h2><p>'+esc(READINESS_NOTE)+'</p><ul>'+config.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><a href="'+esc(action)+'">'+esc(READINESS_CTA)+'</a></section>';
   routes[source].body=routes[source].body.replace('</h1>','</h1>'+block);
+}
+// Shared About identity and buyer verification links; match visible React content.
+{
+ const page=routes['/about'];
+ const oldIntro="Founded in Dubai in 2021, FANN was born from a passion for transforming visions into tangible, unforgettable realities. As a full-service design and build company, we believe that a well-executed project—from initial concept to final construction—has the power to inspire, connect, and drive success.";
+ if(!page.body.includes(oldIntro)) throw new Error('About intro changed; review identity copy');
+ page.title=aboutIdentity.title;
+ page.description=aboutIdentity.description;
+ const identity='<section aria-labelledby="fann-location-heading"><h2 id="fann-location-heading">'+esc(aboutIdentity.heading)+'</h2><h3>Dubai office</h3><p>'+esc(aboutIdentity.office)+'</p><h3>Umm Al Quwain workshop</h3><p>'+esc(aboutIdentity.workshop)+'</p><p>'+esc(aboutIdentity.note)+'</p><nav aria-label="Verify FANN services and contact">'+aboutIdentity.links.map(link=>'<p><a href="'+esc(link.href)+'">'+esc(link.label)+'</a></p>').join('')+'</nav></section>';
+ page.body=page.body.replace(oldIntro,esc(aboutIdentity.intro)).replace('</p>\n<p>Our philosophy','</p>'+identity+'\n<p>Our philosophy');
+ if(!page.body.includes('fann-location-heading')) throw new Error('About identity section was not inserted');
 }
 // Workshop internal discovery links in static HTML match the shared footer.
 for (const item of Object.values(routes)) item.body += '<nav aria-label="Workshop"><a href="/our-workshop">Our workshop</a></nav>';
