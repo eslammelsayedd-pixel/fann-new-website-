@@ -1336,6 +1336,9 @@ async function floorPlanUpload(req: VercelRequest, res: VercelResponse) {
 // SEO files
 const SITE = 'https://fann.ae';
 const SITEMAP_PATHS = [
+  '/navdex-exhibition-stand-design-abu-dhabi',
+  '/entertainment-leisure-mena-exhibition-stand-design-dubai',
+  '/worldofcoffee-exhibition-stand-design-dubai',
   '/portfolio/interactive-workshop-pavilion-cultural-activation',
   '/portfolio/let-s-read-now-interactive-reading-pavilion',
   '/portfolio/cultural-lab-2-interactive-cultural-pavilion',
