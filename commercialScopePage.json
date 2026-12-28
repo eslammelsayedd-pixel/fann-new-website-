@@ -69,19 +69,25 @@
         "title": "Decorative freestanding kiosk structure",
         "image": "/images/gallery/220-portfolio-p22-05.jpg",
         "path": "/portfolio/decorative-freestanding-kiosk-structure-themed-fabrication",
-        "alt": "Decorative freestanding kiosk structure from FANN portfolio archive"
+        "alt": "Decorative freestanding kiosk structure from FANN portfolio archive",
+        "width": 219,
+        "height": 294
       },
       {
         "title": "Striped outdoor timber kiosk",
         "image": "/images/gallery/219-portfolio-p22-04.jpg",
         "path": "/portfolio/striped-outdoor-timber-kiosk-themed-fabrication",
-        "alt": "Striped outdoor timber kiosk from FANN themed fabrication portfolio archive"
+        "alt": "Striped outdoor timber kiosk from FANN themed fabrication portfolio archive",
+        "width": 311,
+        "height": 292
       },
       {
         "title": "Retail product display fixtures",
         "image": "/images/gallery/404-portfolio-p42-04.jpg",
         "path": "/portfolio/retail-product-display-fixtures-retail-installation",
-        "alt": "Retail product display fixtures from FANN installation portfolio archive"
+        "alt": "Retail product display fixtures from FANN installation portfolio archive",
+        "width": 196,
+        "height": 303
       }
     ],
     "brief": "For an itemised kiosk or display quote, send the footprint or fixture schedule, quantity, approved finishes, branding drawings, equipment sizes, power requirements and delivery/access window. Separate fabrication-only from on-site installation and specialist services; do not assume authority approvals or venue fees are included."

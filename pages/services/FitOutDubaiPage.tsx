@@ -122,7 +122,7 @@ const FitOutDubaiPage: React.FC = () => {
         <div className="not-prose grid sm:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
           {page.retailProof.items.map(item => (
             <Link key={item.path} to={item.path} className="block bg-fann-charcoal-light border border-white/10 rounded-lg overflow-hidden hover:border-fann-gold transition-colors">
-              <img src={item.image} alt={item.alt} loading="lazy" width="1200" height="675" className="w-full aspect-video object-cover" />
+              <img src={item.image} alt={item.alt} loading="lazy" width={item.width} height={item.height} className="w-full h-52 object-contain bg-black/20" />
               <p className="p-4 text-sm text-gray-300">{item.title} · View portfolio photographs</p>
             </Link>
           ))}
