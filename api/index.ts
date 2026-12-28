@@ -1530,6 +1530,7 @@ const SITEMAP_PATHS = [
     '/exhibition-stand-builders-dubai',
     '/exhibition-stand-contractor-dubai',
     '/fit-out-company-dubai',
+    '/retail-kiosk-display-fabrication-uae',
   '/portfolio/fit-out/01-school-interior',
   '/insights/custom-exhibition-stand-process-dubai',
   '/insights/exhibition-stand-brief-checklist',
@@ -1626,7 +1627,8 @@ function sitemapXml(res: VercelResponse) {
     '/abu-dhabi-sustainability-week-stand-design': '2026-12-14',
     '/wfes-future-energy-summit-stand-design-abu-dhabi': '2026-12-14',
     '/whx-dubai-health-expo-stand-design': '2026-12-14',
-    '/exhibition-stand-cost-dubai': '2026-12-14'
+    '/exhibition-stand-cost-dubai': '2026-12-14',
+    '/retail-kiosk-display-fabrication-uae': '2026-12-28'
   };
   const moneyPaths = ["/interior-fit-out-dubai", "/commercial-fit-out-dubai", "/villa-renovation-dubai", "/exhibition-stands-abu-dhabi", "/event-setup-dubai", "/modular-vs-custom-exhibition-stands-dubai", "/shell-scheme-upgrade-vs-custom-stand", "/in-house-exhibition-builder-vs-agency"];
   const urls = [...new Set([...SITEMAP_PATHS, ...moneyPaths])].map(p => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc>${LASTMOD[p] ? `<lastmod>${LASTMOD[p]}</lastmod>` : ''}</url>`).join('\n');

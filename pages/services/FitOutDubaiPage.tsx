@@ -128,6 +128,7 @@ const FitOutDubaiPage: React.FC = () => {
           ))}
         </div>
         <p>{page.retailProof.brief}</p>
+        <p><Link to="/retail-kiosk-display-fabrication-uae">Explore retail pop-up kiosk and display fabrication, scope checklist and temporary event planning.</Link></p>
         <p><Link to="/contact#commercial-fit-out-brief">Send your retail kiosk or display brief</Link> or email drawings to <a href="mailto:business@fann.ae">business@fann.ae</a>.</p>
       </section>
 

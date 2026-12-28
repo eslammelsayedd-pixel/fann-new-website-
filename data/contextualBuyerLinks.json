@@ -123,6 +123,10 @@
     {
       "path": "/portfolio/nas-summit-dxb-2023",
       "label": "NAS Summit Dubai event project"
+    },
+    {
+      "path": "/retail-kiosk-display-fabrication-uae",
+      "label": "retail pop-up kiosk and display fabrication"
     }
   ],
   "/portfolio/fit-out/24-adaline-restaurant": [
@@ -147,18 +151,36 @@
     {
       "path": "/fit-out-dubai",
       "label": "retail kiosk and custom display fabrication brief"
+    },
+    {
+      "path": "/retail-kiosk-display-fabrication-uae",
+      "label": "retail pop-up kiosk and display fabrication"
     }
   ],
   "/portfolio/striped-outdoor-timber-kiosk-themed-fabrication": [
     {
       "path": "/fit-out-dubai",
       "label": "retail kiosk and custom display fabrication brief"
+    },
+    {
+      "path": "/retail-kiosk-display-fabrication-uae",
+      "label": "retail pop-up kiosk and display fabrication"
     }
   ],
   "/portfolio/retail-product-display-fixtures-retail-installation": [
     {
       "path": "/fit-out-dubai",
       "label": "retail kiosk and custom display fabrication brief"
+    },
+    {
+      "path": "/retail-kiosk-display-fabrication-uae",
+      "label": "retail pop-up kiosk and display fabrication"
+    }
+  ],
+  "/portfolio/destination-denim-at-shoemart-retail-promotional-display": [
+    {
+      "path": "/retail-kiosk-display-fabrication-uae",
+      "label": "retail pop-up kiosk and display fabrication"
     }
   ]
 }
