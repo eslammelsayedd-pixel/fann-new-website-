@@ -5,6 +5,7 @@ export const SHOW_GUIDES = Object.freeze({
   "/light-middle-east-exhibition-stand-design-dubai": "Light + Intelligent Building Middle East 2027",
   "/gulf-print-pack-exhibition-stand-design-dubai": "Gulf Print & Pack 2027",
   "/wfes-future-energy-summit-stand-design-abu-dhabi": "World Future Energy Summit 2027",
+  "/entertainment-leisure-mena-exhibition-stand-design-dubai": "Entertainment & Leisure MENA 2027",
   "/aeedc-exhibition-stand-design-dubai": "AEEDC Dubai 2027",
   "/idex-exhibition-stand-design-abu-dhabi": "IDEX 2027",
   "/navdex-exhibition-stand-design-abu-dhabi": "NAVDEX 2027",
