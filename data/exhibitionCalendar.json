@@ -318,6 +318,34 @@
       }
     },
     {
+      "name": "DUPHAT 2027 (including VitaShow Dubai)",
+      "startDate": "2027-03-30",
+      "endDate": "2027-04-01",
+      "venue": "Dubai World Trade Centre",
+      "country": "UAE",
+      "industry": "Pharmaceuticals, manufacturing & nutraceuticals",
+      "source": "https://duphat.ae/exhibition/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/duphat-vitashow-exhibition-stand-design-dubai",
+        "label": "Plan your DUPHAT or VitaShow exhibition stand"
+      }
+    },
+    {
+      "name": "Dubai WoodShow 2027",
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-08",
+      "venue": "Dubai World Trade Centre, Sheikh Saeed Halls and Arena (confirm allocation)",
+      "country": "UAE",
+      "industry": "Wood, woodworking machinery & materials",
+      "source": "https://www.woodshowglobal.com/dubai",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/dubai-woodshow-exhibition-stand-design",
+        "label": "Plan your WoodShow stand and machinery display"
+      }
+    },
+    {
       "name": "IAAPA Expo Middle East",
       "startDate": "2027-04-13",
       "endDate": "2027-04-15",
@@ -337,6 +365,20 @@
       "source": "https://iaapa.org/expos-and-events/expo-middle-east/key-show-information"
     },
     {
+      "name": "Lubricant Expo Middle East",
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-15",
+      "venue": "Dubai World Trade Centre, Za’abeel 2 & 3 (confirm allocation)",
+      "country": "UAE",
+      "industry": "Lubricants, additives & industrial equipment",
+      "source": "https://lubricantexpo.com/me/have-your-say/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/lubricant-expo-middle-east-exhibition-stand-builder-dubai",
+        "label": "Plan your Lubricant Expo exhibition stand"
+      }
+    },
+    {
       "name": "Arabian Travel Market",
       "startDate": "2027-05-03",
       "endDate": "2027-05-06",
@@ -351,6 +393,20 @@
       }
     },
     {
+      "name": "Make it in the Emirates 2027",
+      "startDate": "2027-05-03",
+      "endDate": "2027-05-06",
+      "venue": "ADNEC Centre Abu Dhabi",
+      "country": "UAE",
+      "industry": "Manufacturing & industrial innovation",
+      "source": "https://www.miite.ae/en/why-visit/plan-your-visit",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/adnec-exhibition-stand-design-abu-dhabi",
+        "label": "Plan your Make it in the Emirates stand at ADNEC"
+      }
+    },
+    {
       "name": "Airport Show & Global Airport Leaders Forum",
       "startDate": "2027-05-11",
       "endDate": "2027-05-13",
@@ -362,6 +418,20 @@
       "planningLink": {
         "path": "/airport-show-dubai-exhibition-stand-design",
         "label": "Plan your Airport Show exhibition stand"
+      }
+    },
+    {
+      "name": "Middle East Energy 2027",
+      "startDate": "2027-05-11",
+      "endDate": "2027-05-13",
+      "venue": "Dubai Exhibition Centre, Expo City Dubai",
+      "country": "UAE",
+      "industry": "Power, renewables, electrical equipment & energy storage",
+      "source": "https://www.middleeast-energy.com/",
+      "checkedOn": "2026-12-28",
+      "planningLink": {
+        "path": "/middle-east-energy-exhibition-stand-design-dubai",
+        "label": "Plan your Middle East Energy stand at the new DEC venue"
       }
     }
   ],
