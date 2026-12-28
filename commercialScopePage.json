@@ -55,6 +55,35 @@
     {
       "question": "Who handles building approvals and handover checks?",
       "answer": "Agree responsibilities for the actual building, intended use and proposed changes. Identify who prepares and submits required drawings, arranges reviews and pays any fees. Set out service testing, snagging and handover information in the scope. A previous project or target opening date does not establish approval for a new unit."
+    },
+    {
+      "question": "Can I request fabrication only for a retail kiosk or product display?",
+      "answer": "Send the approved footprint or drawings, fixture quantities, finishes, equipment interfaces and target delivery date. We can discuss a fabrication-only or supply-and-install scope, with transport, access, specialist services and required landlord approvals set out separately in the proposal. Eligibility and dimensions are confirmed for the specific site."
     }
-  ]
+  ],
+  "retailProof": {
+    "heading": "Retail display and kiosk fabrication references",
+    "intro": "Review these photographs from FANN’s existing event and retail fabrication archive before briefing a kiosk or custom display. They illustrate freestanding structures and product fixtures, not evidence of a particular mall’s current approval or a completed permanent mall installation. Your allocation, materials, equipment, access and landlord requirements determine the actual quote.",
+    "items": [
+      {
+        "title": "Decorative freestanding kiosk structure",
+        "image": "/images/gallery/220-portfolio-p22-05.jpg",
+        "path": "/portfolio/decorative-freestanding-kiosk-structure-themed-fabrication",
+        "alt": "Decorative freestanding kiosk structure from FANN portfolio archive"
+      },
+      {
+        "title": "Striped outdoor timber kiosk",
+        "image": "/images/gallery/219-portfolio-p22-04.jpg",
+        "path": "/portfolio/striped-outdoor-timber-kiosk-themed-fabrication",
+        "alt": "Striped outdoor timber kiosk from FANN themed fabrication portfolio archive"
+      },
+      {
+        "title": "Retail product display fixtures",
+        "image": "/images/gallery/404-portfolio-p42-04.jpg",
+        "path": "/portfolio/retail-product-display-fixtures-retail-installation",
+        "alt": "Retail product display fixtures from FANN installation portfolio archive"
+      }
+    ],
+    "brief": "For an itemised kiosk or display quote, send the footprint or fixture schedule, quantity, approved finishes, branding drawings, equipment sizes, power requirements and delivery/access window. Separate fabrication-only from on-site installation and specialist services; do not assume authority approvals or venue fees are included."
+  }
 }

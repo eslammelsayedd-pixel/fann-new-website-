@@ -116,6 +116,21 @@ const FitOutDubaiPage: React.FC = () => {
         ))}
       </div>
 
+      <section id="retail-kiosk-proof" aria-labelledby="retail-kiosk-heading">
+        <h2 id="retail-kiosk-heading">{page.retailProof.heading}</h2>
+        <p>{page.retailProof.intro}</p>
+        <div className="not-prose grid sm:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
+          {page.retailProof.items.map(item => (
+            <Link key={item.path} to={item.path} className="block bg-fann-charcoal-light border border-white/10 rounded-lg overflow-hidden hover:border-fann-gold transition-colors">
+              <img src={item.image} alt={item.alt} loading="lazy" width="1200" height="675" className="w-full aspect-video object-cover" />
+              <p className="p-4 text-sm text-gray-300">{item.title} · View portfolio photographs</p>
+            </Link>
+          ))}
+        </div>
+        <p>{page.retailProof.brief}</p>
+        <p><Link to="/contact#commercial-fit-out-brief">Send your retail kiosk or display brief</Link> or email drawings to <a href="mailto:business@fann.ae">business@fann.ae</a>.</p>
+      </section>
+
       <h2 id="send-fit-out-brief" tabIndex={-1} className="scroll-mt-28">Send your drawings and scope</h2>
       <p>Email the unit details, current photographs, drawings or BOQ to <a href="mailto:business@fann.ae">business@fann.ae</a>. Add the intended use, access constraints and preferred opening date. Confirm the drawings, finishes and service responsibilities before work is released.</p>
       <p>Prefer to start without files? <Link to="/contact#commercial-fit-out-brief">Send a written fit-out brief</Link>. The contact form does not accept attachments.</p>

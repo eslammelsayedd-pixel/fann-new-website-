@@ -142,5 +142,23 @@
       "path": "/fit-out-company-dubai",
       "label": "office and commercial fit-out in Dubai"
     }
+  ],
+  "/portfolio/decorative-freestanding-kiosk-structure-themed-fabrication": [
+    {
+      "path": "/fit-out-dubai",
+      "label": "retail kiosk and custom display fabrication brief"
+    }
+  ],
+  "/portfolio/striped-outdoor-timber-kiosk-themed-fabrication": [
+    {
+      "path": "/fit-out-dubai",
+      "label": "retail kiosk and custom display fabrication brief"
+    }
+  ],
+  "/portfolio/retail-product-display-fixtures-retail-installation": [
+    {
+      "path": "/fit-out-dubai",
+      "label": "retail kiosk and custom display fabrication brief"
+    }
   ]
 }
