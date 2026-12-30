@@ -141,7 +141,7 @@ export function buyerPageSchema(path, page) {
  const url='https://fann.ae'+path;
  return {'@context':'https://schema.org','@graph':[
  {'@type':'Service',name:page.heading,serviceType:page.serviceType || (path === '/fit-out-company-dubai' ? 'Office and commercial interior fit-out' : 'Exhibition stand design and build'),description:page.description,url,provider:{'@id':'https://fann.ae/#organization'},areaServed:{'@type':'Country',name:'United Arab Emirates'}},
- {'@type':'BreadcrumbList',itemListElement:[{name:'Home',url:'https://fann.ae/'},{name:'Services',url:'https://fann.ae/services'},{name:page.heading,url}].map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:x.url}))},
+ {'@type':'BreadcrumbList',itemListElement:[{name:page.homeLabel || 'Home',url:'https://fann.ae/'},{name:page.servicesLabel || 'Services',url:'https://fann.ae/services'},{name:page.breadcrumb || 'Stand design Abu Dhabi',url}].map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:x.url}))},
  {'@type':'FAQPage',mainEntity:page.faqs.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))}
  ]};
 }

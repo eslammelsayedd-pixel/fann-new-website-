@@ -4743,6 +4743,10 @@
         "label": "IDEX stand design at ADNEC"
       },
       {
+        "path": "/abu-dhabi-sustainability-week-stand-design",
+        "label": "ADSW 2027 umbrella programme (10–14 January; WFES exhibition 12–14 January)"
+      },
+      {
         "path": "/portfolio",
         "label": "FANN project portfolio"
       }
@@ -5657,7 +5661,7 @@
   },
   "/abu-dhabi-sustainability-week-stand-design": {
     "title": "Abu Dhabi Sustainability Week 2027 Stand Builder | FANN",
-    "description": "Exhibiting during Abu Dhabi Sustainability Week 2027 (10-14 January, ADNEC)? FANN designs and builds stands in the UAE. Send size and open sides for 3 free designs in 24 hours.",
+    "description": "Exhibiting at WFES (12-14 January, ADNEC) during Abu Dhabi Sustainability Week 2027 (10-14 January)? FANN designs and builds stands in the UAE. Send size and open sides for 3 free designs in 24 hours.",
     "heading": "Abu Dhabi Sustainability Week 2027 stand design",
     "city": "Abu Dhabi",
     "breadcrumb": "ADSW 2027 stand design",
@@ -5670,7 +5674,7 @@
     "sections": [
       {
         "heading": "ADSW 2027 at a glance",
-        "text": "Abu Dhabi Sustainability Week runs 10-14 January 2027, hosted by Masdar, with the exhibition programme at ADNEC Centre Abu Dhabi. The World Future Energy Summit sits inside the week as its exhibition. Confirm your hall, allocation and exhibitor manual through your booked exhibitor route - show dates are not build-up or dismantling windows."
+        "text": "Abu Dhabi Sustainability Week runs 10-14 January 2027, hosted by Masdar. The World Future Energy Summit exhibition takes place 12-14 January at ADNEC Centre Abu Dhabi. Confirm your hall, allocation and exhibitor manual through your booked exhibitor route - show dates are not build-up or dismantling windows."
       },
       {
         "heading": "What FANN builds for ADSW exhibitors",
