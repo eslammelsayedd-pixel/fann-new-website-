@@ -26,8 +26,9 @@ function Enquiry({heading,isEventBuild}:{heading:string;isEventBuild:boolean}) {
 }
 export default function MoneyPage(){
  const path=useLocation().pathname.replace(/\/$/,'');const page:any=pages[path as keyof typeof pages];if(!page)return null;
- const schema={'@context':'https://schema.org','@graph':[{'@type':path.includes('-vs-')?'WebPage':'Service',name:page.heading,description:page.description,url:'https://fann.ae'+path,provider:{'@type':'Organization',name:'FANN',url:'https://fann.ae'}},{'@type':'FAQPage',mainEntity:page.faqs.map((x:any)=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}]};
- return <AnimatedPage><SEO title={page.title} description={page.description} schema={schema} image={'https://fann.ae'+page.hero}/><ServicePageLayout heroImage={page.hero} heroAltText={page.heroAlt||page.heading} pageTitle={page.heading} pageDescription={page.subheading} heroAction={{label:page.action,href:'#project-enquiry'}} breadcrumbs={[{name:'Home',path:'/'},{name:'Services',path:'/services'},{name:page.heading,path}]}>
+ const breadcrumbs=[{name:'Home',path:'/'},{name:'Services',path:'/services'},{name:page.heading,path}];
+ const schema={'@context':'https://schema.org','@graph':[{'@type':'BreadcrumbList',itemListElement:breadcrumbs.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:'https://fann.ae'+x.path}))},{'@type':path.includes('-vs-')?'WebPage':'Service',name:page.heading,description:page.description,url:'https://fann.ae'+path,provider:{'@type':'Organization',name:'FANN',url:'https://fann.ae'}},{'@type':'FAQPage',mainEntity:page.faqs.map((x:any)=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}]};
+ return <AnimatedPage><SEO title={page.title} description={page.description} schema={schema} image={'https://fann.ae'+page.hero}/><ServicePageLayout heroImage={page.hero} heroAltText={page.heroAlt||page.heading} pageTitle={page.heading} pageDescription={page.subheading} heroAction={{label:page.action,href:'#project-enquiry'}} breadcrumbs={breadcrumbs}>
  {page.heroCaption&&<p className="text-sm">{page.heroCaption}</p>}
  <BriefReadiness />
  {page.sections.map((x:any)=><section key={x.heading}><h2>{x.heading}</h2><p>{x.text}</p>{x.items&&<ul>{x.items.map((i:string)=><li key={i}>{i}</li>)}</ul>}</section>)}

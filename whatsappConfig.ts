@@ -11,6 +11,8 @@ export const MESSAGES = {
   events: "Hi FANN! I'd like to discuss an event setup or production project. Can you help me prepare a quote?",
   fabrication: "Hi FANN! We'd like a UAE fabrication quote for an existing exhibition stand design. Can we share our brief and drawings?",
   exit_intent: "Hi FANN! I'd like 3 free stand designs within 24 hours for my exhibition stand.",
+  abuDhabiExhibition: "Hi FANN! I'd like to discuss an exhibition stand in Abu Dhabi. Can we share the show, stand size and brief?",
+  abuDhabiExhibitionAr: "مرحباً FANN، أود مناقشة تصميم وتنفيذ جناح معرض في أبوظبي. هل يمكنني مشاركة اسم المعرض ومساحة الجناح وتفاصيله؟",
   default: "Hi FANN! I'm interested in your exhibition stand services in Dubai."
 };
 
@@ -24,6 +26,8 @@ export const getPageContext = (pathname: string, hash = '') => {
     return { type: 'homepage', message: MESSAGES.homepage, source: 'homepage' };
   }
   const page = pathname.replace(/\/$/, '');
+  if (['/exhibition-stands-abu-dhabi','/exhibition-stand-design-abu-dhabi','/adnec-exhibition-stand-design-abu-dhabi','/adipec-exhibition-stand-design-abu-dhabi','/abu-dhabi-sustainability-week-stand-design','/idex-exhibition-stand-design-abu-dhabi','/ataya-exhibition-stand-design-abu-dhabi','/navdex-exhibition-stand-design-abu-dhabi','/iaapa-expo-middle-east-exhibition-stand-builder-abu-dhabi','/wfes-future-energy-summit-stand-design-abu-dhabi'].includes(page)) { return { type:'general', message:MESSAGES.abuDhabiExhibition, source:'general' }; }
+  if (page === '/ar/exhibition-stands-abu-dhabi') { return {type:'general', message:MESSAGES.abuDhabiExhibitionAr, source:'general'}; }
   if (page.startsWith('/portfolio/fit-out/') || (page === '/contact' && hash === '#commercial-fit-out-brief')) {
     return { type: 'fitout', message: MESSAGES.fitout, source: 'fitout' };
   }

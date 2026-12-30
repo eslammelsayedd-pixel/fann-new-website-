@@ -80,6 +80,701 @@
       "source": "/services/commercial-interior-fit-out-dubai",
       "destination": "/fit-out-dubai",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/391",
+      "destination": "/portfolio/hnw-consultancy-gitex-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/388",
+      "destination": "/portfolio/government-of-dubai-gitex-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/389",
+      "destination": "/portfolio/yas-holding-technology-gitex-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/390",
+      "destination": "/portfolio/discover-fujairah-gitex-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/200",
+      "destination": "/portfolio/falcor-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/201",
+      "destination": "/portfolio/oilserv-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/202",
+      "destination": "/portfolio/mitsubishi-heavy-industries-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/203",
+      "destination": "/portfolio/heat-and-control-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/204",
+      "destination": "/portfolio/ishida-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/205",
+      "destination": "/portfolio/rondo-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/206",
+      "destination": "/portfolio/amf-reading-bakery-systems-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/207",
+      "destination": "/portfolio/kanoo-machinery-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/208",
+      "destination": "/portfolio/hipermak-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/209",
+      "destination": "/portfolio/anasia-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/210",
+      "destination": "/portfolio/sipa-gulfood-manufacturing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/211",
+      "destination": "/portfolio/flow-line-controls-teco-tms-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/212",
+      "destination": "/portfolio/acumen-safety-pewag-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/213",
+      "destination": "/portfolio/young-adipec-university-area-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/214",
+      "destination": "/portfolio/raah-solutions-saier-nico-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/215",
+      "destination": "/portfolio/skm-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/216",
+      "destination": "/portfolio/serh-group-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/217",
+      "destination": "/portfolio/inoxium-tubi-adipec-2026",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/218",
+      "destination": "/portfolio/hitachi-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/219",
+      "destination": "/portfolio/crescent-engineering-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/220",
+      "destination": "/portfolio/innio-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/221",
+      "destination": "/portfolio/gulftech-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/222",
+      "destination": "/portfolio/meraki-global-energy-nem-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/223",
+      "destination": "/portfolio/habshan-trading-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/224",
+      "destination": "/portfolio/cnpc-cptdc-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/225",
+      "destination": "/portfolio/hilong-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/226",
+      "destination": "/portfolio/star-technofit-flowline-valves-genetech-adipec",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/300",
+      "destination": "/portfolio/interactive-workshop-pavilion-cultural-activation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/301",
+      "destination": "/portfolio/let-s-read-now-interactive-reading-pavilion",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/302",
+      "destination": "/portfolio/cultural-lab-2-interactive-cultural-pavilion",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/303",
+      "destination": "/portfolio/uflex-asepto-product-exhibition-stand",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/304",
+      "destination": "/portfolio/vns-technologies-technology-exhibition-stand",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/305",
+      "destination": "/portfolio/experts-computer-technology-exhibition-stand",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/306",
+      "destination": "/portfolio/bahri-logistics-exhibition-stand-and-meeting-area",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/307",
+      "destination": "/portfolio/swyp-beach-canteen-dubai-food-festival",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/309",
+      "destination": "/portfolio/awards-gala-stage-and-backdrop",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/310",
+      "destination": "/portfolio/al-souq-al-mahalli-heritage-souq-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/311",
+      "destination": "/portfolio/splash-island-stage-and-runway",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/312",
+      "destination": "/portfolio/leonardo-airshow-exhibition-chalet",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/313",
+      "destination": "/portfolio/dubai-fitness-challenge-30x30-event-arch-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/314",
+      "destination": "/portfolio/splash-the-neon-room-multi-level-container-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/315",
+      "destination": "/portfolio/dubai-tram-mall-activation-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/316",
+      "destination": "/portfolio/immersive-digital-event-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/317",
+      "destination": "/portfolio/notch-event-display-counter",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/318",
+      "destination": "/portfolio/nas-summit-dxb-2023",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/319",
+      "destination": "/portfolio/bring-me-home-event-product-showcase",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/320",
+      "destination": "/portfolio/aws-distribution-double-deck-exhibition-stand",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/321",
+      "destination": "/portfolio/canada-pavilion-food-exhibition-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/322",
+      "destination": "/portfolio/festive-bauble-installation-with-reception-counter-seasonal-event",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/323",
+      "destination": "/portfolio/walk-through-giant-bauble-festive-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/324",
+      "destination": "/portfolio/decorative-outdoor-service-kiosk-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/325",
+      "destination": "/portfolio/turquoise-outdoor-service-kiosk-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/326",
+      "destination": "/portfolio/striped-outdoor-timber-kiosk-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/327",
+      "destination": "/portfolio/decorative-freestanding-kiosk-structure-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/328",
+      "destination": "/portfolio/multi-storey-scenic-building-facade-scenic-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/329",
+      "destination": "/portfolio/architectural-scenic-facade-panels-scenic-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/330",
+      "destination": "/portfolio/brick-effect-scenic-building-facade-scenic-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/331",
+      "destination": "/portfolio/rock-effect-themed-interior-scenic-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/332",
+      "destination": "/portfolio/pastel-scenic-house-facade-scenic-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/333",
+      "destination": "/portfolio/painted-scenic-porch-and-facade-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/334",
+      "destination": "/portfolio/woodland-themed-display-surround-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/335",
+      "destination": "/portfolio/decorative-theatre-style-entrance-canopy-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/336",
+      "destination": "/portfolio/rock-effect-entrance-with-timber-look-surround-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/337",
+      "destination": "/portfolio/decorative-facade-and-entrance-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/338",
+      "destination": "/portfolio/decorative-peacock-gate-themed-entrance-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/339",
+      "destination": "/portfolio/sculpted-elephant-entrance-features-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/340",
+      "destination": "/portfolio/ornate-gold-toned-exterior-facade-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/341",
+      "destination": "/portfolio/new-season-fashion-a-w-2019-retail-window-and-floor-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/342",
+      "destination": "/portfolio/splash-at-centrepoint-fashion-fast-retail-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/343",
+      "destination": "/portfolio/xxl-retail-fashion-display-wall",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/344",
+      "destination": "/portfolio/just-arrived-retail-fashion-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/345",
+      "destination": "/portfolio/suspended-bicycle-retail-display-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/346",
+      "destination": "/portfolio/geometric-illuminated-ceiling-retail-feature-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/347",
+      "destination": "/portfolio/destination-denim-at-shoemart-retail-promotional-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/348",
+      "destination": "/portfolio/office-reception-and-breakout-interior",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/349",
+      "destination": "/portfolio/timber-finish-office-breakout-counter",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/350",
+      "destination": "/portfolio/office-dining-and-breakout-area",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/351",
+      "destination": "/portfolio/timber-wall-with-planting-and-accent-lighting",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/352",
+      "destination": "/portfolio/office-reception-and-wall-detail-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/353",
+      "destination": "/portfolio/office-reception-and-lounge-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/354",
+      "destination": "/portfolio/office-lounge-with-planting-wall-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/355",
+      "destination": "/portfolio/reception-desk-with-dark-wall-panels-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/356",
+      "destination": "/portfolio/reception-counter-and-full-height-curtains-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/357",
+      "destination": "/portfolio/training-room-with-timber-ceiling-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/358",
+      "destination": "/portfolio/meeting-room-with-timber-wall-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/359",
+      "destination": "/portfolio/open-plan-office-with-collaborative-seating-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/360",
+      "destination": "/portfolio/meeting-room-with-feature-carpet-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/361",
+      "destination": "/portfolio/office-reception-with-geometric-feature-wall-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/362",
+      "destination": "/portfolio/glazed-office-corridor-interior-fit-out",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/363",
+      "destination": "/portfolio/emaar-annual-broker-awards-2018-event-stage-and-display",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/364",
+      "destination": "/portfolio/conference-stage-and-exhibition-display-ballroom-event",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/365",
+      "destination": "/portfolio/illuminated-exhibition-display-tables-ballroom-event",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/366",
+      "destination": "/portfolio/conference-seating-and-stage-ballroom-event",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/367",
+      "destination": "/portfolio/my-baby-expert-retail-signage",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/368",
+      "destination": "/portfolio/the-pointe-outdoor-illuminated-lettering-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/369",
+      "destination": "/portfolio/large-format-printing-fann-production-workshop",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/370",
+      "destination": "/portfolio/printed-retail-graphics-large-format-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/371",
+      "destination": "/portfolio/workshop-fabrication-equipment-fann-production-workshop",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/372",
+      "destination": "/portfolio/decorative-fabricated-entrance-themed-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/373",
+      "destination": "/portfolio/geometric-illuminated-ceiling-detail-retail-feature",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/374",
+      "destination": "/portfolio/outdoor-slatted-entrance-retail-feature-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/375",
+      "destination": "/portfolio/retail-product-display-fixtures-retail-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/376",
+      "destination": "/portfolio/retail-display-with-framed-illuminated-screen-retail-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/377",
+      "destination": "/portfolio/wedding-stage-and-entrance",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/378",
+      "destination": "/portfolio/moving-head-lights-and-flight-cases-event-lighting-and-av",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/379",
+      "destination": "/portfolio/purple-stage-lighting-event-lighting-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/380",
+      "destination": "/portfolio/red-and-blue-stage-lighting-event-lighting-installation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/381",
+      "destination": "/portfolio/gala-stage-with-led-screen-event-production",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/382",
+      "destination": "/portfolio/multi-panel-video-wall-event-production",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/383",
+      "destination": "/portfolio/gaming-summit",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/384",
+      "destination": "/portfolio/event-lighting-and-audio-equipment-event-av",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/385",
+      "destination": "/portfolio/afc-annual-awards-gala-stage-with-led-screens",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/386",
+      "destination": "/portfolio/lexus-vehicle-display-with-projection-screen",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/387",
+      "destination": "/portfolio/projector-and-flight-case-event-av-kit",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/101",
+      "destination": "/portfolio/trevos-light-middle-east",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/102",
+      "destination": "/portfolio/bayara-gulfood",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/103",
+      "destination": "/portfolio/awazel-big-5",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/104",
+      "destination": "/portfolio/saudi-ceramics-big-5",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/105",
+      "destination": "/portfolio/apollo-tyres-automechanika",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/106",
+      "destination": "/portfolio/geven-aircraft-interiors",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/107",
+      "destination": "/portfolio/dubai-properties-cityscape",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/108",
+      "destination": "/portfolio/india-pavilion-gulfood",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/109",
+      "destination": "/portfolio/abbott-arab-health",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/110",
+      "destination": "/portfolio/mutaba-food-industries-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/111",
+      "destination": "/portfolio/leiva-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/112",
+      "destination": "/portfolio/russia-pavilion-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/113",
+      "destination": "/portfolio/newsha-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/114",
+      "destination": "/portfolio/sahar-sun-damdaran-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/115",
+      "destination": "/portfolio/rehmat-e-shereen-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/116",
+      "destination": "/portfolio/healthy-family-food-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/117",
+      "destination": "/portfolio/verde-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/118",
+      "destination": "/portfolio/venus-gulfood-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/1",
+      "destination": "/portfolio/icons-of-porsche-2025-dubai",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/2",
+      "destination": "/portfolio/special-olympics-uae-unified-champion-schools-2025",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/3",
+      "destination": "/portfolio/national-expression-adek-abu-dhabi",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -105,10 +800,6 @@
     },
     {
       "source": "/fann-studio/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/portfolio/:path*",
       "destination": "/index.html"
     }
   ],

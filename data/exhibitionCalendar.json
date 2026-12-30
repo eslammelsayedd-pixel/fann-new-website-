@@ -154,6 +154,12 @@
         "path": "/wfes-future-energy-summit-stand-design-abu-dhabi",
         "label": "Plan your World Future Energy Summit stand"
       },
+      "relatedPlanningLink": {
+        "path": "/abu-dhabi-sustainability-week-stand-design",
+        "label": "ADSW 2027 umbrella programme (10–14 January; WFES exhibition 12–14 January)",
+        "source": "https://abudhabisustainabilityweek.com/en/adsw/adsw-2027/adsw-events",
+        "sourceLabel": "Official ADSW programme"
+      },
       "source": "https://www.worldfutureenergysummit.com/en-gb/help.html"
     },
     {
